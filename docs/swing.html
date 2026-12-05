@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swing Desk · India</title>
+<meta name="theme-color" content="#f4f0e8">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("sd-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+:root { color-scheme: light; --page: #edf1f5; --surface: #fbfcfd; --ink: #14213d; --ink2: #55627a; --line: #dfe5ec;
+  --border: rgba(20,33,61,0.13); --wash: rgba(31,58,102,0.07); --brand: #1f3a66;
+  --good: #1d7f58; --warning: #e0a32a; --critical: #c23b2b; --on: #ffffff; --on-warn: #14213d;
+  --up: #12784f; --down: #b8322a; --pos: #2c6db3; --neg: #d0533f; --axis: #b9c3cf;
+  --s1: #2c6db3; --s2: #cf6a22; --s3: #159a84; --s4: #b88a12; --grid: #dfe5ec; --s2l: #efb68f;
+  --disp: "Playfair Display", Georgia, "Times New Roman", serif;
+  --sans: "Source Sans 3", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+:root[data-theme=dark] { color-scheme: dark; --page: #0f1622; --surface: #162131; --ink: #e6ecf3; --ink2: #9aa9bd; --line: #26334a;
+  --border: rgba(230,236,243,0.12); --wash: rgba(120,160,220,0.10); --brand: #9cc0ee;
+  --good: #3fb68b; --warning: #e0a53a; --critical: #e5685a; --on: #0f1622; --on-warn: #0f1622;
+  --up: #4cc99a; --down: #ef7d6e; --pos: #5b9be0; --neg: #e8735f; --axis: #3a4860;
+  --s1: #5b9be0; --s2: #d9732f; --s3: #23a287; --s4: #bf952b; --grid: #26334a; --s2l: #8a4a22; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 var(--sans); -webkit-text-size-adjust: 100%; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 26px 18px 60px; }
+h1 { margin: 0; font: 900 clamp(34px, 6vw, 52px)/1.02 var(--disp); letter-spacing: -.01em; }
+.mast { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px 24px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 4px double var(--ink); margin-bottom: 12px; }
+.mast-r { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-left: auto; }
+.segs { display: inline-flex; border: 1px solid var(--ink); border-radius: 4px; overflow: hidden; }
+.seg { display: inline-block; padding: 7px 16px; font: 600 15px var(--sans); text-decoration: none; color: var(--ink); }
+.seg.on { background: var(--brand); color: var(--surface); }
+a.seg:hover { background: var(--wash); }
+.tog { cursor: pointer; font: 15px var(--sans); color: var(--ink2); background: transparent; border: 1px solid var(--border); border-radius: 4px; padding: 6px 12px; }
+.tog:hover { color: var(--ink); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+@media (max-width: 560px) { .mast-r { margin-left: 0; } .seg { padding: 7px 13px; } }
+h2 { font-size: 22px; font-weight: 700; margin: 0 0 4px; letter-spacing: -0.01em; }
+h3 { font-size: 18px; font-weight: 700; margin: 0; }
+.sub { color: var(--ink2); font-size: 13.5px; }
+.sample { background: var(--warning); color: var(--on-warn); font-weight: 600; padding: 8px 14px; border-radius: 8px; margin-bottom: 14px; }
+.tabs { display: flex; gap: 4px; margin: 18px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.tabs button { font: inherit; font-weight: 650; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--ink2); padding: 8px 12px; cursor: pointer; }
+.tabs button.on { color: var(--brand); border-bottom-color: var(--brand); }
+.tabs button:hover { color: var(--ink); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 18px 20px; margin-bottom: 12px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; flex: none; display: inline-block; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 650; border: 1px solid var(--border); border-radius: 999px; padding: 1px 9px; margin-left: 8px; vertical-align: 3px; }
+.meter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 10px; }
+.meter div { border: 1px solid var(--border); border-radius: 6px; padding: 12px 8px; text-align: center; font-weight: 700; color: var(--ink2); }
+.meter div.on { color: var(--on); border-color: transparent; }
+.meter div.on.Play { color: var(--on-warn); }
+.big { font-size: 15.5px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.checks { list-style: none; margin: 10px 0 0; padding: 0; }
+.checks li { display: flex; gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.checks .ic { font-weight: 800; width: 16px; flex: none; text-align: center; }
+.ok { color: var(--up); } .no { color: var(--down); }
+.vit { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; }
+.vit div { padding: 7px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+.vit div:nth-child(even) { text-align: right; font-weight: 650; }
+.pick { display: grid; grid-template-columns: 48px 1fr; gap: 4px 14px; }
+.num { font-size: 30px; font-weight: 800; line-height: 1.1; color: var(--ink2); }
+.pname { font-size: 21px; font-weight: 750; }
+.why { margin: 4px 0 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chips .lbl { font-size: 13px; color: var(--ink2); margin-right: 2px; }
+.chip { border: 1px solid var(--border); border-radius: 7px; padding: 3px 10px; font-size: 13.5px; font-weight: 650; color: var(--ink); text-decoration: none; }
+.chip:hover { background: var(--wash); }
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cols ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.cols li { padding: 5px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+.mv { font-size: 12px; margin-left: 6px; }
+.mv.up { color: var(--up); } .mv.down { color: var(--down); }
+.ipo li { list-style: none; padding: 8px 0; border-top: 1px solid var(--line); }
+.ipo ul { margin: 8px 0 0; padding: 0; }
+.ipo a { font-weight: 700; color: var(--ink); text-decoration: none; border-bottom: 1px dotted var(--ink2); }
+.star { font-size: 11.5px; font-weight: 700; background: var(--wash); border-radius: 5px; padding: 0 6px; margin-left: 6px; }
+.banner { display: flex; gap: 10px; align-items: center; }
+.hist { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; margin-top: 12px; font-size: 12.5px; color: var(--ink2); }
+.hist span.b { width: 22px; height: 14px; border-radius: 3px; display: inline-block; }
+.setup { font-size: 11px; font-weight: 650; margin-left: 5px; }
+.setup.tight, .setup.pullback { color: var(--up); } .setup.extended { color: var(--ink2); }
+.how { font-size: 13.5px; color: var(--ink2); }
+.legend { display: flex; gap: 16px; font-size: 13px; color: var(--ink2); margin: 6px 0; }
+.legend i { display: inline-block; width: 12px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+svg { display: block; width: 100%; height: auto; }
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px; }
+.tiles > * { min-width: 0; }
+.tile { position: relative; padding: 16px 18px; }
+.tile.lead { border: 2px solid var(--brand); }
+.tname { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.metric { display: flex; justify-content: space-between; gap: 8px; font-size: 13.5px; padding: 5px 0; border-top: 1px solid var(--line); white-space: nowrap; }
+.metric span:first-child { color: var(--ink2); }
+.metric b { font-variant-numeric: tabular-nums; }
+.win { font-size: 11px; font-weight: 700; margin-left: 6px; padding: 1px 6px; border-radius: 4px; background: var(--wash); }
+.badge { position: absolute; top: -11px; right: 12px; background: var(--brand); color: var(--surface); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+@media (max-width: 600px) { .tiles { grid-template-columns: 1fr; } }
+.tiles.t3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 760px) { .tiles.t3 { grid-template-columns: 1fr; } }
+.eyebrow { text-transform: uppercase; letter-spacing: .06em; font-weight: 650; font-size: 12px; color: var(--ink2); }
+.meter.ivm div.on { color: var(--on); }
+.ivt { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+.ivt th { text-align: right; font-size: 12.5px; color: var(--ink2); font-weight: 650; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+.ivt td { text-align: right; padding: 9px 6px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ivt th:first-child, .ivt td:first-child { text-align: left; padding-left: 0; white-space: normal; }
+.ivt td:last-child, .ivt th:last-child { padding-right: 0; }
+.ivt tr.tot td { font-weight: 750; border-top: 1.5px solid var(--ink2); }
+.wdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
+.tblwrap { overflow-x: auto; }
+.chart-wrap { position: relative; }
+.tip { position: absolute; top: 0; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 6px; padding: 6px 9px; font-size: 12px; line-height: 1.45; box-shadow: 0 2px 8px rgba(0,0,0,.12); white-space: nowrap; display: none; }
+svg text { font-family: inherit; }
+@media (max-width: 680px) { .cols, .two { grid-template-columns: 1fr; } .meter div { font-size: 13px; padding: 10px 4px; } }
+</style>
+<script data-goatcounter="https://sectordesk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>.chartsw{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:6px;overflow:hidden}.chartsw .cl{font-size:13px;color:var(--ink2);padding:0 8px}.chartsw button{font:600 13px inherit;font-family:inherit;padding:6px 10px;background:transparent;color:var(--ink2);border:0;border-left:1px solid var(--border);cursor:pointer}.chartsw button[aria-pressed=true]{background:var(--brand,var(--ink));color:var(--on,#fff)}</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"><style id="sd-pop">
+:root{--page:#f4f0e8;--surface:#fffdf8;--ink:#18181b;--ink2:#55555c;--line:#e3ddd0;--border:#18181b;--wash:rgba(255,240,181,.6);
+--brand:#18181b;--on:#fffdf8;--on-warn:#18181b;--card:var(--surface);--rule2:var(--border);--bw:1px;--y:#fff0b5;--g:#d3f0de;
+--sh:2px 2px 0 #18181b;--sh2:1px 1px 0 #18181b;--warning:#f6d27e;--good:#9bdcb7;--critical:#f5aea5;
+--disp:"Archivo","Arial Narrow","Segoe UI",system-ui,sans-serif;--sans:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+:root[data-theme=dark]{--page:#131316;--surface:#1d1d21;--ink:#f2efe8;--ink2:#a7a39b;--line:#34343a;--border:#f2efe8;
+--wash:rgba(255,216,77,.18);--brand:#f2efe8;--on:#131316;--on-warn:#18181b;--sh:2px 2px 0 #000;--sh2:1px 1px 0 #000}
+.wrap{max-width:1000px;padding-bottom:110px}
+.mast{border-bottom:0;align-items:flex-end;padding-bottom:16px}
+h1{font:900 clamp(32px,6vw,62px)/.92 var(--disp);font-stretch:75%;letter-spacing:-.035em;text-transform:uppercase;word-spacing:.22em}
+h1 .cty{display:inline-block;margin-left:.12em;padding:0 .14em;background:var(--y);color:#18181b;border:1px solid var(--border);box-shadow:var(--sh)}
+.segs{border:0;gap:8px;overflow:visible}
+.seg{border:1px solid var(--border);border-radius:10px;background:var(--surface);box-shadow:var(--sh2);font-weight:700}
+.seg.on{background:var(--y);color:#18181b}
+.tog{border:1px solid var(--border);border-radius:10px;background:var(--surface);box-shadow:var(--sh2);color:var(--ink);font-weight:600}
+.sub{color:var(--ink2)}
+#subline{font:500 13px/1.6 var(--mono)}
+.tabs{border-bottom:0;gap:8px}
+.tabs button{border:1px solid var(--border);border-radius:10px;background:var(--surface);box-shadow:var(--sh2);color:var(--ink);padding:7px 12px;font-weight:700}
+.tabs button.on{background:var(--y);color:#18181b;border-bottom-color:var(--border)}
+.card{border:1px solid var(--border);border-radius:16px;box-shadow:var(--sh);margin-bottom:18px}
+h2{font:900 clamp(22px,3vw,30px)/1.05 var(--disp);font-stretch:78%;letter-spacing:-.02em;text-transform:uppercase}
+h3{font:800 18px var(--sans)}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.08em}
+.meter div{border:1px solid var(--border);border-radius:10px}
+.meter div.on,.meter div.on.Play,.meter.ivm div.on{border-color:var(--border);box-shadow:var(--sh2);color:#18181b}
+.pill{border:1px solid var(--border)}
+.chip{border:1px solid var(--line);border-radius:8px;box-shadow:none;background:var(--page);font:700 14px var(--sans);padding:4px 11px}
+.chip:hover{background:var(--y);color:#18181b}
+.tile.lead{border:1px solid var(--border);box-shadow:var(--sh)}
+.badge{background:var(--y);color:#18181b;border:1px solid var(--border)}
+.win,.star{border:1px solid var(--border);background:var(--y);color:#18181b}
+.num{font:900 30px var(--disp)}
+.ivt th{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--border)}
+.chartsw{border:1px solid var(--border);border-radius:10px;box-shadow:var(--sh2);background:var(--surface)}
+.chartsw .cl{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+.chartsw button{border-left:1px solid var(--border);color:var(--ink);font:700 13px var(--sans)}
+.chartsw button[aria-pressed=true]{background:var(--y);color:#18181b}
+@media (max-width:760px){.wrap{padding:16px 14px 110px}h1{font-size:clamp(30px,9vw,42px)}}
+
+.bnav{display:none}
+@media (max-width:760px){
+ .bnav{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;position:fixed;left:0;right:0;bottom:0;z-index:20;
+  background:var(--card);border-top:var(--bw) solid var(--rule2);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;text-decoration:none;color:var(--ink);font:700 12px var(--sans)}
+ .bnav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ .bnav a[aria-current=page]{color:var(--ink);box-shadow:inset 0 3px 0 var(--rule2)}
+ .bnav a.mid span.ic{display:grid;place-items:center;width:52px;height:44px;margin-top:-18px;background:var(--y);color:#18181b;border:var(--bw) solid var(--rule2);border-radius:12px;box-shadow:var(--sh2)}
+}
+</style>
+<style id="sd-rs">
+.rsb{display:inline-block;margin:0 .3em 0 .45em;padding:0 .4em;border:1px solid currentColor;border-radius:6px;font:700 .7em/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:0;text-transform:none;vertical-align:.14em;white-space:nowrap;font-stretch:normal}
+.rsb.hi{color:#16683f;background:#e2f4e9}
+.rsb.mid{color:#6e5200;background:#fff2c9}
+.rsb.lo{color:#66615a;background:#efece5}
+[data-theme=dark] .rsb.hi{color:#9fe0bb;background:#16392a}
+[data-theme=dark] .rsb.mid{color:#f3d98a;background:#3b3112}
+[data-theme=dark] .rsb.lo{color:#c9c3b8;background:#2e2b27}
+
+.nxbar{display:flex;flex-direction:column;align-items:flex-end;gap:5px;margin:12px 0 4px}
+.nxs{margin:0;font:600 12.5px/1.3 "IBM Plex Sans",system-ui,sans-serif;color:#1f6e49}
+.nxs.nxw{color:#8a5a00}
+.nxs.nxw::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#d99a00;vertical-align:1px}
+[data-theme=dark] .nxs.nxw{color:#f3c96b}
+.nxs2{margin:0;font:500 12.5px/1.3 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color:#3f3f46}
+[data-theme=dark] .nxs2{color:#d6d0c4}
+[data-theme=dark] .nxs{color:#9fe0bb}
+.nxt{display:inline-flex;align-items:baseline;gap:8px;padding:6px 11px;border:1px solid #18181b;border-radius:10px;background:#fffdf8;color:#18181b;box-shadow:2px 2px 0 #18181b;font:500 12.5px/1.2 "IBM Plex Sans",system-ui,sans-serif;white-space:nowrap}
+.nxt b{font:700 15px/1.2 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:0}
+.nxt.up{background:#e4f6ec;border-color:#1f8a5b;box-shadow:2px 2px 0 #1f8a5b}
+.nxt.up b{color:#1f6e49}
+[data-theme=dark] .nxt{background:#1d1c1a;color:#f1ede4;border-color:#f1ede4;box-shadow:2px 2px 0 #f1ede4}
+.nxtop{display:flex;align-items:center;gap:8px}
+.ctbtn{display:inline-grid;place-items:center;width:38px;height:38px;padding:0;border:1.5px solid #18181b;border-radius:10px;background:#fffdf8;color:#18181b;box-shadow:2px 2px 0 #18181b;cursor:pointer}
+.ctbtn svg{width:20px;height:20px}
+.ctbtn:hover{background:#f7dc7a}
+.ctbtn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #18181b}
+.ctbtn:focus-visible,.ctx:focus-visible,.ctl:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+[data-theme=dark] .ctbtn{background:#1d1c1a;color:#f1ede4;border-color:#f1ede4;box-shadow:2px 2px 0 #f1ede4}
+.ctov[hidden]{display:none!important}
+.ctov{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(24,24,27,.5)}
+.ctbox{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 36px);overflow:auto;padding:26px 22px 24px;background:#ece8df;color:#27272a;border:2px solid #18181b;border-radius:14px;box-shadow:5px 5px 0 #18181b;text-align:left}
+.ctbox h2{margin:0 0 14px;font:900 clamp(46px,13vw,64px)/.9 "Archivo","Arial Black",system-ui,sans-serif;font-stretch:88%;letter-spacing:-.045em;text-transform:uppercase;color:#27272a}
+.ctbox p{margin:0;font:400 19px/1.5 "IBM Plex Sans",system-ui,sans-serif;color:#27272a}
+.ctbox hr{margin:22px 0 24px;border:0;border-top:2.5px solid #27272a}
+.ctls{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.ctl{display:inline-flex;align-items:center;gap:12px;max-width:100%;padding:14px 18px;border:2px solid #18181b;border-radius:8px;background:#27272a;color:#f4f0e8;box-shadow:3px 3px 0 #18181b;font:800 16.5px/1.2 "Archivo","IBM Plex Sans",system-ui,sans-serif;letter-spacing:-.01em;text-decoration:none;overflow-wrap:anywhere}
+.ctl i{font-style:normal;font-size:21px;font-weight:800;line-height:1}
+.ctl svg{flex:none;width:22px;height:22px}
+.ctl.ml{background:#f7dc7a;color:#18181b}
+.ctl:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #18181b}
+.ctx{position:absolute;top:12px;right:12px;width:36px;height:36px;padding:0;border:1.5px solid #18181b;border-radius:9px;background:#fffdf8;color:#18181b;font:600 22px/1 system-ui,sans-serif;cursor:pointer}
+[data-theme=dark] .ctbox{background:#1d1c1a;color:#f1ede4;border-color:#f1ede4;box-shadow:5px 5px 0 #f1ede4}
+[data-theme=dark] .ctbox h2,[data-theme=dark] .ctbox p{color:#f1ede4}
+[data-theme=dark] .ctbox hr{border-top-color:#f1ede4}
+[data-theme=dark] .ctl{background:#f1ede4;color:#18181b;border-color:#f1ede4;box-shadow:3px 3px 0 #8a857b}
+[data-theme=dark] .ctl.ml{background:#f7dc7a;border-color:#f7dc7a}
+[data-theme=dark] .ctx{background:#2a2926;color:#f1ede4;border-color:#f1ede4}
+@media (prefers-reduced-motion:reduce){.ctl:hover,.ctbtn:active{transform:none}}
+</style></head>
+<body>
+<div class="wrap">
+  <div id="banner"></div>
+  <header class="mast">
+    <div class="nxbar"><div class="nxtop"><button type="button" class="ctbtn" id="ct_open" aria-label="Contact" title="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></button><p class="nxt" id="nxt" data-built="2026-12-05T19:02" data-hol="2026-01-15,2026-01-26,2026-02-15,2026-03-03,2026-03-21,2026-03-26,2026-03-31,2026-04-03,2026-04-14,2026-05-01,2026-05-28,2026-06-26,2026-08-15,2026-09-14,2026-10-02,2026-10-20,2026-11-08,2026-11-10,2026-11-24,2026-12-25" title="Data updates Mon–Fri after 7 PM IST"><span class="nxl">Next update in</span><b class="nxv">--:--:--</b></p></div><p class="nxs2">Last update: 05 Dec 2026, 07:02 PM</p><p class="nxs">&#10003; NSE data: 04 Dec</p></div><div class="ctov" id="ct_box" hidden role="dialog" aria-modal="true" aria-labelledby="ct_h"><div class="ctbox"><button type="button" class="ctx" id="ct_x" aria-label="Close">&times;</button><h2 id="ct_h">Contact</h2><p>Created by Akash and Manish. The fastest way to reach us is via X or email.</p><hr><div class="ctls"><a class="ctl" href="https://x.com/Manishkaindal01" target="_blank" rel="noopener"><i>@</i>@Manishkaindal01 on X</a><a class="ctl" href="https://x.com/Vladimi43217870" target="_blank" rel="noopener"><i>@</i>@Vladimi43217870 on X</a><a class="ctl ml" href="mailto:kaindalmanish55@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>kaindalmanish55@gmail.com</a></div></div></div><h1>Swing Desk <span class="cty">India</span></h1>
+    <div class="mast-r">
+      <nav class="segs" aria-label="Pages"><a class="seg" href="./">Sectors</a><span class="seg on" aria-current="page">Swing</span><a class="seg" href="./#possize">Position size</a></nav>
+      <button type="button" class="tog" id="theme">&#9790; Dark</button>
+      <span class="chartsw" role="group" aria-label="Open stock charts in"><span class="cl">Charts</span><button type="button" data-chart="tv" aria-pressed="true">TradingView</button><button type="button" data-chart="dhan" aria-pressed="false">Dhan</button><button type="button" data-chart="kite" aria-pressed="false">Zerodha</button></span>
+    </div>
+  </header>
+  <div class="sub" id="subline"></div>
+  <div class="tabs">
+    <button class="on" data-t="sa" type="button">Situational awareness</button>
+    <button data-t="flow" type="button">Money flow</button>
+    <button data-t="ivm" type="button">IPO vs Main</button>
+    <button data-t="main" type="button">Main board sectors</button>
+    <button data-t="ipo" type="button" id="ipotab">IPOs</button>
+  </div>
+
+  <section id="sa">
+    <div class="card">
+      <h2>Should you be trading right now?</h2>
+      <div class="sub">Today's read of the market.</div>
+      <div class="meter" id="meter"></div>
+      <div class="big" id="overall-text"></div>
+      <div class="sub" id="caps" style="margin-top:6px"></div>
+      <div class="hist" id="hist"></div>
+    </div>
+    <div class="two">
+      <div class="card"><h3>Trend check</h3><div id="chk1"></div></div>
+      <div class="card"><h3>Breadth check</h3><div id="chk2"></div></div>
+    </div>
+    <div class="card" hidden><h3>Your last 10 trades</h3>
+      <div class="sub"></div>
+      <div id="trades" style="margin-top:8px"></div></div>
+    <div class="card">
+      <h3>Market vital signs</h3>
+      <div class="sub">Stocks of all sizes.</div>
+      <div class="vit" id="vitals" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <h3>Big movers up vs down each day</h3>
+      <div class="sub">Last 20 trading days. Tall bars above the line = buyers in control.</div>
+      <div class="legend"><span><i style="background:var(--pos)"></i>Big up days</span><span><i style="background:var(--neg)"></i>Big down days</span></div>
+      <div id="chart"></div>
+    </div>
+  </section>
+
+  <section id="flow" hidden>
+    <div class="card">
+      <div class="sub" style="text-transform:uppercase;letter-spacing:.06em;font-weight:650;font-size:12px">Where is the money going?</div>
+      <h2 id="flow-head" style="font-size:28px;margin:4px 0 6px"></h2>
+      <div class="sub" id="flow-sub"></div>
+      <div class="sub" style="margin-top:6px">Large cap = Nifty 100, Mid = Midcap 150, Small = Smallcap 250, Micro = Microcap 250.</div>
+    </div>
+    <div class="tiles" id="flow-tiles"></div>
+    <div class="two">
+      <div class="card"><h3>Which segment is rising? Last 1 month</h3>
+        <div class="sub">Average liquid stock in each segment, starting at 100.</div>
+        <div class="legend" id="perf-legend"></div><div id="perf-chart"></div></div>
+      <div class="card"><h3>Where is the money traded? Week by week</h3>
+        <div class="sub">Each bar = 5 trading days of value traded (100%). A growing slice = money moving there.</div>
+        <div class="legend" id="share-legend"></div><div id="share-chart"></div></div>
+    </div>
+  </section>
+
+  <section id="ivm" hidden>
+    <div class="card" id="ivm-head"></div>
+    <div class="card" id="ivm-score"></div>
+    <div class="tiles t3" id="ivm-tiles"></div>
+    <div class="card" id="ivm-chartcard"><h3>Last 1 month: who is rising faster?</h3>
+      <div class="sub">Average liquid stock on each side, and the two indices, all starting at 100. Hover to see each day.</div>
+      <div class="legend" id="ivm-legend" style="flex-wrap:wrap"></div><div class="chart-wrap" id="ivm-chart"></div></div>
+    <div class="card" id="ivm-setups"></div>
+  </section>
+
+  <section id="main" hidden>
+    <div class="card banner" id="mood"></div>
+    <div class="card banner" id="ivm-banner" hidden></div>
+    <div style="margin:10px 0 0"><a href="#plan-title" style="font-weight:650;color:var(--ink)">&#8595; Jump to today's sector plan (ready / watchlist / avoid)</a></div>
+    <h2 style="margin-top:18px">Top momentum groups</h2>
+    <div class="sub" style="margin-bottom:12px">The groups holding the most momentum leaders right now.<span id="caps-lead" hidden></span><span id="leader-rule" hidden></span></div>
+    <div id="picks"></div>
+    <h2 style="margin-top:22px">Sectors where most stocks are moving</h2>
+    <div class="sub" style="margin-bottom:10px" id="broad-rule"></div>
+    <div class="card" id="broad"></div>
+    <h2 style="margin-top:22px">Momentum stocks outside the top 5</h2>
+    <div class="sub" style="margin-bottom:10px">So that nothing is missed: every momentum leader whose group is not in the top 5 today. A strong stock can start moving before its whole group does.</div>
+    <div class="card" id="others"></div>
+    <h2 style="margin-top:22px">All groups at a glance</h2>
+    <div class="sub" style="margin-bottom:10px">Hot = many leaders &middot; Early = a few &middot; Quiet = none. &#9650; / &#9660; = moved up / down 2+ places since last week.</div>
+    <div class="cols" id="groups"></div>
+    <h2 style="margin-top:26px" id="plan-title">Today's sector plan</h2>
+    <div class="sub" style="margin-bottom:10px">Everything above, sorted for you. Trade only from the first column.</div>
+    <div class="cols" id="plan"></div>
+  </section>
+
+  <section id="ipo" hidden>
+    <h2 style="margin-top:4px">Recent IPOs: which ones are acting strong</h2>
+    <div class="sub" style="margin-bottom:12px">Recent IPOs.<span id="ipodays" hidden></span> &#9733; = in one of the top momentum groups.</div>
+    <div id="ipos"></div>
+  </section>
+
+  <p class="how" id="how"></p>
+</div>
+<script id="payload" type="application/json">{"meta": {"generated": "05 Dec 2026, 07:02 PM IST", "data_date": "04 Dec 2026", "sample": false, "mode": "bhavcopy", "min_turnover": 0, "min_mcap": 0, "ipo_days": 60, "top_n": 5, "n_main": 761, "n_ipo": 13, "caps": "all sizes", "n_leaders": 101, "price_src": "NSE bhavcopy", "leader_rule": ""}, "sa": {"overall": "Play small", "overall_text": "Mixed weather. Trade half size, only the cleanest setups in the No. 1-2 sectors, and book profits faster.", "vitals": {"p10": 50, "p20": 51, "p50": 56, "r10": 3.1, "r5": 6.2, "work_pct": 21, "fail_pct": 21, "bo_total": 42, "false_trend": "increasing", "fresh": 35, "fresh_failed": 6, "mid_name": "Nifty Midcap 100", "mid_ok": false, "small_name": "Nifty Smallcap 250", "small_ok": true, "ep_n": 5, "ep_hold": 5, "dist": 3, "q_up": 71, "q_dn": 34, "q_move": 10, "leaders_pct": 94, "n": 774}, "chart": {"days": ["05 Nov", "06 Nov", "09 Nov", "11 Nov", "12 Nov", "13 Nov", "16 Nov", "17 Nov", "18 Nov", "19 Nov", "20 Nov", "23 Nov", "25 Nov", "26 Nov", "27 Nov", "30 Nov", "01 Dec", "02 Dec", "03 Dec", "04 Dec"], "up": [103, 22, 60, 96, 54, 29, 28, 35, 17, 52, 17, 23, 28, 41, 42, 80, 50, 26, 41, 32], "down": [21, 54, 13, 4, 5, 8, 36, 16, 26, 12, 22, 20, 29, 9, 5, 9, 9, 6, 9, 4]}, "history": [{"day": "20 Nov", "frame": "Play small"}, {"day": "23 Nov", "frame": "Play small"}, {"day": "25 Nov", "frame": "Play small"}, {"day": "26 Nov", "frame": "Play small"}, {"day": "27 Nov", "frame": "Play small"}, {"day": "30 Nov", "frame": "Play small"}, {"day": "01 Dec", "frame": "Play small"}, {"day": "02 Dec", "frame": "Play small"}, {"day": "03 Dec", "frame": "Play small"}, {"day": "04 Dec", "frame": "Play small"}], "final": "Play small", "final_text": "Mixed weather. Trade half size, only the cleanest setups in the No. 1-2 sectors, and book profits faster.", "caps": [], "trades": {"n": 0, "path": ""}, "chk1": {"frame": "Play small", "text": "Signals are mixed. Plan: fewer trades, smaller size, only the very best setups, take partial profits quickly.", "checks": [{"ok": false, "text": "Nifty Midcap 100 is between its short-term averages"}, {"ok": true, "text": "Nifty Midcap 100: short-term trend is rising"}, {"ok": true, "text": "Nifty Smallcap 250 is above its short-term averages"}, {"ok": true, "text": "Leaders holding up: 94% of the strongest stocks are above their average"}, {"ok": false, "text": "Breakouts: 9 of the last 42 worked, 9 failed"}]}, "chk2": {"frame": "Play small", "text": "Breadth is so-so. Plan: be selective, keep size small and take quick 3-5 day profits.", "checks": [{"ok": true, "text": "Last 10 days: 380 stocks jumped and 122 fell"}, {"ok": true, "text": "Last 5 days ratio is 6.2 (buyers in control)"}, {"ok": true, "text": "51% of big jumps were higher 3 days later"}, {"ok": true, "text": "Last 2 weeks: 71 stocks up vs 34 down (more stocks rising)"}, {"ok": true, "text": "51% of your liquid stocks are above their average"}, {"ok": true, "text": "Episodic pivots: 5 stocks gapped up on big volume in the last 2 weeks, 5 still holding"}]}}, "top": [{"rank": 1, "sector": "Industrial machinery", "verdict": "Hot", "reason": "10 of its 25 liquid stocks are momentum leaders, most of the group rose together in the last 2 weeks and it is climbing fast. No leader is in a clean setup yet, so wait for one to tighten up. The rest of the group is weak, so stick to the leaders only.", "new": false, "weeks": 2, "support": "thin", "stocks": [{"sym": "GREAVESCOT", "name": "Greaves Cotton Ltd.", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AGREAVESCOT", "setup": ""}, {"sym": "RAYMOND", "name": "Raymond Limited", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ARAYMOND", "setup": ""}, {"sym": "GMMPFAUDLR", "name": "GMM Pfaudler Limited", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AGMMPFAUDLR", "setup": ""}, {"sym": "MACPOWER", "name": "Macpower CNC Machines Limited", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AMACPOWER", "setup": ""}, {"sym": "JYOTISTRUC", "name": "Jyoti Structures Limited", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AJYOTISTRUC", "setup": ""}, {"sym": "INOXINDIA", "name": "INOX India Ltd.", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AINOXINDIA", "setup": ""}]}, {"rank": 2, "sector": "Textiles", "verdict": "Hot", "reason": "4 of its 8 liquid stocks are momentum leaders and several of its stocks rose together in the last 2 weeks. 2 of the leaders are in a buyable setup right now.", "new": false, "weeks": 3, "support": "strong", "stocks": [{"sym": "FILATEX", "name": "Filatex India Limited", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AFILATEX", "setup": "pullback"}, {"sym": "WELSPUNLIV", "name": "Welspun Living Ltd.", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AWELSPUNLIV", "setup": "pullback"}, {"sym": "ICIL", "name": "Indo Count Industries Ltd.", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AICIL", "setup": ""}, {"sym": "SPORTKING", "name": "Sportking India Limited", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASPORTKING", "setup": ""}]}, {"rank": 3, "sector": "Pharma", "verdict": "Hot", "reason": "12 of its 50 liquid stocks are momentum leaders, several of its stocks rose together in the last 2 weeks and it is climbing fast. 2 of the leaders are in a buyable setup right now.", "new": true, "weeks": 1, "support": "some", "stocks": [{"sym": "APLLTD", "name": "Alembic Pharmaceuticals Limited", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AAPLLTD", "setup": "tight"}, {"sym": "LAURUSLABS", "name": "Laurus Labs Ltd.", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ALAURUSLABS", "setup": "tight"}, {"sym": "DIVISLAB", "name": "Divi's Laboratories Ltd.", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ADIVISLAB", "setup": ""}, {"sym": "KOPRAN", "name": "Kopran Limited", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AKOPRAN", "setup": ""}, {"sym": "SYMBIOTEC", "name": "Symbiotec Pharmalab Limited", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASYMBIOTEC", "setup": ""}, {"sym": "WOCKPHARMA", "name": "Wockhardt Ltd.", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AWOCKPHARMA", "setup": ""}]}, {"rank": 4, "sector": "Defence & aerospace", "verdict": "Hot", "reason": "3 of its 5 liquid stocks are momentum leaders, most of the group rose together in the last 2 weeks and it is climbing fast. No leader is in a clean setup yet, so wait for one to tighten up.", "new": true, "weeks": 1, "support": "strong", "stocks": [{"sym": "SIGMAADV", "name": "SIGMA ADVANCED SYSTEMS LTD.", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASIGMAADV", "setup": ""}, {"sym": "UNIMECH", "name": "Unimech Aerospace and Manufacturing Ltd.", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AUNIMECH", "setup": ""}, {"sym": "IDEAFORGE", "name": "Ideaforge Technology Limited", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AIDEAFORGE", "setup": "extended"}]}, {"rank": 5, "sector": "Chemicals", "verdict": "Hot", "reason": "3 of its 7 liquid stocks are momentum leaders and several of its stocks rose together in the last 2 weeks. No leader is in a clean setup yet, so wait for one to tighten up.", "new": false, "weeks": 2, "support": "strong", "stocks": [{"sym": "NAVINFLUOR", "name": "Navin Fluorine International Ltd.", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ANAVINFLUOR", "setup": ""}, {"sym": "DEEPAKFERT", "name": "Deepak Fertilisers & Petrochemicals Corp. Ltd.", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ADEEPAKFERT", "setup": ""}, {"sym": "RPEL", "name": "Raghav Productivity Enhancers Limited", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ARPEL", "setup": ""}]}], "groups": {"Hot": [{"sector": "Industrial machinery", "move": "up", "leaders": 10}, {"sector": "Textiles", "move": null, "leaders": 4}, {"sector": "Pharma", "move": "up", "leaders": 12}, {"sector": "Defence & aerospace", "move": "up", "leaders": 3}, {"sector": "Chemicals", "move": "down", "leaders": 3}, {"sector": "Real estate", "move": "down", "leaders": 3}, {"sector": "Auto parts", "move": "down", "leaders": 6}, {"sector": "Luxury Goods", "move": "up", "leaders": 3}, {"sector": "Specialty chemicals", "move": null, "leaders": 3}, {"sector": "Banks", "move": null, "leaders": 5}, {"sector": "Packaged foods", "move": "down", "leaders": 3}, {"sector": "Steel", "move": "up", "leaders": 3}], "Early": [{"sector": "Specialty Business Services", "move": "up", "leaders": 2}, {"sector": "Household & Personal Products", "move": "up", "leaders": 2}, {"sector": "Logistics", "move": "up", "leaders": 2}, {"sector": "Electrical equipment", "move": "up", "leaders": 2}, {"sector": "Capital markets", "move": "down", "leaders": 2}, {"sector": "Auto makers", "move": "up", "leaders": 2}, {"sector": "Software", "move": "up", "leaders": 2}, {"sector": "Farm Products", "move": "up", "leaders": 1}, {"sector": "Insurance Brokers", "move": "up", "leaders": 1}, {"sector": "Oil & Gas Equipment & Services", "move": null, "leaders": 1}, {"sector": "Other Precious Metals & Mining", "move": "up", "leaders": 1}, {"sector": "Real Estate Services", "move": "up", "leaders": 1}, {"sector": "Confectioners", "move": "up", "leaders": 1}, {"sector": "Hospitals", "move": null, "leaders": 1}, {"sector": "Defence & shipbuilding", "move": "up", "leaders": 1}, {"sector": "Farm & Heavy Construction Machinery", "move": "down", "leaders": 1}, {"sector": "Footwear & Accessories", "move": "down", "leaders": 1}, {"sector": "Infrastructure Operations", "move": "up", "leaders": 1}, {"sector": "Packaging & Containers", "move": "up", "leaders": 1}, {"sector": "Apparel", "move": "down", "leaders": 1}, {"sector": "Biotechnology", "move": "up", "leaders": 1}, {"sector": "Metal Fabrication", "move": "down", "leaders": 1}, {"sector": "Electronics manufacturing (EMS)", "move": "up", "leaders": 1}, {"sector": "Apparel Retail", "move": "down", "leaders": 1}, {"sector": "Beverages - Wineries & Distilleries", "move": "down", "leaders": 1}, {"sector": "Travel Services", "move": "up", "leaders": 1}, {"sector": "Entertainment", "move": "down", "leaders": 1}, {"sector": "Engineering & construction", "move": "down", "leaders": 1}, {"sector": "Gas distribution", "move": "down", "leaders": 1}, {"sector": "Shipping", "move": "up", "leaders": 1}, {"sector": "Telecom Services", "move": "up", "leaders": 1}, {"sector": "Agricultural Inputs", "move": "down", "leaders": 1}, {"sector": "Oil refining & marketing", "move": "down", "leaders": 1}, {"sector": "Internet Retail", "move": "up", "leaders": 1}, {"sector": "NBFCs & lenders", "move": "down", "leaders": 1}, {"sector": "Oil & Gas E&P", "move": "down", "leaders": 1}], "Quiet": [{"sector": "Rental & Leasing Services", "move": "up", "leaders": 0}, {"sector": "Aluminum", "move": "up", "leaders": 0}, {"sector": "Electronics & Computer Distribution", "move": "up", "leaders": 0}, {"sector": "Electronics (EMS & components)", "move": "up", "leaders": 0}, {"sector": "Resorts & Casinos", "move": "down", "leaders": 0}, {"sector": "Solar", "move": "up", "leaders": 0}, {"sector": "IT services", "move": "up", "leaders": 0}, {"sector": "Asset Management", "move": "up", "leaders": 0}, {"sector": "Communication Equipment", "move": "down", "leaders": 0}, {"sector": "Diagnostics & Research", "move": "down", "leaders": 0}, {"sector": "Health Information Services", "move": "down", "leaders": 0}, {"sector": "Real Estate - Diversified", "move": "down", "leaders": 0}, {"sector": "Lodging", "move": "down", "leaders": 0}, {"sector": "Other Industrial Metals & Mining", "move": "up", "leaders": 0}, {"sector": "Conglomerates", "move": "down", "leaders": 0}, {"sector": "Renewable power", "move": "up", "leaders": 0}, {"sector": "Railways", "move": "down", "leaders": 0}, {"sector": "Advertising Agencies", "move": "down", "leaders": 0}, {"sector": "Airlines", "move": "down", "leaders": 0}, {"sector": "Airports & Air Services", "move": "down", "leaders": 0}, {"sector": "Auto & Truck Dealerships", "move": "down", "leaders": 0}, {"sector": "Beverages - Brewers", "move": "down", "leaders": 0}, {"sector": "Beverages - Non-Alcoholic", "move": "down", "leaders": 0}, {"sector": "Broadcasting", "move": "down", "leaders": 0}, {"sector": "Building Products & Equipment", "move": "down", "leaders": 0}, {"sector": "Cables & wires", "move": "down", "leaders": 0}, {"sector": "Cement & building materials", "move": "down", "leaders": 0}, {"sector": "Computer Hardware", "move": "down", "leaders": 0}, {"sector": "Consumer Electronics", "move": "down", "leaders": 0}, {"sector": "Copper", "move": "down", "leaders": 0}, {"sector": "Department Stores", "move": "down", "leaders": 0}, {"sector": "Discount Stores", "move": "down", "leaders": 0}, {"sector": "Education & Training Services", "move": "down", "leaders": 0}, {"sector": "Electronic Gaming & Multimedia", "move": "down", "leaders": 0}, {"sector": "Financial Conglomerates", "move": null, "leaders": 0}, {"sector": "Financial Data & Stock Exchanges", "move": null, "leaders": 0}, {"sector": "Furnishings, Fixtures & Appliances", "move": "down", "leaders": 0}, {"sector": "Gold", "move": null, "leaders": 0}, {"sector": "Healthcare Plans", "move": null, "leaders": 0}, {"sector": "Industrial Distribution", "move": null, "leaders": 0}, {"sector": "Insurance - Diversified", "move": null, "leaders": 0}, {"sector": "Insurance - Reinsurance", "move": null, "leaders": 0}, {"sector": "Internet Content & Information", "move": null, "leaders": 0}, {"sector": "Life insurance", "move": null, "leaders": 0}, {"sector": "Medical Devices", "move": "down", "leaders": 0}, {"sector": "Medical Distribution", "move": null, "leaders": 0}, {"sector": "Medical Instruments & Supplies", "move": "down", "leaders": 0}, {"sector": "Mortgage Finance", "move": "down", "leaders": 0}, {"sector": "Oil & Gas Integrated", "move": "down", "leaders": 0}, {"sector": "Oil & Gas Midstream", "move": "down", "leaders": 0}, {"sector": "Paper & Paper Products", "move": null, "leaders": 0}, {"sector": "Power equipment & T&D", "move": "down", "leaders": 0}, {"sector": "Power producers", "move": null, "leaders": 0}, {"sector": "Power utilities", "move": null, "leaders": 0}, {"sector": "Renewable energy", "move": null, "leaders": 0}, {"sector": "Restaurants", "move": null, "leaders": 0}, {"sector": "Scientific & Technical Instruments", "move": null, "leaders": 0}, {"sector": "Specialty Retail", "move": null, "leaders": 0}, {"sector": "Thermal Coal", "move": null, "leaders": 0}, {"sector": "Tobacco", "move": "down", "leaders": 0}, {"sector": "Tools & Accessories", "move": null, "leaders": 0}, {"sector": "Trucking", "move": null, "leaders": 0}]}, "plan": {"ready": [{"sector": "Textiles", "why": "4 leaders, 2 in a buyable setup", "stocks": ["FILATEX", "WELSPUNLIV"]}, {"sector": "Pharma", "why": "12 leaders, 2 in a buyable setup, money coming in", "stocks": ["APLLTD", "LAURUSLABS"]}, {"sector": "Specialty chemicals", "why": "3 leaders, 1 in a buyable setup", "stocks": ["NEOGEN"]}], "watch": [{"sector": "Industrial machinery", "why": "strong, but no leader in a buyable setup yet"}, {"sector": "Defence & aerospace", "why": "strong, but no leader in a buyable setup yet"}, {"sector": "Luxury Goods", "why": "only a few stocks are moving, the rest of the group is weak"}, {"sector": "Banks", "why": "only a few stocks are moving, the rest of the group is weak"}, {"sector": "Steel", "why": "only a few stocks are moving, the rest of the group is weak"}, {"sector": "Specialty Business Services", "why": "getting ready: one more leader and it turns hot"}, {"sector": "Household & Personal Products", "why": "getting ready: one more leader and it turns hot"}, {"sector": "Logistics", "why": "getting ready: one more leader and it turns hot"}, {"sector": "Electrical equipment", "why": "getting ready: one more leader and it turns hot"}, {"sector": "Auto makers", "why": "getting ready: one more leader and it turns hot"}], "avoid": [{"sector": "Chemicals", "why": "money moving out (fell from No. 3 to No. 5)"}, {"sector": "Real estate", "why": "money moving out (fell from No. 1 to No. 6)"}, {"sector": "Auto parts", "why": "money moving out (fell from No. 5 to No. 7)"}, {"sector": "Packaged foods", "why": "money moving out (fell from No. 8 to No. 11)"}, {"sector": "Capital markets", "why": "fading: its few leaders are losing ground"}], "note": "", "frame": "Play small", "more_watch": 1, "more_avoid": 0}, "small": [], "ipos": [{"sym": "ZETWERK", "name": "Zetwerk Manufacturing Businesses Limited", "sector": "Metal Fabrication", "status": "Strong", "note": "Holding above its listing price and close to its high.", "star": false, "listed": "23 Oct", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AZETWERK"}, {"sym": "BLSPOLY", "name": "BLS Polymers Limited", "sector": "Electrical equipment", "status": "Strong", "note": "Holding above its listing price and close to its high.", "star": false, "listed": "03 Nov", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ABLSPOLY"}, {"sym": "HEGRAPHITE", "name": "HEG Limited", "sector": "Electrical equipment", "status": "Strong", "note": "Holding above its listing price and close to its high.", "star": false, "listed": "27 Nov", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AHEGRAPHITE"}, {"sym": "EDELALTS", "name": "EAAA India Alternatives Limited", "sector": "Asset Management", "status": "Strong", "note": "Holding above its listing price and close to its high.", "star": false, "listed": "02 Nov", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AEDELALTS"}, {"sym": "MAHACOAL", "name": "Mahanadi Coalfields Limited", "sector": "Thermal Coal", "status": "Strong", "note": "Holding above its listing price and close to its high.", "star": false, "listed": "27 Nov", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AMAHACOAL"}, {"sym": "JPL", "name": "Jio Platforms Limited", "sector": "Software", "status": "Watch", "note": "Above listing, but pulled back from its high. Wait for a new tight range.", "star": false, "listed": "28 Oct", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AJPL"}, {"sym": "PARASHLTH", "name": "Paras Healthcare Limited", "sector": "Hospitals", "status": "Strong", "note": "Holding above its listing price and close to its high.", "star": false, "listed": "28 Oct", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3APARASHLTH"}, {"sym": "BONFIG", "name": "Bonfiglioli Transmissions Limited", "sector": "Industrial machinery", "status": "Watch", "note": "Above listing, but pulled back from its high. Wait for a new tight range.", "star": true, "listed": "23 Oct", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ABONFIG"}, {"sym": "HDFIRE", "name": "HD Fire Protect Limited", "sector": "Industrial machinery", "status": "Strong", "note": "Holding above its listing price and close to its high.", "star": true, "listed": "21 Oct", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AHDFIRE"}, {"sym": "TONBO", "name": "Tonbo Imaging India Limited", "sector": "Defence & aerospace", "status": "Strong", "note": "Holding above its listing price and close to its high.", "star": true, "listed": "23 Oct", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ATONBO"}, {"sym": "SFCTECH", "name": "SFC Environmental Technologies Limited", "sector": "Pollution & Treatment Controls", "status": "Strong", "note": "Holding above its listing price and close to its high.", "star": false, "listed": "03 Nov", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASFCTECH"}, {"sym": "CRYSTALCP", "name": "Crystal Crop Protection Limited", "sector": "Agricultural Inputs", "status": "Avoid", "note": "Trading below its listing-day price.", "star": false, "listed": "26 Nov", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ACRYSTALCP"}, {"sym": "SMT", "name": "Sahajanand Medical Technologies Limited", "sector": "Medical Devices", "status": "Watch", "note": "Above listing, but pulled back from its high. Wait for a new tight range.", "star": false, "listed": "23 Oct", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASMT"}], "others": [{"sym": "STYLEBAAZA", "name": "Baazar Style Retail Limited", "group": "Apparel Retail", "status": "Early", "setup": "tight", "r1m": 54.6, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASTYLEBAAZA"}, {"sym": "HINDOILEXP", "name": "Hindustan Oil Exploration Company Limited", "group": "Oil & Gas E&P", "status": "Early", "setup": "tight", "r1m": 44.4, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AHINDOILEXP"}, {"sym": "SUNSHINE", "name": "Sunshine Pictures Limited", "group": "Entertainment", "status": "Early", "setup": "tight", "r1m": 41.6, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASUNSHINE"}, {"sym": "SAMBHV", "name": "Sambhv Steel Tubes Limited", "group": "Steel", "status": "Hot", "setup": "tight", "r1m": 10.6, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASAMBHV"}, {"sym": "MOTILALOFS", "name": "Motilal Oswal Financial Services Ltd.", "group": "Capital markets", "status": "Early", "setup": "tight", "r1m": 22.8, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AMOTILALOFS"}, {"sym": "AGIIL", "name": "Agi Infra Limited", "group": "Real estate", "status": "Hot", "setup": "tight", "r1m": 25.9, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AAGIIL"}, {"sym": "KMEW", "name": "Knowledge Marine & Engineering Works Ltd.", "group": "Shipping", "status": "Early", "setup": "tight", "r1m": 12.9, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AKMEW"}, {"sym": "MBAPL", "name": "Madhya Bharat Agro Products Ltd.", "group": "Agricultural Inputs", "status": "Early", "setup": "tight", "r1m": 5.9, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AMBAPL"}, {"sym": "ABREL", "name": "Aditya Birla Real Estate Ltd.", "group": "Real Estate Services", "status": "Early", "setup": "tight", "r1m": 25.3, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AABREL"}, {"sym": "HMAAGRO", "name": "HMA Agro Industries Limited", "group": "Packaged foods", "status": "Hot", "setup": "pullback", "r1m": 74.1, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AHMAAGRO"}, {"sym": "THOMASCOOK", "name": "Thomas Cook (India) Ltd.", "group": "Travel Services", "status": "Early", "setup": "pullback", "r1m": 51.8, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ATHOMASCOOK"}, {"sym": "NEOGEN", "name": "NEOGEN CHEMICALS LTD.", "group": "Specialty chemicals", "status": "Hot", "setup": "pullback", "r1m": 33.5, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ANEOGEN"}, {"sym": "MILKYMIST", "name": "Milky Mist Dairy Food Limited", "group": "Packaged foods", "status": "Hot", "setup": "pullback", "r1m": 16.1, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AMILKYMIST"}, {"sym": "MARSONS", "name": "Marsons Limited", "group": "Electrical equipment", "status": "Early", "setup": "pullback", "r1m": 13.5, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AMARSONS"}, {"sym": "KALYANKJIL", "name": "Kalyan Jewellers India Ltd.", "group": "Luxury Goods", "status": "Hot", "setup": "pullback", "r1m": 33.3, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AKALYANKJIL"}, {"sym": "PNB", "name": "Punjab National Bank", "group": "Banks", "status": "Hot", "setup": "pullback", "r1m": 23.3, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3APNB"}, {"sym": "KDDL", "name": "KDDL Limited", "group": "Luxury Goods", "status": "Hot", "setup": "pullback", "r1m": 21.0, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AKDDL"}, {"sym": "TIMETECHNO", "name": "Time Technoplast Ltd.", "group": "Packaging & Containers", "status": "Early", "setup": "pullback", "r1m": 23.6, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ATIMETECHNO"}, {"sym": "IREDA", "name": "Indian Renewable Energy Development Agency Ltd.", "group": "NBFCs & lenders", "status": "Early", "setup": "pullback", "r1m": 21.7, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AIREDA"}, {"sym": "SAFARI", "name": "Safari Industries (India) Ltd.", "group": "Footwear & Accessories", "status": "Early", "setup": "pullback", "r1m": 25.7, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASAFARI"}, {"sym": "J&KBANK", "name": "Jammu & Kashmir Bank Ltd.", "group": "Banks", "status": "Hot", "setup": "pullback", "r1m": 23.1, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AJ%26KBANK"}, {"sym": "ATHERENERG", "name": "Ather Energy Ltd.", "group": "Auto makers", "status": "Early", "setup": "pullback", "r1m": 8.5, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AATHERENERG"}, {"sym": "AONESTEELS", "name": "A-One Steels India Limited", "group": "Steel", "status": "Hot", "setup": "", "r1m": 45.7, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AAONESTEELS"}, {"sym": "ARIS", "name": "Arisinfra Solutions Limited", "group": "Engineering & construction", "status": "Early", "setup": "", "r1m": 40.9, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AARIS"}, {"sym": "HEGAM", "name": "HEG Advanced Materials Ltd.", "group": "Electrical equipment", "status": "Early", "setup": "", "r1m": 47.0, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AHEGAM"}, {"sym": "SHALPAINTS", "name": "Shalimar Paints Limited", "group": "Specialty chemicals", "status": "Hot", "setup": "", "r1m": 48.1, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASHALPAINTS"}, {"sym": "STLNETWORK", "name": "STL Networks Limited", "group": "Telecom Services", "status": "Early", "setup": "", "r1m": 30.6, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASTLNETWORK"}, {"sym": "CUPID", "name": "Cupid Ltd.", "group": "Household & Personal Products", "status": "Early", "setup": "", "r1m": 30.0, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ACUPID"}, {"sym": "INDOMIM", "name": "INDO-MIM Limited", "group": "Metal Fabrication", "status": "Early", "setup": "", "r1m": 15.4, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AINDOMIM"}, {"sym": "PARAGMILK", "name": "Parag Milk Foods Limited", "group": "Packaged foods", "status": "Hot", "setup": "", "r1m": 43.2, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3APARAGMILK"}, {"sym": "STEAMHOUSE", "name": "Steamhouse India Limited", "group": "Gas distribution", "status": "Early", "setup": "", "r1m": 37.0, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASTEAMHOUSE"}, {"sym": "ABDL", "name": "Allied Blenders and Distillers Ltd.", "group": "Beverages - Wineries & Distilleries", "status": "Early", "setup": "", "r1m": 26.1, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AABDL"}, {"sym": "AEROPLANE", "name": "Amir Chand Jagdish Kumar (Exports) Limited", "group": "Farm Products", "status": "Early", "setup": "", "r1m": 18.4, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AAEROPLANE"}, {"sym": "DHANBANK", "name": "Dhanlaxmi Bank Limited", "group": "Banks", "status": "Hot", "setup": "", "r1m": 35.7, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ADHANBANK"}, {"sym": "IGIL", "name": "International Gemological Institute Ltd.", "group": "Other Precious Metals & Mining", "status": "Early", "setup": "", "r1m": 22.6, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AIGIL"}, {"sym": "ANGELONE", "name": "Angel One Ltd.", "group": "Capital markets", "status": "Early", "setup": "", "r1m": 25.5, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AANGELONE"}, {"sym": "HUBTOWN", "name": "Hubtown Limited", "group": "Real estate", "status": "Hot", "setup": "", "r1m": 33.4, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AHUBTOWN"}, {"sym": "PDSL", "name": "PDS Ltd.", "group": "Specialty Business Services", "status": "Early", "setup": "", "r1m": 34.1, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3APDSL"}, {"sym": "FORCEMOT", "name": "Force Motors Ltd.", "group": "Auto makers", "status": "Early", "setup": "", "r1m": 29.0, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AFORCEMOT"}, {"sym": "SHARDAMOTR", "name": "Sharda Motor Industries Limited", "group": "Auto parts", "status": "Hot", "setup": "", "r1m": 29.8, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASHARDAMOTR"}, {"sym": "TECHNOCRAF", "name": "Technocraft Ventures Limited", "group": "Infrastructure Operations", "status": "Early", "setup": "", "r1m": 9.8, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ATECHNOCRAF"}, {"sym": "MEESHO", "name": "Meesho Ltd.", "group": "Internet Retail", "status": "Early", "setup": "", "r1m": 20.5, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AMEESHO"}, {"sym": "ONEPOINT", "name": "One Point One Solutions Limited", "group": "Specialty Business Services", "status": "Early", "setup": "", "r1m": 8.6, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AONEPOINT"}, {"sym": "SANSERA", "name": "Sansera Engineering Ltd.", "group": "Auto parts", "status": "Hot", "setup": "", "r1m": 20.7, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASANSERA"}, {"sym": "PCJEWELLER", "name": "PC Jeweller Ltd.", "group": "Luxury Goods", "status": "Hot", "setup": "", "r1m": 3.2, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3APCJEWELLER"}, {"sym": "DYNAMATECH", "name": "Dynamatic Technologies Ltd.", "group": "Auto parts", "status": "Hot", "setup": "", "r1m": 20.7, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ADYNAMATECH"}, {"sym": "PGIL", "name": "Pearl Global Industries Ltd.", "group": "Apparel", "status": "Early", "setup": "", "r1m": 19.1, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3APGIL"}, {"sym": "ACE", "name": "Action Construction Equipment Ltd.", "group": "Farm & Heavy Construction Machinery", "status": "Early", "setup": "", "r1m": 25.7, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AACE"}, {"sym": "BANKINDIA", "name": "Bank of India", "group": "Banks", "status": "Hot", "setup": "", "r1m": 26.6, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ABANKINDIA"}, {"sym": "MAHABANK", "name": "Bank of Maharashtra", "group": "Banks", "status": "Hot", "setup": "", "r1m": 24.1, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AMAHABANK"}, {"sym": "URBANCO", "name": "Urban Company Ltd.", "group": "Software", "status": "Early", "setup": "", "r1m": 23.8, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AURBANCO"}, {"sym": "WHEELS", "name": "Wheels India Limited", "group": "Auto parts", "status": "Hot", "setup": "", "r1m": -1.1, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AWHEELS"}, {"sym": "AEGISVOPAK", "name": "Aegis Vopak Terminals Ltd.", "group": "Oil & Gas Equipment & Services", "status": "Early", "setup": "", "r1m": 28.5, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AAEGISVOPAK"}, {"sym": "DALMIASUG", "name": "Dalmia Bharat Sugar and Industries Limited", "group": "Confectioners", "status": "Early", "setup": "", "r1m": 26.3, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ADALMIASUG"}, {"sym": "HONASA", "name": "Honasa Consumer Ltd.", "group": "Household & Personal Products", "status": "Early", "setup": "", "r1m": 21.3, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AHONASA"}, {"sym": "SUBEXLTD", "name": "Subex Limited", "group": "Software", "status": "Early", "setup": "", "r1m": 24.8, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASUBEXLTD"}, {"sym": "AETHER", "name": "Aether Industries Ltd.", "group": "Specialty chemicals", "status": "Hot", "setup": "", "r1m": 24.7, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AAETHER"}, {"sym": "UNOMINDA", "name": "UNO Minda Ltd.", "group": "Auto parts", "status": "Hot", "setup": "", "r1m": 25.3, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AUNOMINDA"}, {"sym": "ANTHEM", "name": "Anthem Biosciences Ltd.", "group": "Biotechnology", "status": "Early", "setup": "", "r1m": 22.0, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AANTHEM"}, {"sym": "SIGNATURE", "name": "Signatureglobal (India) Ltd.", "group": "Real estate", "status": "Hot", "setup": "", "r1m": 23.9, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASIGNATURE"}, {"sym": "AEGISLOG", "name": "Aegis Logistics Ltd.", "group": "Oil refining & marketing", "status": "Early", "setup": "", "r1m": 18.9, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AAEGISLOG"}, {"sym": "MAXHEALTH", "name": "Max Healthcare Institute Ltd.", "group": "Hospitals", "status": "Early", "setup": "", "r1m": 21.5, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AMAXHEALTH"}, {"sym": "LEAPIND", "name": "LEAP India Limited", "group": "Logistics", "status": "Early", "setup": "", "r1m": 29.3, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ALEAPIND"}, {"sym": "SKYWAYS", "name": "Skyways Air Services Limited", "group": "Logistics", "status": "Early", "setup": "", "r1m": 24.4, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASKYWAYS"}, {"sym": "CYIENTDLM", "name": "Cyient DLM Limited", "group": "Electronics manufacturing (EMS)", "status": "Early", "setup": "", "r1m": 12.2, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ACYIENTDLM"}, {"sym": "SSWL", "name": "Steel Strips Wheels Limited", "group": "Auto parts", "status": "Hot", "setup": "", "r1m": -14.2, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASSWL"}, {"sym": "POLICYBZR", "name": "PB Fintech Ltd.", "group": "Insurance Brokers", "status": "Early", "setup": "", "r1m": 30.1, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3APOLICYBZR"}, {"sym": "RATNAVEER", "name": "Ratnaveer Precision Engineering Limited", "group": "Steel", "status": "Hot", "setup": "extended", "r1m": 26.5, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ARATNAVEER"}, {"sym": "PARAS", "name": "Paras Defence and Space Technologies Ltd.", "group": "Defence & shipbuilding", "status": "Early", "setup": "extended", "r1m": 26.6, "tv": "https://www.tradingview.com/chart/?symbol=NSE%3APARAS"}], "broad": [{"group": "Logistics", "n": 5, "up": 5, "share": 100, "above20": 80, "med1m": 11.6, "leaders": 2, "stocks": [{"sym": "LEAPIND", "name": "LEAP India Limited", "r1m": 29.3, "setup": "", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ALEAPIND"}, {"sym": "SKYWAYS", "name": "Skyways Air Services Limited", "r1m": 24.4, "setup": "", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASKYWAYS"}, {"sym": "DELHIVERY", "name": "Delhivery Ltd.", "r1m": 11.6, "setup": "tight", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ADELHIVERY"}, {"sym": "TVSSCS", "name": "TVS Supply Chain Solutions Ltd.", "r1m": 11.6, "setup": "", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ATVSSCS"}]}, {"group": "Real estate", "n": 13, "up": 10, "share": 77, "above20": 85, "med1m": 15.2, "leaders": 3, "stocks": [{"sym": "HUBTOWN", "name": "Hubtown Limited", "r1m": 33.4, "setup": "", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AHUBTOWN"}, {"sym": "AGIIL", "name": "Agi Infra Limited", "r1m": 25.9, "setup": "tight", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AAGIIL"}, {"sym": "SIGNATURE", "name": "Signatureglobal (India) Ltd.", "r1m": 23.9, "setup": "", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASIGNATURE"}, {"sym": "LODHA", "name": "Lodha Developers Ltd.", "r1m": 17.3, "setup": "pullback", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ALODHA"}]}, {"group": "Defence & shipbuilding", "n": 15, "up": 9, "share": 60, "above20": 93, "med1m": 11.2, "leaders": 1, "stocks": [{"sym": "PARAS", "name": "Paras Defence and Space Technologies Ltd.", "r1m": 26.6, "setup": "extended", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3APARAS"}, {"sym": "AVANTEL", "name": "Avantel Limited", "r1m": 15.5, "setup": "", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AAVANTEL"}, {"sym": "BEML", "name": "BEML Ltd.", "r1m": 14.8, "setup": "", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ABEML"}, {"sym": "ASTRAMICRO", "name": "Astra Microwave Products Ltd.", "r1m": 13.1, "setup": "", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AASTRAMICRO"}]}, {"group": "Beverages - Wineries & Distilleries", "n": 4, "up": 2, "share": 50, "above20": 75, "med1m": 13.1, "leaders": 1, "stocks": [{"sym": "ABDL", "name": "Allied Blenders and Distillers Ltd.", "r1m": 26.1, "setup": "", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AABDL"}, {"sym": "TI", "name": "Tilaknagar Industries Ltd.", "r1m": 18.0, "setup": "tight", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ATI"}]}, {"group": "Solar", "n": 6, "up": 3, "share": 50, "above20": 100, "med1m": 11.6, "leaders": 0, "stocks": [{"sym": "SWSOLAR", "name": "Sterling and Wilson Renewable Energy Ltd.", "r1m": 16.4, "setup": "pullback", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASWSOLAR"}, {"sym": "EMMVEE", "name": "Emmvee Photovoltaic Power Ltd.", "r1m": 15.4, "setup": "", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AEMMVEE"}, {"sym": "VIKRAMSOLR", "name": "Vikram Solar Ltd.", "r1m": 13.7, "setup": "", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AVIKRAMSOLR"}]}, {"group": "Diagnostics & Research", "n": 6, "up": 3, "share": 50, "above20": 83, "med1m": 9.6, "leaders": 0, "stocks": [{"sym": "SAILIFE", "name": "Sai Life Sciences Ltd.", "r1m": 19.7, "setup": "tight", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASAILIFE"}, {"sym": "VIJAYA", "name": "Vijaya Diagnostic Centre Ltd.", "r1m": 12.8, "setup": "tight", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AVIJAYA"}, {"sym": "SYNGENE", "name": "Syngene International Ltd.", "r1m": 10.1, "setup": "tight", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASYNGENE"}]}, {"group": "Apparel Retail", "n": 4, "up": 2, "share": 50, "above20": 75, "med1m": 6.2, "leaders": 1, "stocks": [{"sym": "STYLEBAAZA", "name": "Baazar Style Retail Limited", "r1m": 54.6, "setup": "tight", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASTYLEBAAZA"}, {"sym": "TRENT", "name": "Trent Ltd.", "r1m": 10.5, "setup": "pullback", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ATRENT"}]}], "broad_rule": {"min": 0, "up": 0, "share": 0, "above": 0}, "flow": {"headline": "Money is flowing into SMALL CAPS", "sub": "Small caps scored 8 of 12 points and had the most stocks above the 20-day average.", "segments": [{"name": "Large cap", "n": 100, "points": 4, "wins": [], "r1w": 0.06, "r1m": 3.87, "breadth": 48.0, "share_now": 45.5, "share_chg": -1.66, "flow": 1.01, "trend_up": false, "lead": false}, {"name": "Mid cap", "n": 147, "points": 6, "wins": ["r1m", "share_chg"], "r1w": -0.35, "r1m": 4.51, "breadth": 46.3, "share_now": 28.3, "share_chg": 3.87, "flow": 1.22, "trend_up": false, "lead": false}, {"name": "Small cap", "n": 228, "points": 8, "wins": ["breadth"], "r1w": 0.31, "r1m": 4.11, "breadth": 51.8, "share_now": 19.0, "share_chg": -1.34, "flow": 0.98, "trend_up": true, "lead": true}, {"name": "Micro cap", "n": 147, "points": 6, "wins": ["r1w"], "r1w": 0.65, "r1m": 3.01, "breadth": 46.9, "share_now": 7.3, "share_chg": -0.87, "flow": 0.94, "trend_up": false, "lead": false}], "perf": {"dates": ["03 Nov", "04 Nov", "05 Nov", "06 Nov", "09 Nov", "11 Nov", "12 Nov", "13 Nov", "16 Nov", "17 Nov", "18 Nov", "19 Nov", "20 Nov", "23 Nov", "25 Nov", "26 Nov", "27 Nov", "30 Nov", "01 Dec", "02 Dec", "03 Dec", "04 Dec"], "series": {"Large cap": [100.0, 101.4, 103.13, 103.81, 104.37, 105.42, 105.41, 104.61, 104.58, 104.76, 103.62, 105.07, 105.67, 104.32, 105.42, 105.55, 105.02, 106.64, 106.22, 105.39, 105.46, 105.27], "Mid cap": [100.0, 101.96, 103.87, 103.52, 104.32, 105.25, 105.92, 105.39, 105.04, 105.3, 104.1, 105.32, 105.78, 104.84, 104.97, 105.14, 105.17, 106.66, 106.58, 105.46, 105.47, 105.23], "Small cap": [100.0, 102.16, 103.16, 102.21, 103.36, 104.59, 105.68, 105.28, 104.13, 104.2, 103.55, 104.31, 104.1, 103.33, 103.2, 103.75, 104.28, 104.74, 105.83, 105.22, 105.49, 105.22], "Micro cap": [100.0, 102.66, 103.93, 102.43, 103.83, 105.96, 107.01, 106.74, 105.0, 105.29, 104.27, 104.93, 103.91, 103.24, 102.61, 102.67, 103.77, 104.48, 105.17, 104.9, 105.08, 105.09]}}, "share": {"labels": ["11 Sep", "21 Sep", "28 Sep", "06 Oct", "13 Oct", "21 Oct", "28 Oct", "04 Nov", "12 Nov", "19 Nov", "27 Nov", "04 Dec"], "series": {"Large cap": [39.57, 39.23, 38.9, 49.01, 45.62, 48.11, 44.83, 46.05, 48.8, 44.6, 48.5, 45.48], "Mid cap": [23.05, 26.21, 24.93, 22.57, 22.32, 21.7, 22.13, 21.72, 24.97, 24.04, 26.52, 28.26], "Small cap": [27.05, 25.98, 26.4, 21.63, 23.49, 20.97, 23.75, 23.54, 18.8, 22.72, 16.94, 18.98], "Micro cap": [10.34, 8.57, 9.77, 6.8, 8.57, 9.22, 9.3, 8.69, 7.43, 8.64, 8.05, 7.28]}}}, "ivm": {"ok": true, "side": "IPO", "headline": "IPOs are stronger right now", "sub": "IPO stocks won 5 of 5 tests, main board won 0.", "advice": "IPOs first. If you find one IPO setup and one main board setup of the same quality, take the IPO (or give it the bigger size). Take main board trades only when the setup is A+.", "weak": "", "inside": "", "pts": {"IPO": 5, "Main": 0}, "n_tests": 5, "tests": [{"key": "r1w", "label": "1-week move (median stock)", "ipo": 2.97, "main": 0.29, "win": "IPO"}, {"key": "r10", "label": "2-week move (median stock)", "ipo": 1.52, "main": -0.38, "win": "IPO"}, {"key": "rising", "label": "Stocks up recently", "ipo": 60.81, "main": 47.86, "win": "IPO"}, {"key": "net_big", "label": "Big movers: stocks up minus down", "ipo": 9.46, "main": 4.29, "win": "IPO"}, {"key": "index", "label": "Index 2-week move: Nifty IPO vs Midcap 100", "ipo": 2.58, "main": 0.67, "win": "IPO"}], "tiles": [{"name": "New IPOs", "note": "listed recently", "n": 13, "r1w": 2.14, "r10": 1.77, "rising": 76.92}, {"name": "IPOs of the last year", "note": "listed earlier in the last year", "n": 61, "r1w": 2.98, "r10": 1.5, "rising": 57.38}, {"name": "Main board", "note": "listed over 1 year ago", "n": 700, "r1w": 0.29, "r10": -0.38, "rising": 47.86}], "indices": [{"name": "Nifty IPO", "r1w": 2.9034907597535797, "r10": 2.5791132762926328}, {"name": "Nifty Midcap 100", "r1w": 0.3089109615288077, "r10": 0.6701079442558378}], "ipo_index_ok": true, "history": [{"day": "20 Nov", "side": "Main"}, {"day": "23 Nov", "side": "Even"}, {"day": "25 Nov", "side": "Even"}, {"day": "26 Nov", "side": "Even"}, {"day": "27 Nov", "side": "Even"}, {"day": "30 Nov", "side": "Main"}, {"day": "01 Dec", "side": "Even"}, {"day": "02 Dec", "side": "IPO"}, {"day": "03 Dec", "side": "IPO"}, {"day": "04 Dec", "side": "IPO"}], "hist_text": "Last 10 days: IPOs stronger on 3, main board on 2, level on 5.", "n_ipo": 74, "n_main": 700, "chart": {"dates": ["03 Nov", "04 Nov", "05 Nov", "06 Nov", "09 Nov", "11 Nov", "12 Nov", "13 Nov", "16 Nov", "17 Nov", "18 Nov", "19 Nov", "20 Nov", "23 Nov", "25 Nov", "26 Nov", "27 Nov", "30 Nov", "01 Dec", "02 Dec", "03 Dec", "04 Dec"], "series": {"IPO stocks": [100.0, 102.61, 103.46, 102.19, 103.32, 105.51, 106.75, 108.08, 107.47, 107.58, 106.24, 107.0, 105.89, 105.18, 104.05, 105.27, 105.93, 106.62, 108.08, 108.16, 109.35, 109.46], "Main board stocks": [100.0, 102.31, 103.63, 102.79, 103.85, 105.27, 106.13, 105.73, 104.85, 105.07, 104.12, 104.95, 104.7, 103.87, 103.83, 104.12, 104.63, 105.65, 106.27, 105.76, 105.91, 105.78], "Nifty IPO": [100.0, 101.73, 104.15, 102.78, 103.86, 105.32, 106.6, 107.02, 106.03, 106.23, 104.98, 105.7, 105.58, 104.25, 104.31, 105.0, 105.36, 106.76, 107.32, 106.65, 107.72, 108.42], "Nifty Midcap 100": [100.0, 101.55, 103.46, 103.43, 104.14, 104.99, 105.88, 105.62, 105.09, 105.35, 104.07, 105.17, 105.86, 104.79, 105.1, 105.44, 105.55, 107.48, 107.05, 105.94, 105.89, 105.87]}}, "setups": [{"sym": "SUNSHINE", "name": "Sunshine Pictures Limited", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ASUNSHINE", "tag": "tight"}, {"sym": "MILKYMIST", "name": "Milky Mist Dairy Food Limited", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AMILKYMIST", "tag": "pullback"}, {"sym": "MARSONS", "name": "Marsons Limited", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AMARSONS", "tag": "pullback"}, {"sym": "ZETWERK", "name": "Zetwerk Manufacturing Businesses Limited", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AZETWERK", "tag": "new"}, {"sym": "BLSPOLY", "name": "BLS Polymers Limited", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3ABLSPOLY", "tag": "new"}, {"sym": "HEGRAPHITE", "name": "HEG Limited", "tv": "https://www.tradingview.com/chart/?symbol=NSE%3AHEGRAPHITE", "tag": "new"}]}}</script>
+<script>
+(function () {
+const D = JSON.parse(document.getElementById('payload').textContent), M = D.meta, S = D.sa, $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const COL = {Hot: 'var(--good)', Early: 'var(--warning)', Quiet: 'var(--ink2)', Strong: 'var(--good)', Neutral: 'var(--warning)', Weak: 'var(--critical)', Watch: 'var(--warning)', Avoid: 'var(--critical)',
+  'Too new': 'var(--ink2)', 'Size big': 'var(--good)', 'Play small': 'var(--warning)', 'Stay in cash': 'var(--critical)'};
+const ICON = {Hot: '\u25b2', Early: '\u25c6', Quiet: '\u2022', Strong: '\u25b2', Neutral: '\u25c6', Weak: '\u25bc', Watch: '\u25c6', Avoid: '\u25bc', 'Too new': '\u2022',
+  'Size big': '\u25b2', 'Play small': '\u25c6', 'Stay in cash': '\u25a0'};
+const pill = (v, style) => `<span class="pill" ${style || ''}><span class="dot" style="width:8px;height:8px;background:${COL[v]}"></span>${ICON[v]} ${v}</span>`;
+const checks = list => '<ul class="checks">' + list.map(c => `<li><span class="ic ${c.ok ? 'ok' : 'no'}">${c.ok ? '\u2713' : '\u2715'}</span><span>${esc(c.text)}</span></li>`).join('') + '</ul>';
+
+if (M.sample) $('banner').innerHTML = '<div class="sample">SAMPLE PAGE WITH MADE-UP DATA - your real report will show the actual market.</div>';
+const liq = `${M.caps}`;
+$('subline').textContent = `NSE \u00b7 prices up to ${M.data_date}`;
+document.querySelectorAll('.liq').forEach(e => e.textContent = liq);
+document.querySelectorAll('.caps').forEach(e => e.textContent = 'liquid ' + M.caps);
+document.querySelectorAll('.topn').forEach(e => e.textContent = D.top.length);
+$('ipotab').textContent = `IPOs (${D.ipos.length})`;
+$('ipodays').textContent = M.ipo_days;
+
+// ---------- Situational awareness ----------
+$('meter').innerHTML = ['Stay in cash', 'Play small', 'Size big'].map(f => `<div class="${f === S.final ? 'on ' + f.split(' ')[0] : ''}"
+  style="${f === S.final ? 'background:' + COL[f] : ''}">${ICON[f]} ${f}</div>`).join('');
+$('overall-text').textContent = S.final_text;
+if (S.caps.length) $('caps').innerHTML = `\u26a0 The market alone says <b>${S.overall}</b>, lowered to <b>${S.final}</b> because ${esc(S.caps.join(' and '))}.`;
+(function () {
+  const h = S.history.filter(x => x.frame);
+  let same = 0; for (let i = h.length - 1; i >= 0 && h[i].frame === h[h.length - 1].frame; i--) same++;
+  $('hist').innerHTML = '<span style="margin-right:4px">Last 10 days:</span>' + S.history.map(x =>
+    `<span class="b" title="${x.day}: ${x.frame || 'no data'}" style="background:${x.frame ? COL[x.frame] : 'var(--line)'}"></span>`).join('') +
+    `<span style="margin-left:8px">${h.length ? `market verdict "${h[h.length - 1].frame}" for ${same} day${same === 1 ? '' : 's'} in a row` : ''}</span>`;
+})();
+(function () {
+  const T = S.trades;
+  if (!T || T.n < 5) {
+    $('trades').innerHTML = `<div class="sub">${T && T.n ? `Only ${T.n} trade${T.n === 1 ? '' : 's'} recorded so far. Add at least 5.` : 'No trades recorded yet.'}
+      </div>`;
+    return;
+  }
+  const col = {working: 'var(--good)', flat: 'var(--warning)', 'not working': 'var(--critical)'}[T.status];
+  $('trades').innerHTML = `<div style="display:flex;gap:10px;align-items:center"><span class="dot" style="background:${col}"></span>
+    <b>Your trades are ${T.status}</b></div>
+    <div class="sub" style="margin-top:4px">${T.wins} wins, ${T.losses} losses \u00b7 average win +${T.avg_win}% \u00b7 average loss \u2212${T.avg_loss}% \u00b7
+    on average each trade made ${T.exp >= 0 ? '+' : '\u2212'}${Math.abs(T.exp)}%. ${T.status === 'not working' ? 'Cut size until your setups start working again.' :
+    T.status === 'working' ? 'Your method is in sync with the market.' : 'Keep size moderate.'}</div>`;
+})();
+$('chk1').innerHTML = `<div style="margin-top:6px">${pill(S.chk1.frame, 'style="margin-left:0"')}</div><p style="margin:8px 0 0">${esc(S.chk1.text)}</p>` + checks(S.chk1.checks);
+$('chk2').innerHTML = `<div style="margin-top:6px">${pill(S.chk2.frame, 'style="margin-left:0"')}</div><p style="margin:8px 0 0">${esc(S.chk2.text)}</p>` + checks(S.chk2.checks);
+const V = S.vitals;
+const yesno = (ok, a, b) => `<span class="${ok ? 'ok' : 'no'}">${ok ? '\u2713 ' + a : '\u2715 ' + b}</span>`;
+$('vitals').innerHTML = [
+  [`${V.mid_name} above its short-term averages, trend up`, yesno(V.mid_ok, 'Yes', 'No')],
+  [`${V.small_name} above its short-term averages`, yesno(V.small_ok, 'Yes', 'No')],
+  ['Leaders in an uptrend', V.leaders_pct == null ? '-' : V.leaders_pct + '%'],
+  ['Stocks in a short-term uptrend', `${V.p10}%`],
+  ['Stocks in a medium-term uptrend', `${V.p20}%`],
+  ['Advancing vs declining', `${V.r10} ${V.r10 >= 2 ? '(strong)' : V.r10 >= 1 ? '(mixed)' : '(weak)'}`],
+  [`Last 2 weeks: big movers up vs down`, `${V.q_up} vs ${V.q_dn}`],
+  ['Breakouts working (last 2 weeks)', V.work_pct == null ? 'none to judge' : `${V.work_pct}% worked, ${V.fail_pct}% failed`],
+  ['Episodic pivots in the last 2 weeks (still holding)', `${V.ep_n} (${V.ep_hold})`],
+  [`Distribution days on ${V.mid_name}`, V.dist == null ? '-' : (V.dist >= 6 ? `<span class="no">\u26a0 ${V.dist} (heavy selling)</span>` : V.dist >= 4 ? `${V.dist} (watch)` : `<span class="ok">\u2713 ${V.dist}</span>`)],
+  ['False breakouts', V.false_trend],
+  ['New breakouts this week', `${V.fresh}${V.fresh ? ` (${V.fresh_failed} already failed)` : ''}`],
+].map(r => `<div>${esc(r[0])}</div><div>${r[1]}</div>`).join('');
+
+(function () {
+  const up = S.chart.up, dn = S.chart.down, days = S.chart.days, n = up.length;
+  const W = 840, H = 230, m = {l: 34, r: 8, t: 10, b: 24}, pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const mx = Math.max(5, ...up, ...dn), mid = m.t + ph / 2, sc = (ph / 2 - 4) / mx;
+  const band = pw / n, bw = Math.min(22, band * 0.6);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Stocks up and down 4 percent per day">`;
+  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${mid}" y2="${mid}" stroke="var(--axis)"/>`;
+  s += `<text x="${m.l - 6}" y="${m.t + 10}" text-anchor="end" font-size="11" fill="var(--ink2)">${mx}</text><text x="${m.l - 6}" y="${H - m.b}" text-anchor="end" font-size="11" fill="var(--ink2)">${mx}</text>`;
+  for (let i = 0; i < n; i++) {
+    const cx = m.l + band * i + band / 2, hu = up[i] * sc, hd = dn[i] * sc, r = Math.min(4, bw / 2);
+    if (hu > 0) s += `<path d="M${cx - bw / 2},${mid - 1} V${mid - 1 - hu + Math.min(r, hu)} Q${cx - bw / 2},${mid - 1 - hu} ${cx - bw / 2 + r},${mid - 1 - hu} H${cx + bw / 2 - r} Q${cx + bw / 2},${mid - 1 - hu} ${cx + bw / 2},${mid - 1 - hu + Math.min(r, hu)} V${mid - 1} Z" fill="var(--pos)"><title>${days[i]}: ${up[i]} up</title></path>`;
+    if (hd > 0) s += `<path d="M${cx - bw / 2},${mid + 1} V${mid + 1 + hd - Math.min(r, hd)} Q${cx - bw / 2},${mid + 1 + hd} ${cx - bw / 2 + r},${mid + 1 + hd} H${cx + bw / 2 - r} Q${cx + bw / 2},${mid + 1 + hd} ${cx + bw / 2},${mid + 1 + hd - Math.min(r, hd)} V${mid + 1} Z" fill="var(--neg)"><title>${days[i]}: ${dn[i]} down</title></path>`;
+    if (i % 4 === 0 || i === n - 1) s += `<text x="${cx}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--ink2)">${days[i]}</text>`;
+  }
+  $('chart').innerHTML = s + '</svg>';
+})();
+
+// ---------- Main board ----------
+$('mood').innerHTML = `<span class="dot" style="width:16px;height:16px;background:${COL[S.final]}"></span>
+  <div><b>Market: ${S.final}</b><div class="sub">${esc(S.final_text)} See the Situational awareness tab.</div></div>`;
+$('leader-rule').textContent = M.leader_rule;
+$('caps-lead').textContent = M.caps;
+const SETUP_LABEL = {tight: '\u2713 tight', pullback: '\u2713 pullback', extended: 'extended, wait'};
+const SUPPORT = {strong: 'most of the group is in an uptrend', some: 'part of the group is in an uptrend', thin: 'only the leaders are moving'};
+$('picks').innerHTML = D.top.length ? D.top.map((t, i) => `<div class="card pick">
+  <div class="num">${i + 1}</div>
+  <div><div class="pname">${esc(t.sector)}${pill(t.verdict)}<span class="star">${t.weeks >= 3 ? 'Top ' + M.top_n + ' for 3+ weeks' : t.weeks === 2 ? 'Top ' + M.top_n + ' for 2 weeks' : 'New this week'}</span></div>
+    <div class="why">${esc(t.reason)}</div>
+    <div class="sub" style="margin:-4px 0 10px">Broad support: <b>${t.support}</b> (${SUPPORT[t.support]})</div>
+    <div class="chips"><span class="lbl">Leaders to look at:</span>${t.stocks.map(s =>
+      `<a class="chip" href="${s.tv}" target="_blank" rel="noopener" title="${esc(s.name)}">${esc(s.sym)}${s.setup ? `<span class="setup ${s.setup}">${SETUP_LABEL[s.setup]}</span>` : ''}</a>`).join('')}</div>
+  </div></div>`).join('')
+  : '<div class="card">No momentum leaders right now. In markets like this, waiting in cash is usually best.</div>';
+const gItem = s => `<li>${esc(s.sector)}${s.leaders ? ` <span class="sub">(${s.leaders})</span>` : ''}${s.move ? `<span class="mv ${s.move}">${s.move === 'up' ? '\u25b2' : '\u25bc'}</span>` : ''}</li>`;
+$('groups').innerHTML = ['Hot', 'Early'].map(g => `<div class="card"><h3>${pill(g, 'style="margin-left:0"')}</h3>
+  <ul>${D.groups[g].length ? D.groups[g].map(gItem).join('') : '<li class="sub">None</li>'}</ul></div>`).join('') +
+  `<div class="card"><h3>${pill('Quiet', 'style="margin-left:0"')}</h3><details style="margin-top:8px"><summary class="sub" style="cursor:pointer">
+  ${D.groups.Quiet.length} groups with no momentum leaders (show)</summary><ul>${D.groups.Quiet.map(gItem).join('')}</ul></details></div>`;
+
+// ---------- Sectors where most stocks are moving ----------
+(function () {
+  const B = D.broad || [], R = D.broad_rule || {};
+  const LBL = {tight: '\u2713 tight', pullback: '\u2713 pullback', extended: 'extended, wait'};
+  $('broad-rule').textContent = 'Groups outside the top 5 where the whole group is moving.';
+  if (!B.length) { $('broad').innerHTML = '<div class="sub">None today outside the top 5.</div>'; return; }
+  $('broad').innerHTML = '<ul style="list-style:none;margin:0;padding:0">' + B.map(b => `<li style="padding:10px 0;border-top:1px solid var(--line)">
+    <b>${esc(b.group)}</b> <span class="sub">\u00b7 ${b.up} of ${b.n} stocks rising \u00b7 ${b.above20}% in an uptrend \u00b7 median 1M ${b.med1m > 0 ? '+' : ''}${b.med1m}%${b.leaders ? ' \u00b7 ' + b.leaders + ' leader' + (b.leaders > 1 ? 's' : '') : ''}</span>
+    <div class="chips" style="margin-top:6px">${b.stocks.map(s => `<a class="chip" href="${s.tv}" target="_blank" rel="noopener" title="${esc(s.name)}">${esc(s.sym)}${s.setup ? `<span class="setup ${s.setup}">${LBL[s.setup]}</span>` : ''}<span class="sub" style="font-weight:500;margin-left:6px">${s.r1m > 0 ? '+' : ''}${s.r1m}%</span></a>`).join('')}</div></li>`).join('') + '</ul>';
+})();
+
+// ---------- Momentum stocks outside the top 5 ----------
+(function () {
+  const O = D.others || [];
+  const LBL = {tight: '\u2713 tight', pullback: '\u2713 pullback', extended: 'extended, wait'};
+  const chip = s => `<a class="chip" href="${s.tv}" target="_blank" rel="noopener" title="${esc(s.name)}">${esc(s.sym)}${s.setup ? `<span class="setup ${s.setup}">${LBL[s.setup]}</span>` : ''}<span class="sub" style="font-weight:500;margin-left:6px">${esc(s.group)}${s.r1m != null ? ' \u00b7 1M ' + (s.r1m > 0 ? '+' : '') + s.r1m + '%' : ''}</span></a>`;
+  if (!O.length) { $('others').innerHTML = '<div class="sub">None today: every momentum leader is already in the top 5 groups.</div>'; return; }
+  const ready = O.filter(s => s.setup === 'tight' || s.setup === 'pullback'), rest = O.filter(s => !(s.setup === 'tight' || s.setup === 'pullback'));
+  $('others').innerHTML = `<h3>In a buyable setup now (${ready.length})</h3>
+    <div class="chips" style="margin-top:8px">${ready.length ? ready.map(chip).join('') : '<span class="sub">None right now.</span>'}</div>
+    ${rest.length ? `<details style="margin-top:12px"><summary class="sub" style="cursor:pointer">All other momentum leaders outside the top 5 (${rest.length}) \u2013 show</summary>
+    <div class="chips" style="margin-top:8px">${rest.map(chip).join('')}</div></details>` : ''}`;
+})();
+
+// ---------- Money flow ----------
+(function () {
+  const F = D.flow;
+  if (!F) { $('flow-head').textContent = 'Money flow is not available today'; return; }
+  const SC = {'Large cap': 'var(--s1)', 'Mid cap': 'var(--s2)', 'Small cap': 'var(--s3)', 'Micro cap': 'var(--s4)'};
+  const rnd = v => (v == null || Math.abs(v) < 0.05) ? (v == null ? null : 0) : v;
+  const fp = (v, d = 1) => { v = rnd(v); return v == null ? '-' : (v > 0 ? '+' : (v < 0 ? '\u2212' : '')) + Math.abs(v).toFixed(d) + '%'; };
+  const cl = v => { v = rnd(v); return v == null ? '' : (v > 0 ? 'ok' : (v < 0 ? 'no' : '')); };
+  $('flow-head').textContent = F.headline;
+  $('flow-sub').textContent = F.sub;
+  $('flow-tiles').innerHTML = F.segments.map(t => {
+    const w = k => t.wins.includes(k) ? '<span class="win">best</span>' : '';
+    return `<div class="card tile ${t.lead ? 'lead' : ''}">${t.lead ? '<span class="badge">MONEY FLOWING HERE</span>' : ''}
+      <div class="tname"><span class="sw" style="background:${SC[t.name]}"></span>${t.name}</div>
+      <div class="sub" style="margin:2px 0 8px">${t.points} of 12 points \u00b7 ${t.n} liquid stocks</div>
+      <div class="metric"><span>1 week (median)</span><b class="${cl(t.r1w)}">${fp(t.r1w)}${w('r1w')}</b></div>
+      <div class="metric"><span>1 month (median)</span><b class="${cl(t.r1m)}">${fp(t.r1m)}${w('r1m')}</b></div>
+      <div class="metric"><span>In an uptrend</span><b>${t.breadth}%${w('breadth')}</b></div>
+      <div class="metric"><span>Share of money</span><b>${t.share_now.toFixed(1)}%</b></div>
+      <div class="metric"><span>Share change</span><b class="${cl(t.share_chg)}">${fp(t.share_chg).replace('%', ' pts')}${w('share_chg')}</b></div>
+      <div class="metric"><span>Money vs last month</span><b>${t.flow.toFixed(2)}\u00d7</b></div>
+      <div class="metric"><span>Trend</span><b class="${t.trend_up ? 'ok' : 'no'}">${t.trend_up ? '\u2713 Up' : '\u2715 Not up'}</b></div>
+    </div>`;
+  }).join('');
+  const names = F.segments.map(t => t.name);
+  ['perf-legend', 'share-legend'].forEach(id => $(id).innerHTML = names.map(n => `<span><i style="background:${SC[n]}"></i>${n}</span>`).join(''));
+  // line chart: 1-month performance
+  (function () {
+    const dates = F.perf.dates, ser = F.perf.series, n = dates.length, W = 440, H = 260, m = {l: 36, r: 66, t: 10, b: 24};
+    const pw = W - m.l - m.r, ph = H - m.t - m.b;
+    let lo = 100, hi = 100; names.forEach(k => ser[k].forEach(v => { lo = Math.min(lo, v); hi = Math.max(hi, v); }));
+    const pad = Math.max(1, (hi - lo) * 0.1); lo = Math.floor(lo - pad); hi = Math.ceil(hi + pad);
+    const X = i => m.l + i * pw / Math.max(1, n - 1), Y = v => m.t + ph - (v - lo) / (hi - lo) * ph;
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Segment performance, last 1 month">`;
+    const step = Math.max(1, Math.round((hi - lo) / 4));
+    for (let t = Math.ceil(lo / step) * step; t <= hi; t += step)
+      s += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(t)}" y2="${Y(t)}" stroke="${t === 100 ? 'var(--axis)' : 'var(--grid)'}"/><text x="${m.l - 6}" y="${Y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${t}</text>`;
+    [0, Math.floor((n - 1) / 2), n - 1].forEach(i => s += `<text x="${X(i)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}" font-size="11" fill="var(--ink2)">${dates[i]}</text>`);
+    const ends = [];
+    names.forEach(k => {
+      s += `<path d="${ser[k].map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join('')}" fill="none" stroke="${SC[k]}" stroke-width="2" stroke-linejoin="round"><title>${k}: ${fp(ser[k][n - 1] - 100)} in 1 month</title></path>`;
+      ends.push({k, v: ser[k][n - 1], y: Y(ser[k][n - 1])});
+    });
+    ends.sort((a, b) => a.y - b.y);
+    const fits = ends.every((e, i) => i === 0 || e.y - ends[i - 1].y >= 14);
+    ends.forEach(e => { s += `<circle cx="${X(n - 1)}" cy="${e.y}" r="4" fill="${SC[e.k]}" stroke="var(--surface)" stroke-width="2"/>`;
+      if (fits) s += `<text x="${X(n - 1) + 8}" y="${e.y + 4}" font-size="11.5" fill="var(--ink)">${e.k.replace(' cap', '')} ${fp(e.v - 100)}</text>`; });
+    $('perf-chart').innerHTML = s + '</svg>';
+  })();
+  // stacked columns: share of money traded
+  (function () {
+    const labels = F.share.labels, ser = F.share.series, n = labels.length, W = 440, H = 260, m = {l: 36, r: 70, t: 10, b: 24};
+    const pw = W - m.l - m.r, ph = H - m.t - m.b, band = pw / Math.max(1, n), bw = Math.min(20, band * 0.62), Y = v => m.t + ph - v / 100 * ph;
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Share of money traded by segment">`;
+    [0, 50, 100].forEach(t => s += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(t)}" y2="${Y(t)}" stroke="${t ? 'var(--grid)' : 'var(--axis)'}"/><text x="${m.l - 6}" y="${Y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${t}%</text>`);
+    labels.forEach((lab, i) => {
+      const cx = m.l + band * i + band / 2; let acc = 0;
+      if (i % 3 === (n - 1) % 3) s += `<text x="${cx}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--ink2)">${lab}</text>`;
+      names.forEach((k, j) => { const v = ser[k] ? ser[k][i] || 0 : 0; if (v <= 0) return;
+        const top = Y(acc + v), bot = Y(acc), last = j === names.length - 1, h = Math.max(0, bot - top - (last ? 0 : 2));
+        s += `<rect x="${cx - bw / 2}" y="${last ? top : top + 2}" width="${bw}" height="${h}" rx="${last ? 3 : 0}" fill="${SC[k]}"><title>${k}: ${v.toFixed(1)}% of money (5 days to ${lab})</title></rect>`;
+        acc += v; });
+    });
+    if (n) { const cx = m.l + band * (n - 1) + band / 2; let acc = 0; const pos = [];
+      names.forEach(k => { const v = ser[k] ? ser[k][n - 1] || 0 : 0; pos.push({k, v, y: (Y(acc) + Y(acc + v)) / 2}); acc += v; });
+      pos.sort((a, b) => a.y - b.y);
+      if (pos.every((p, j) => j === 0 || p.y - pos[j - 1].y >= 13)) pos.forEach(p => s += `<text x="${cx + bw / 2 + 6}" y="${p.y + 4}" font-size="11.5" fill="var(--ink)">${p.k.replace(' cap', '')} ${p.v.toFixed(0)}%</text>`); }
+    $('share-chart').innerHTML = s + '</svg>';
+  })();
+})();
+
+// ---------- IPO vs Main ----------
+(function () {
+  const I = D.ivm;
+  const tabBtn = document.querySelector('.tabs button[data-t="ivm"]');
+  if (!I || !I.ok) {
+    $('ivm-head').innerHTML = `<div class="eyebrow">Where is the momentum: IPOs or main board?</div><h2 style="margin-top:6px">Not available today</h2><div class="sub">${esc(I && I.reason ? I.reason : 'Not enough data today.')}</div>`;
+    ['ivm-score', 'ivm-tiles', 'ivm-chartcard', 'ivm-setups'].forEach(id => $(id).hidden = true);
+    return;
+  }
+  const SIDE = {IPO: 'var(--s2)', Main: 'var(--s1)', Even: 'var(--ink2)'};
+  const VERD = {IPO: 'IPOs first', Main: 'Main board first', Even: 'Even: best chart'};
+  const sg = (v, d = 1) => v == null ? '-' : (v > 0.05 ? '+' : (v < -0.05 ? '\u2212' : '')) + Math.abs(v).toFixed(d) + '%';
+  const tone = v => v == null ? '' : (v > 0.05 ? 'ok' : (v < -0.05 ? 'no' : ''));
+  const meter = ['Main', 'Even', 'IPO'].map(k => `<div class="${k === I.side ? 'on' : ''}" style="${k === I.side ? 'background:' + SIDE[k] : ''}">${VERD[k]}</div>`).join('');
+  const hist = I.history.map(h => `<span class="b" title="${h.day}: ${h.side ? VERD[h.side] : 'no data'}" style="background:${h.side === 'IPO' ? SIDE.IPO : h.side === 'Main' ? SIDE.Main : 'var(--line)'}"></span>`).join('');
+  $('ivm-head').innerHTML = `<div class="eyebrow">Where is the momentum: IPOs or main board?</div>
+    <h2 style="font-size:28px;margin:4px 0 6px">${esc(I.headline)}</h2>
+    <div class="meter ivm">${meter}</div>
+    <div class="big">${esc(I.advice)}</div>
+    <div class="sub" style="margin-top:6px">${esc(I.sub)}${I.inside ? ' ' + esc(I.inside) : ''}</div>
+    ${I.weak ? `<div class="sub" style="margin-top:6px">\u26a0 ${esc(I.weak)}</div>` : ''}
+    <div class="hist"><span style="margin-right:4px">Last 10 days:</span>${hist}<span style="margin-left:8px">${esc(I.hist_text)}</span></div>
+    <div class="sub" style="margin-top:8px">How much you trade comes from the Situational awareness verdict. This tab only tells you where to look first.</div>`;
+  const pctKeys = {r1w: 1, r10: 1, net_big: 1, index: 1};
+  const cell = (t, side) => { const v = side === 'IPO' ? t.ipo : t.main;
+    const txt = pctKeys[t.key] ? sg(v) : (v == null ? '-' : Math.round(v) + '%');
+    return `<td class="${pctKeys[t.key] ? tone(v) : ''}" style="${t.win === side ? 'font-weight:750' : ''}">${txt}</td>`; };
+  const win = t => t.win === 'Even' ? '<span class="sub">Too close</span>' : `<span class="wdot" style="background:${SIDE[t.win]}"></span><b>\u2713 ${t.win === 'IPO' ? 'IPO stocks' : 'Main board'}</b>`;
+  const idxLine = I.indices.map(x => `<b>${esc(x.name)}</b>: 1 week <span class="${tone(x.r1w)}">${sg(x.r1w)}</span>, 10 days <span class="${tone(x.r10)}">${sg(x.r10)}</span>`).join(' \u00b7 ');
+  $('ivm-score').innerHTML = `<h3>The score: IPO stocks vs main board stocks</h3>
+    <div class="sub">IPO stocks = ${I.n_ipo} liquid IPOs listed in the last year. Main board = ${I.n_main} liquid stocks (${esc(M.caps)}) listed over a year ago. IPOs younger than 10 days are measured from their listing-day close.</div>
+    <div class="tblwrap"><table class="ivt"><thead><tr><th>Test</th><th>IPO stocks</th><th>Main board</th><th>Winner</th></tr></thead><tbody>
+    ${I.tests.map(t => `<tr><td>${esc(t.label)}</td>${cell(t, 'IPO')}${cell(t, 'Main')}<td>${win(t)}</td></tr>`).join('')}
+    <tr class="tot"><td>Total</td><td>${I.pts.IPO}</td><td>${I.pts.Main}</td><td>${VERD[I.side]}</td></tr></tbody></table></div>
+    ${idxLine ? `<div class="sub" style="margin-top:10px">${idxLine}</div>` : '<div class="sub" style="margin-top:10px">The Nifty IPO index file was not available today, so the index test was skipped.</div>'}`;
+  const TC = {'New IPOs': 'var(--s2)', 'IPOs of the last year': 'var(--s2l)', 'Main board': 'var(--s1)'};
+  $('ivm-tiles').innerHTML = I.tiles.map(t => `<div class="card tile"><div class="tname"><span class="sw" style="background:${TC[t.name]}"></span>${esc(t.name)}</div>
+    <div class="sub" style="margin:2px 0 8px">${esc(t.note)} \u00b7 ${t.n} stocks</div>
+    ${t.n ? `<div class="metric"><span>1 week (median)</span><b class="${tone(t.r1w)}">${sg(t.r1w)}</b></div>
+    <div class="metric"><span>10 days (median)</span><b class="${tone(t.r10)}">${sg(t.r10)}</b></div>
+    <div class="metric"><span>Up over 10 days</span><b>${t.rising == null ? '-' : Math.round(t.rising) + '%'}</b></div>` : '<div class="sub">No stocks right now.</div>'}</div>`).join('');
+  // line chart, last 1 month
+  const ST = {'IPO stocks': {c: 'var(--s2)', d: ''}, 'Main board stocks': {c: 'var(--s1)', d: ''},
+              'Nifty IPO': {c: 'var(--s2)', d: '5 4', lab: 'Nifty IPO (index)'}, 'Nifty Midcap 100': {c: 'var(--s1)', d: '5 4', lab: 'Nifty Midcap 100 (index)'}};
+  const ser = I.chart.series, dates = I.chart.dates, n = dates.length;
+  const names = Object.keys(ser).filter(k => ST[k] && ser[k].length === n);
+  const val = (k, i) => { const a = ser[k]; for (let j = i; j >= 0; j--) if (a[j] != null) return a[j]; return 100; };
+  $('ivm-legend').innerHTML = names.map(k => `<span><i style="background:none;height:0;border-radius:0;border-top:2px ${ST[k].d ? 'dashed' : 'solid'} ${ST[k].c};width:18px"></i>${ST[k].lab || k}</span>`).join('');
+  const narrow = window.innerWidth < 700, fs = narrow ? 13 : 11.5;
+  const W = narrow ? 470 : 840, H = narrow ? 300 : 300, m = {l: 34, r: narrow ? 128 : 130, t: 12, b: 26}, pw = W - m.l - m.r, ph = H - m.t - m.b;
+  let lo = 100, hi = 100; names.forEach(k => ser[k].forEach(v => { if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }));
+  const pad = Math.max(1, (hi - lo) * 0.08); lo = Math.floor(lo - pad); hi = Math.ceil(hi + pad);
+  const X = i => m.l + i * pw / Math.max(1, n - 1), Y = v => m.t + ph - (v - lo) / (hi - lo) * ph;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="IPO stocks vs main board stocks, last 1 month">`;
+  const step = Math.max(1, Math.round((hi - lo) / 4));
+  for (let t = Math.ceil(lo / step) * step; t <= hi; t += step)
+    s += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(t)}" y2="${Y(t)}" stroke="${t === 100 ? 'var(--axis)' : 'var(--grid)'}"/><text x="${m.l - 6}" y="${Y(t) + 4}" text-anchor="end" font-size="${fs - 0.5}" fill="var(--ink2)">${t}</text>`;
+  [0, Math.floor((n - 1) / 2), n - 1].forEach(i => s += `<text x="${X(i)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}" font-size="${fs - 0.5}" fill="var(--ink2)">${dates[i]}</text>`);
+  const ends = [];
+  names.forEach(k => {
+    s += `<path d="${ser[k].map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(val(k, i)).toFixed(1)).join('')}" fill="none" stroke="${ST[k].c}" stroke-width="2" stroke-dasharray="${ST[k].d}" stroke-linejoin="round"/>`;
+    ends.push({k, v: val(k, n - 1), y: Y(val(k, n - 1))});
+  });
+  ends.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) { const prev = ends[i - 1].ly || ends[i - 1].y; if (ends[i].y - prev < fs + 2) ends[i].ly = prev + fs + 2; }
+  ends.forEach(e => { s += `<circle cx="${X(n - 1)}" cy="${e.y}" r="3.5" fill="${ST[e.k].c}" stroke="var(--surface)" stroke-width="1.5"/>`;
+    s += `<text x="${X(n - 1) + 8}" y="${(e.ly || e.y) + 4}" font-size="${fs}" fill="var(--ink)">${e.k.replace('Nifty Midcap 100', 'Midcap 100').replace('Main board stocks', 'Main board')} ${sg(e.v - 100)}</text>`; });
+  s += `<line id="ivm-x" x1="0" x2="0" y1="${m.t}" y2="${m.t + ph}" stroke="var(--axis)" visibility="hidden"/>`;
+  s += `<rect x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" fill="transparent"/></svg><div class="tip" id="ivm-tip"></div>`;
+  $('ivm-chart').innerHTML = s;
+  const svg = $('ivm-chart').querySelector('svg'), tip = $('ivm-tip'), xl = $('ivm-x');
+  const move = ev => { const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((sx - m.l) / pw * (n - 1))));
+    xl.setAttribute('x1', X(i)); xl.setAttribute('x2', X(i)); xl.setAttribute('visibility', 'visible');
+    tip.innerHTML = `<b>${dates[i]}</b><br>` + names.map(k => `<span style="color:${ST[k].c}">\u25cf</span> ${ST[k].lab || k}: ${sg(val(k, i) - 100)}`).join('<br>');
+    tip.style.display = 'block'; const px = X(i) * r.width / W;
+    tip.style.left = Math.min(Math.max(0, px - tip.offsetWidth / 2), r.width - tip.offsetWidth) + 'px'; };
+  svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move);
+  svg.addEventListener('pointerleave', () => { tip.style.display = 'none'; xl.setAttribute('visibility', 'hidden'); });
+  const TAG = {tight: '\u2713 tight', pullback: '\u2713 pullback', 'new': 'new, holding near high'};
+  $('ivm-setups').innerHTML = `<h3>IPO stocks in a buyable setup now</h3>
+    <div class="sub" style="margin-bottom:10px">IPO stocks in a buyable setup right now.</div>
+    <div class="chips">${I.setups.length ? I.setups.map(x => `<a class="chip" href="${x.tv}" target="_blank" rel="noopener" title="${esc(x.name)}">${esc(x.sym)}<span class="setup ${x.tag === 'new' ? 'tight' : x.tag}">${TAG[x.tag] || ''}</span></a>`).join('') : '<span class="sub">None right now.</span>'}</div>`;
+  const bn = $('ivm-banner');
+  bn.hidden = false;
+  bn.innerHTML = `<span class="dot" style="width:16px;height:16px;background:${SIDE[I.side]}"></span>
+    <div><b>IPO vs Main board: ${VERD[I.side]}</b> <span class="sub">\u00b7 ${esc(I.sub)} <a href="#" id="ivm-go" style="color:var(--ink);font-weight:650">See the IPO vs Main tab</a></span></div>`;
+  $('ivm-go').addEventListener('click', ev => { ev.preventDefault(); tabBtn.click(); window.scrollTo(0, 0); });
+})();
+
+// ---------- Today's sector plan ----------
+(function () {
+  const P = D.plan;
+  const head = (label, color, icon) => `<h3 style="display:flex;align-items:center;gap:8px"><span class="dot" style="background:${color}"></span>${icon} ${label}</h3>`;
+  const item = x => `<li><b>${esc(x.sector)}</b><div class="sub">${esc(x.why)}</div>${x.stocks && x.stocks.length ?
+    `<div class="sub" style="margin-top:2px">Buy candidates: ${x.stocks.map(s => `<a href="https://www.tradingview.com/chart/?symbol=NSE%3A${encodeURIComponent(s)}" target="_blank" rel="noopener" style="color:var(--ink);font-weight:650">${esc(s)}</a>`).join(', ')}</div>` : ''}</li>`;
+  const col = (title, color, icon, list, empty, more) => `<div class="card">${head(title, color, icon)}<ul>${list.length ? list.map(item).join('') :
+    `<li class="sub">${empty}</li>`}${more ? `<li class="sub">+ ${more} more</li>` : ''}</ul></div>`;
+  $('plan').innerHTML =
+    col('Ready to trade', 'var(--good)', '\u2713', P.ready, P.note || 'None today: no hot group has a leader in a buyable setup.', 0) +
+    col('Watchlist', 'var(--warning)', '\u25c6', P.watch, 'Nothing to watch yet.', P.more_watch) +
+    col('Avoid', 'var(--critical)', '\u2715', P.avoid, 'No falling groups.', P.more_avoid);
+})();
+
+// ---------- IPOs ----------
+const order = ['Strong', 'Watch', 'Too new', 'Avoid'];
+const intro = {Strong: 'Holding above listing and near their highs. These are the ones to watch for a breakout.',
+  Watch: 'Above listing but pulled back. Wait for a new tight range.', 'Too new': 'Just listed. Let them build a few days of range first.',
+  Avoid: 'Below their listing-day price. Not swing material now.'};
+$('ipos').innerHTML = D.ipos.length ? order.filter(s => D.ipos.some(i => i.status === s)).map(s => `<div class="card ipo"><h3>${pill(s, 'style="margin-left:0"')}</h3>
+  <div class="sub" style="margin-top:4px">${intro[s]}</div>
+  <ul>${D.ipos.filter(i => i.status === s).map(i => `<li><a href="${i.tv}" target="_blank" rel="noopener">${esc(i.sym)}</a>
+    <span class="sub"> \u00b7 ${esc(i.sector)}${i.listed ? ' \u00b7 listed ' + i.listed : ''}</span>${i.star ? '<span class="star">\u2605 momentum group</span>' : ''}
+    <div class="sub">${esc(i.note)}</div></li>`).join('')}</ul></div>`).join('')
+  : '<div class="card sub">No liquid IPOs were listed in this window.</div>';
+
+$('how').innerHTML = `Prices: ${esc(M.price_src || 'NSE')}. Made on ${M.generated}. A tool to help you look, not a buy or sell recommendation.`;
+
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  ['sa', 'flow', 'ivm', 'main', 'ipo'].forEach(id => $(id).hidden = b.dataset.t !== id);
+}));
+// light / dark (the same choice as on Sector Desk)
+const tb = $('theme'), root = document.documentElement;
+const setT = t => { root.dataset.theme = t; if (tb) tb.textContent = t === 'dark' ? '\u2600 Light' : '\u263e Dark'; };
+setT(root.dataset.theme || 'light');
+if (tb) tb.addEventListener('click', () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; setT(t); try { localStorage.setItem('sd-theme', t); } catch (e) {} });
+})();
+</script>
+<script>
+(function(){
+  function pref(){try{return localStorage.getItem("sd-chart")||"tv";}catch(e){return "tv";}}
+  function toast(h){
+    var t=document.getElementById("sd-toast");
+    if(!t){t=document.createElement("div");t.id="sd-toast";t.setAttribute("role","status");
+      t.style.cssText="position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:60;max-width:92vw;padding:10px 16px;border-radius:10px;background:#18181b;color:#fffdf8;font:600 15px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);text-align:center";
+      document.body.appendChild(t);}
+    t.innerHTML=h; t.style.display="block"; clearTimeout(t._h); t._h=setTimeout(function(){t.style.display="none";},5000);
+  }
+  var IDS={}, asked={};
+  function loadIds(k){ if(asked[k]) return; asked[k]=true;
+    fetch(k+"_ids.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{};}).then(function(j){IDS[k]=j||{};}).catch(function(){IDS[k]={};}); }
+  function paint(){var p=pref();document.querySelectorAll(".chartsw button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-chart")===p?"true":"false");}); if(p==="dhan"||p==="kite") loadIds(p);}
+  document.addEventListener("click",function(ev){
+    var t=ev.target;
+    var sw=t&&t.closest?t.closest(".chartsw button"):null;
+    if(sw){try{localStorage.setItem("sd-chart",sw.getAttribute("data-chart"));}catch(e){}paint();return;}
+    var a=t&&t.closest?t.closest("a"):null; if(!a) return;
+    var h=a.getAttribute("href")||""; if(h.indexOf("tradingview.com/chart")<0) return;
+    var m=h.match(/symbol=([^&#;]+)/); if(!m) return;
+    var sym=decodeURIComponent(m[1]); if(sym.indexOf("NSE:")!==0) return;
+    sym=sym.slice(4).replace(/_/g,"-");
+    var P=pref();
+    if(P==="kite"){
+      var kt=(IDS.kite||{})[sym.toUpperCase()];
+      if(!kt) return;      // Zerodha ka number na mile to TradingView wala link hi khulega
+      ev.preventDefault(); ev.stopPropagation();
+      window.open("https://kite.zerodha.com/chart/ext/tvc/NSE/"+encodeURIComponent(sym)+"/"+kt,"_blank","noopener");
+      return;
+    }
+    if(P!=="dhan"){
+      // Android ki TradingView app "/chart/?symbol=" wale link me stock ka naam nahi padhti (pichhla chart khol deti hai).
+      // Isliye phone par stock ka apna page kholo: /symbols/NSE-XXX/ - app usi stock ko kholti hai.
+      if(!/Android/i.test(navigator.userAgent)) return;
+      ev.preventDefault(); ev.stopPropagation();
+      var tv=sym.replace(/[-&]/g,"_"), web="https://www.tradingview.com/symbols/NSE-"+encodeURIComponent(tv)+"/";
+      location.href="intent://www.tradingview.com/symbols/NSE-"+encodeURIComponent(tv)+"/#Intent;scheme=https;package=com.tradingview.tradingviewapp;S.browser_fallback_url="+encodeURIComponent(web)+";end";
+      return;
+    }
+    ev.preventDefault(); ev.stopPropagation();
+    // Dhan does not offer a public link that opens one stock's chart, so the stock name is copied
+    // and Dhan's chart page opens: tap its search box and paste.
+    var id=(IDS.dhan||{})[sym.toUpperCase()];
+    try{ if(navigator.clipboard) navigator.clipboard.writeText(sym); }catch(e){}
+    toast("<b>"+sym+"</b> copied. In Dhan, tap search and paste.");
+    window.open("https://charts.dhan.co/?symbol="+encodeURIComponent(id?("NSEE"+id+":"+sym):("NSE:"+sym)),"_blank","noopener");
+  },true);
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",paint);else paint();
+})();
+</script>
+<nav class="bnav" aria-label="Quick links"><a href="./#top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Sectors</span></a><a href="swing.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg><span>Swing</span></a><a href="./#daily" class="mid"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span><span>Setups</span></a><a href="./#possize"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h1M12 12h1M16 12h0M8 16h1M12 16h1"/></svg><span>Size</span></a><a href="./#holdings" data-hold="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M9 7V5h6v2"/><path d="M4 12h16"/></svg><span>Holdings</span></a></nav>
+<script id="rs-data" type="application/json" data-scope="">{"s":{"20MICRONS":32,"21STCENMGM":77,"360ONE":81,"3IINFOLTD":27,"3MINDIA":20,"3PLAND":44,"5PAISA":66,"63MOONS":88,"A2ZINFRA":71,"AAATECH":23,"AADHARHFC":35,"AAKASH":13,"AAREYDRUGS":85,"AARON":77,"AARTECH":39,"AARTIDRUGS":88,"AARTIIND":41,"AARTIPHARM":97,"AARTISURF":87,"AARVI":18,"AAVAS":18,"ABAN":62,"ABB":72,"ABBOTINDIA":73,"ABCAPITAL":83,"ABDL":97,"ABFRL":6,"ABGSEC":60,"ABINFRA":92,"ABLBL":36,"ABMINTLLTD":16,"ABREL":79,"ABSLAMC":48,"ABSLBANETF":86,"ABSLLIQUID":54,"ABSLNN50ET":67,"ABSLPSE":55,"ACC":40,"ACCELYA":23,"ACCURACY":29,"ACE":95,"ACEINTEG":30,"ACI":53,"ACL":15,"ACMESOLAR":72,"ACUTAAS":92,"ADANIENSOL":43,"ADANIENT":37,"ADANIGREEN":21,"ADANIPORTS":76,"ADANIPOWER":38,"ADFFOODS":10,"ADL":63,"ADOR":69,"ADROITINFO":99,"ADSL":30,"ADVANCE":65,"ADVANIHOTR":57,"ADVENZYMES":35,"AEGISLOG":97,"AEGISVOPAK":95,"AEROENTER":77,"AEROFLEX":61,"AERONEU":91,"AETHER":95,"AFCONS":13,"AFFLE":68,"AFFORDABLE":95,"AFIL":70,"AFSL":51,"AGARIND":58,"AGARWALEYE":81,"AGI":39,"AGIIL":78,"AGRITECH":33,"AGROPHOS":14,"AGSTRA":26,"AHCL":99,"AHLADA":64,"AHLEAST":33,"AHLUCONT":7,"AIAENG":7,"AIIL":79,"AIRAN":17,"AIROLAM":90,"AJANTPHARM":61,"AJAXENGG":65,"AJMERA":93,"AJOONI":15,"AKASH":29,"AKG":16,"AKI":58,"AKSHAR":80,"AKSHARCHEM":60,"AKSHOPTFBR":19,"AKUMS":93,"ALANKIT":35,"ALBERTDAVD":43,"ALEMBICLTD":86,"ALICON":97,"ALIVUS":75,"ALKALI":41,"ALKEM":47,"ALKYLAMINE":9,"ALLCARGO":22,"ALLDIGI":60,"ALLTIME":45,"ALMONDZ":69,"ALOKINDS":21,"ALPA":10,"ALPHA":63,"ALPHAETF":64,"ALPHAGEO":25,"ALPL30IETF":65,"AMANTA":96,"AMBER":46,"AMBICAAGAR":32,"AMBIKCO":33,"AMBUJACEM":33,"AMDIND":48,"AMJLAND":33,"AMNPLST":17,"AMRUTANJAN":82,"ANANDRATHI":88,"ANANTRAJ":17,"ANDHRAPAP":55,"ANDHRSUGAR":63,"ANGELONE":94,"ANIKINDS":18,"ANKITMETAL":79,"ANMOL":57,"ANSALAPI":42,"ANTELOPUS":39,"ANTGRAPHIC":51,"ANTHEM":92,"ANUHPHR":60,"ANUP":71,"ANURAS":84,"AONEGOLD":12,"AONELIQUID":59,"AONENIFTY":77,"AONETOTAL":71,"APARINDS":59,"APCL":17,"APCOTEXIND":31,"APEX":9,"APLAPOLLO":4,"APLLTD":95,"APOLLO":84,"APOLLOHOSP":78,"APOLLOPIPE":31,"APOLLOTYRE":57,"APOLSINHOT":50,"APTECHT":23,"APTUS":4,"ARCHIDPLY":13,"ARCHIES":8,"ARE&M":25,"ARENTERP":44,"ARFIN":93,"ARIES":96,"ARIHANTCAP":81,"ARIHANTSUP":5,"ARKADE":57,"ARMANFIN":34,"AROGRANITE":25,"ARROWGREEN":43,"ARSHIYA":77,"ARSSBL":49,"ARTEMISMED":84,"ARTNIRMAN":56,"ARVEE":85,"ARVIND":46,"ARVINDFASN":15,"ARVSMART":87,"ASAHIINDIA":92,"ASAHISONG":73,"ASAL":36,"ASALCBR":3,"ASHAPURMIN":5,"ASHIANA":44,"ASHIMASYN":7,"ASHOKA":40,"ASHOKAMET":26,"ASHOKLEY":41,"ASIANENE":8,"ASIANHOTNR":46,"ASIANPAINT":58,"ASIANTILES":4,"ASKAUTOLTD":82,"ASMS":3,"ASPINWALL":27,"ASTEC":33,"ASTERDM":75,"ASTRAL":9,"ASTRAMICRO":86,"ASTRAZEN":14,"ASTRON":7,"ATALREAL":1,"ATAM":7,"ATGL":21,"ATHERENERG":96,"ATL":57,"ATLANTAA":21,"ATLANTAELE":9,"ATLASCYCLE":38,"ATUL":12,"ATULAUTO":24,"AUBANK":55,"AURIONPRO":9,"AUROPHARMA":89,"AURUM":79,"AUSOMENT":49,"AUTOAXLES":71,"AUTOBEES":68,"AUTOIETF":68,"AUTOIND":52,"AVADHSUGAR":97,"AVALON":68,"AVANTEL":63,"AVANTIFEED":9,"AVG":49,"AVL":49,"AVONMORE":31,"AVROIND":1,"AVTNPL":93,"AWFIS":55,"AWHCL":12,"AWL":29,"AXISBANK":86,"AXISCADES":79,"AXITA":36,"AYMSYNTEX":45,"AZAD":70,"BAFNAPH":99,"BAGFILMS":19,"BAIDFIN":39,"BAJAJ-AUTO":28,"BAJAJCON":8,"BAJAJELEC":38,"BAJAJFINSV":51,"BAJAJHCARE":86,"BAJAJHFL":49,"BAJAJHIND":42,"BAJAJHLDNG":84,"BAJAJINDEF":47,"BAJEL":7,"BAJFINANCE":80,"BALAJEE":36,"BALAJITELE":80,"BALAMINES":34,"BALAXI":97,"BALKRISHNA":96,"BALKRISIND":70,"BALMLAWRIE":46,"BALPHARMA":31,"BALRAMCHIN":84,"BALUFORGE":54,"BANARBEADS":31,"BANARISUG":16,"BANCOINDIA":84,"BANDHANBNK":28,"BANG":9,"BANKA":15,"BANKBARODA":87,"BANKBEES":87,"BANKBETF":87,"BANKETF":87,"BANKIETF":87,"BANKINDIA":92,"BANKNIFTY1":87,"BANKPSU":86,"BANSALWIRE":13,"BANSWRAS":37,"BASF":30,"BASML":38,"BATAINDIA":24,"BAYERCROP":23,"BBETF0432":59,"BBL":59,"BBNPNBETF":87,"BBNPPGOLD":12,"BBOX":78,"BBTC":34,"BBTCL":56,"BCG":26,"BCLIND":24,"BCONCEPTS":4,"BDL":52,"BEARDSELL":65,"BECTORFOOD":82,"BEDMUTHA":40,"BEL":71,"BELLACASA":5,"BELRISE":80,"BEML":91,"BEPL":60,"BERGEPAINT":47,"BESTAGRO":29,"BFINVEST":57,"BFSI":84,"BFUTILITIE":29,"BGRENERGY":83,"BHAGCHEM":5,"BHAGERIA":98,"BHAGYANGR":98,"BHANDARI":33,"BHARATFORG":39,"BHARATGEAR":41,"BHARATRAS":3,"BHARATSE":79,"BHARATWIRE":7,"BHARTIARTL":72,"BHARTIHEXA":42,"BHEL":74,"BIGBLOC":4,"BIKAJI":33,"BIL":90,"BILVYAPAR":69,"BIOCON":53,"BIOFILCHEM":28,"BIRLACABLE":52,"BIRLACORPN":31,"BIRLAMONEY":31,"BIRLANU":33,"BLACKBUCK":32,"BLAL":46,"BLBLIMITED":19,"BLISSGVS":85,"BLKASHYAP":48,"BLS":50,"BLSE":73,"BLUECOAST":14,"BLUEDART":51,"BLUEJET":66,"BLUESTARCO":85,"BLUESTONE":71,"BLUSPRING":97,"BMWVENTLTD":58,"BODALCHEM":92,"BOHRAIND":9,"BOMDYEING":35,"BORANA":29,"BOROLTD":93,"BORORENEW":19,"BOROSCI":16,"BOSCHLTD":90,"BPCL":46,"BPL":9,"BRIGADE":58,"BRIGHOTEL":43,"BRITANNIA":46,"BRNL":23,"BROOKS":36,"BSE":85,"BSE500IETF":72,"BSHSL":19,"BSL":47,"BSLGOLDETF":12,"BSLNIFTY":78,"BSLSENETFG":80,"BSOFT":26,"BTML":48,"BUTTERFLY":40,"BVCL":25,"BYKE":12,"CALSOFT":7,"CAMLINFINE":1,"CAMPUS":33,"CAMS":59,"CANBK":72,"CANFINHOME":54,"CANHLIFE":50,"CANTABIL":89,"CAPACITE":29,"CAPITALSFB":60,"CAPLIPOINT":18,"CAPTRUST":84,"CARBORUNIV":40,"CARERATING":36,"CARRARO":81,"CARTRADE":73,"CARYSIL":6,"CASHIETF":59,"CASTROLIND":56,"CCCL":7,"CCHHL":27,"CCL":42,"CDSL":79,"CEATLTD":69,"CEIGALL":61,"CELEBRITY":26,"CELLO":63,"CEMPRO":77,"CENTENKA":49,"CENTEXT":16,"CENTRALBK":79,"CENTRUM":45,"CENTUM":82,"CENTURYPLY":15,"CERA":42,"CEREBRAINT":1,"CESC":11,"CEWATER":12,"CGCL":35,"CGPOWER":39,"CHALET":76,"CHAMBLFERT":13,"CHEMBOND":93,"CHEMBONDCH":70,"CHEMCON":35,"CHEMFAB":14,"CHEMPLASTS":97,"CHENNPETRO":34,"CHEVIOT":42,"CHOICEIN":70,"CHOLAFIN":71,"CHOLAHLDNG":43,"CIEINDIA":60,"CIFL":36,"CINELINE":73,"CINEVISTA":45,"CIPLA":69,"CLEAN":24,"CLEDUCATE":45,"CLSEL":36,"CMSINFO":15,"COALINDIA":27,"COASTCORP":11,"COCHINSHIP":9,"COFFEEDAY":40,"COFORGE":89,"COHANCE":88,"COLPAL":45,"COMMOIETF":44,"COMPUSOFT":37,"COMSYN":93,"CONCOR":26,"CONCORDBIO":18,"CONFIPET":43,"CONS":74,"CONSOFINVT":88,"CONSUMBEES":74,"CONSUMER":75,"CONSUMIETF":74,"CONTROLPR":73,"CORALFINAC":46,"CORDSCABLE":74,"COROMANDEL":74,"COSMOFIRST":49,"COUNCODOS":73,"CPCAP":93,"CPEDU":69,"CPPLUS":85,"CPSEETF":49,"CRAFTSMAN":91,"CRAMC":30,"CREATIVEYE":48,"CREDITACC":4,"CREST":41,"CRISIL":23,"CRIZAC":14,"CROMPTON":10,"CROWN":14,"CSBBANK":27,"CSLFINANCE":55,"CTE":65,"CUB":35,"CUBEXTUB":99,"CUMMINSIND":12,"CUPID":99,"CURAA":13,"CYBERMEDIA":23,"CYBERTECH":34,"CYIENT":93,"CYIENTDLM":95,"DABUR":65,"DALBHARAT":27,"DALMIASUG":95,"DAMCAPITAL":74,"DAMODARIND":46,"DANGEE":48,"DATAMATICS":27,"DATAPATTNS":74,"DAVANGERE":7,"DBCORP":6,"DBEIL":23,"DBL":49,"DBOL":95,"DBREALTY":8,"DBSTOCKBRO":75,"DCAL":1,"DCBBANK":79,"DCI":62,"DCM":17,"DCMFINSERV":12,"DCMNVL":66,"DCMSHRIRAM":25,"DCMSRIND":97,"DCW":65,"DCXINDIA":33,"DDEVPLSTIK":15,"DECCANCE":27,"DEEDEV":13,"DEEPAKFERT":89,"DEEPAKNTR":46,"DEEPINDS":68,"DELHIVERY":72,"DELPHIFX":33,"DELTACORP":87,"DELTAMAGNT":19,"DEN":36,"DENORA":16,"DENTA":31,"DEVIT":7,"DEVX":83,"DEVYANI":64,"DGCONTENT":7,"DHAMPURSUG":93,"DHANBANK":95,"DHANUKA":25,"DHARAN":18,"DHARMAJ":29,"DHRUV":5,"DHUNINV":89,"DIACABS":96,"DIAMINESQ":19,"DIAMONDYD":27,"DICIND":20,"DIFFNKG":84,"DIGIDRIVE":42,"DIGISPICE":13,"DIGITIDE":3,"DISHTV":5,"DIVGIITTS":5,"DIVISLAB":98,"DIVOPPBEES":61,"DIXON":62,"DJML":32,"DLF":91,"DLINKINDIA":32,"DMART":44,"DMCC":27,"DNAMEDIA":11,"DODLA":52,"DOLATALGO":52,"DOLLAR":63,"DOLPHIN":92,"DOMS":79,"DONEAR":69,"DPABHUSHAN":97,"DPSCLTD":84,"DPWIRES":74,"DRCSYSTEMS":5,"DREAMFOLKS":43,"DREDGECORP":7,"DRREDDY":77,"DSSL":65,"DTIL":82,"DUCON":2,"DVL":80,"DWARKESH":83,"DYCL":17,"DYNAMATECH":94,"DYNPRO":50,"E2E":63,"EASEMYTRIP":44,"EBANKNIFTY":86,"EBBETF0430":57,"EBBETF0431":57,"EBBETF0433":57,"EBGNG":22,"ECAPINSURE":72,"ECLERX":47,"ECOSMOBLTY":50,"EDELWEISS":48,"EFCIL":48,"EGOLD":11,"EICHERMOT":76,"EIDPARRY":33,"EIEL":40,"EIFFL":44,"EIHAHOTELS":61,"EIHOTEL":90,"EIMCOELECO":98,"EKC":33,"ELDEHSG":47,"ELECON":51,"ELECTCAST":10,"ELECTHERM":7,"ELGIEQUIP":49,"ELGIRUBCO":57,"ELIN":56,"ELLEN":45,"ELM250":67,"EMAMILTD":78,"EMAMIPAP":72,"EMAMIREAL":22,"EMBDL":20,"EMCURE":90,"EMIL":42,"EMKAY":15,"EMMBI":18,"EMSLIMITED":39,"EMUDHRA":68,"EMULTIMQ":61,"ENDURANCE":47,"ENERGYDEV":25,"ENGINERSIN":83,"ENIL":6,"ENRIN":72,"ENTERO":91,"EPACK":6,"EPACKPEB":61,"EPIGRAL":29,"EPL":64,"EQUAL200":65,"EQUAL50":69,"EQUAL50ADD":70,"EQUIPPP":55,"EQUITASBNK":5,"ERIS":55,"ESABINDIA":20,"ESAFSFB":90,"ESCORTS":42,"ESG":75,"ESILVER":2,"ESSARSHPNG":15,"ESSENTIA":7,"ESTER":29,"ETERNAL":91,"ETHOSLTD":73,"EUREKAFORB":54,"EUROBOND":5,"EUROPRATIK":20,"EUROTEXIND":8,"EVEREADY":53,"EVERESTIND":27,"EVIETF":66,"EVINDIA":66,"EXCELINDUS":72,"EXICOM":29,"EXIDEIND":47,"EXPLEOSOL":18,"EXXARO":40,"FABTECH":34,"FACT":50,"FAIRCHEMOR":52,"FAZE3Q":84,"FCL":53,"FCSSOFT":13,"FDC":41,"FEDERALBNK":77,"FEDFINA":9,"FEL":63,"FELDVR":13,"FIBERWEB":33,"FIEMIND":55,"FILATEX":99,"FILATFASH":14,"FINCABLES":68,"FINEORG":92,"FINIETF":71,"FINKURVE":46,"FINOPB":40,"FINPIPE":29,"FIRSTCRY":39,"FISCHER":6,"FIVESTAR":9,"FLAIR":36,"FLEXIADD":68,"FLEXITUFF":71,"FLFL":27,"FLUOROCHEM":91,"FMCGIETF":73,"FMGOETZE":32,"FMNL":4,"FOCUS":46,"FOODSIN":55,"FORCEMOT":95,"FORTIS":53,"FOSECOIND":74,"FSL":72,"FUSION":25,"GABRIEL":83,"GAEL":14,"GAIL":81,"GALAPREC":81,"GALAXYSURF":76,"GALLANTT":43,"GANDHAR":83,"GANDHITUBE":53,"GANECOS":31,"GANESHBE":14,"GANESHCP":45,"GANESHHOU":23,"GANGAFORGE":1,"GANGESSECU":40,"GARFIBRES":48,"GARUDA":26,"GATECH":6,"GATECHDVR":12,"GATEWAY":83,"GAYAHWS":10,"GCSL":98,"GEECEE":63,"GEEKAYWIRE":35,"GEMAROMA":26,"GENCON":2,"GENESYS":3,"GENUSPAPER":8,"GENUSPOWER":8,"GEOJITFSL":80,"GESHIP":87,"GFLLIMITED":93,"GHCL":54,"GHCLTEXTIL":94,"GICHSGFIN":36,"GICRE":44,"GILLANDERS":26,"GILLETTE":60,"GILT5YBEES":57,"GINNIFILA":30,"GIPCL":18,"GKENERGY":6,"GKWLIMITED":62,"GLAND":93,"GLAXO":85,"GLENMARK":94,"GLOBAL":88,"GLOBALE":19,"GLOBALVECT":26,"GLOBE":48,"GLOBECIVIL":18,"GLOBUSSPR":35,"GLOSTERLTD":27,"GLOTTIS":15,"GMBREW":62,"GMDCLTD":15,"GMMPFAUDLR":97,"GMRAIRPORT":71,"GMRP&UI":24,"GNA":87,"GNFC":17,"GOACARBON":32,"GOCLCORP":14,"GOCOLORS":10,"GODAVARIB":6,"GODFRYPHLP":25,"GODIGIT":20,"GODREJAGRO":49,"GODREJCP":68,"GODREJIND":55,"GODREJPROP":65,"GOKEX":74,"GOKUL":22,"GOKULAGRO":22,"GOLD1":11,"GOLD360":12,"GOLDBEES":11,"GOLDCASE":10,"GOLDENTOBC":42,"GOLDETF":12,"GOLDIAM":8,"GOLDIETF":11,"GOLDTECH":37,"GOODLUCK":72,"GOPAL":54,"GOYALALUM":98,"GPIL":37,"GPPL":65,"GPTHEALTH":34,"GPTINFRA":63,"GRANULES":61,"GRAPHITE":82,"GRASIM":42,"GRAVITA":38,"GREAVESCOT":99,"GREENLAM":56,"GREENPANEL":59,"GREENPLY":50,"GREENPOWER":22,"GRINDWELL":23,"GRINFRA":18,"GRMOVER":2,"GROBTEA":51,"GROWWDEFNC":71,"GROWWEV":65,"GROWWGOLD":11,"GROWWLIQID":58,"GROWWLOVOL":69,"GROWWMOM50":67,"GROWWN200":72,"GROWWNET":79,"GROWWNIFTY":77,"GROWWNXT50":67,"GROWWPOWER":43,"GROWWRAIL":37,"GROWWRLTY":86,"GROWWSC250":64,"GROWWSLVR":2,"GRPLTD":31,"GRSE":35,"GRWRHITECH":81,"GSEC10ABSL":56,"GSEC10IETF":53,"GSEC10YEAR":60,"GSEC5IETF":57,"GSFC":22,"GSLSU":3,"GSS":13,"GTECJAINX":89,"GTL":38,"GTLINFRA":13,"GTPL":25,"GUFICBIO":69,"GUJALKALI":34,"GUJAPOLLO":19,"GUJRAFFIA":34,"GUJTHEM":11,"GULFOILLUB":64,"GULFPETRO":70,"GULPOLY":30,"GVKPIL":23,"GVPIL":15,"GVPTECH":15,"GVT&D":47,"HAL":88,"HAPPSTMNDS":17,"HAPPYFORGE":76,"HARDWYN":6,"HARIOMPIPE":30,"HARRMALAYA":6,"HARSHA":53,"HATHWAY":35,"HATSUN":80,"HAVELLS":53,"HAVISHA":31,"HBLENGINE":46,"HBSL":11,"HCC":3,"HCG":50,"HCL-INSYS":56,"HCLTECH":77,"HDBFS":15,"HDFCAMC":69,"HDFCBANK":89,"HDFCBSE500":70,"HDFCGOLD":11,"HDFCGROWTH":76,"HDFCLIFE":71,"HDFCLIQUID":59,"HDFCLOWVOL":70,"HDFCMID150":63,"HDFCMOMENT":59,"HDFCNEXT50":67,"HDFCNIF100":72,"HDFCNIFBAN":86,"HDFCNIFIT":71,"HDFCNIFTY":77,"HDFCPSUBK":87,"HDFCPVTBAN":89,"HDFCQUAL":72,"HDFCSENSEX":81,"HDFCSILVER":2,"HDFCSML250":65,"HDFCVALUE":75,"HDIL":84,"HEADSUP":3,"HEALTHADD":84,"HEALTHIETF":84,"HEALTHY":84,"HECPROJECT":30,"HEIDELBERG":10,"HEMIPROP":22,"HERANBA":17,"HERITGFOOD":68,"HEROMOTOCO":66,"HESTERBIO":74,"HEXATRADEX":53,"HEXT":26,"HFCL":6,"HGINFRA":14,"HGM":3,"HGS":19,"HIKAL":84,"HILINFRA":99,"HILTON":44,"HIMATSEIDE":33,"HINDALCO":24,"HINDCOMPOS":44,"HINDCON":96,"HINDCOPPER":13,"HINDOILEXP":96,"HINDPETRO":67,"HINDUNILVR":79,"HINDWAREAP":41,"HINDZINC":37,"HIRECT":5,"HISARMETAL":46,"HITECH":52,"HITECHCORP":90,"HITECHGEAR":14,"HLEGLAS":73,"HLVLTD":37,"HMAAGRO":99,"HMT":32,"HMVL":91,"HNDFDS":45,"HNGSNGBEES":36,"HOMEFIRST":16,"HONASA":93,"HONAUT":22,"HONDAPOWER":38,"HPAL":24,"HPIL":37,"HPL":10,"HSCL":27,"HTMEDIA":58,"HUBTOWN":93,"HUDCO":21,"HUHTAMAKI":80,"HYBRIDFIN":70,"HYUNDAI":41,"ICDSLTD":19,"ICEMAKE":41,"ICICIB22":66,"ICICIBANK":91,"ICICIGI":66,"ICIL":99,"ICRA":38,"IDBI":41,"IDEA":19,"IDEAFORGE":90,"IDFCFIRSTB":85,"IDFNIFTYET":76,"IEX":41,"IFBAGRO":59,"IFBIND":40,"IFCI":4,"IFGLEXPOR":42,"IGARASHI":14,"IGCL":37,"IGIL":96,"IGL":57,"IGPL":63,"IIFL":48,"IIFLCAPS":58,"IITL":2,"IKIO":79,"IKS":30,"IL&FSENGG":82,"IL&FSTRANS":15,"IMAGICAA":9,"IMFA":5,"IMPAL":58,"IMPEXFERRO":98,"INCREDIBLE":36,"INDBANK":25,"INDGN":89,"INDHOTEL":92,"INDIACEM":16,"INDIAGLYCO":86,"INDIAMART":21,"INDIANB":73,"INDIANCARD":29,"INDIANHUME":20,"INDIASHLTR":22,"INDIGO":85,"INDIGOPNTS":86,"INDIQUBE":71,"INDNIPPON":88,"INDOAMIN":21,"INDOBORAX":22,"INDOCO":81,"INDOFARM":34,"INDORAMA":94,"INDOSTAR":11,"INDOTECH":5,"INDOTHAI":1,"INDOUS":9,"INDOWIND":38,"INDRAMEDCO":58,"INDSWFTLAB":93,"INDTERRAIN":30,"INDUSINDBK":59,"INDUSTOWER":39,"INFOBEAN":30,"INFOMEDIA":50,"INFRABEES":64,"INFRAIETF":64,"INFY":54,"INGERRAND":30,"INNOVACAP":64,"INNOVANA":22,"INOXGREEN":5,"INOXINDIA":94,"INOXWIND":3,"INSECTICID":20,"INSPIRISYS":20,"INTELLECT":11,"INTENTECH":1,"INTERARCH":40,"INTERNET":80,"INTLCONV":36,"INVENTURE":64,"IOB":44,"IOC":69,"IOLCP":74,"IONEXCHANG":3,"IPCALAB":52,"IPL":16,"IRB":25,"IRCON":36,"IRCTC":35,"IREDA":82,"IRFC":42,"IRIS":21,"IRISDOREME":86,"IRMENERGY":52,"ISFT":92,"ISGEC":82,"ISHANCH":3,"IT":71,"ITBEES":71,"ITC":81,"ITCHOTELS":92,"ITDC":82,"ITETF":70,"ITI":41,"ITIETF":72,"IVALUE":83,"IVC":34,"IVP":18,"IVZINGOLD":10,"IVZINNIFTY":77,"IXIGO":67,"IZMO":23,"J&KBANK":79,"JAGRAN":55,"JAGSNPHARM":37,"JAIBALAJI":15,"JAICORPLTD":20,"JAINREC":31,"JAIPURKURT":33,"JAMNAAUTO":67,"JARO":28,"JASH":90,"JAYAGROGN":70,"JAYBARMARU":74,"JAYNECOIND":56,"JAYSREETEA":19,"JBMA":7,"JETFREIGHT":28,"JGCHEM":42,"JHS":24,"JINDALPHOT":70,"JINDALPOLY":24,"JINDALSAW":20,"JINDALSTEL":40,"JINDRILL":25,"JINDWORLD":54,"JIOFIN":41,"JISLDVREQS":21,"JISLJALEQS":21,"JITFINFRA":4,"JKCEMENT":66,"JKIL":37,"JKIPL":66,"JKLAKSHMI":58,"JKPAPER":42,"JKTYRE":73,"JLHL":90,"JMA":91,"JMFINANCIL":24,"JNKINDIA":12,"JOCIL":28,"JPOLYINVST":35,"JPPOWER":8,"JSFB":25,"JSL":61,"JSLL":4,"JSWCEMENT":57,"JSWENERGY":30,"JSWHL":44,"JSWINFRA":85,"JSWSTEEL":51,"JTEKTINDIA":43,"JTLIND":45,"JUBLCPL":26,"JUBLFOOD":34,"JUBLINGREA":48,"JUBLPHARMA":58,"JUNIORBEES":67,"JUNIPER":44,"JUSTDIAL":81,"JWL":21,"JYOTHYLAB":66,"JYOTICNC":97,"JYOTISTRUC":81,"KABRAEXTRU":99,"KAJARIACER":67,"KAKATCEM":28,"KALAMANDIR":90,"KALPATARU":29,"KALYANIFRG":78,"KALYANKJIL":98,"KAMATHOTEL":66,"KAMDHENU":90,"KAMOPAINTS":37,"KANANIIND":39,"KANORICHEM":90,"KANPRPLA":61,"KANSAINER":42,"KAPSTON":97,"KARMAENG":29,"KARURVYSYA":58,"KAUSHALYA":33,"KAVDEFENCE":80,"KAYA":89,"KAYNES":8,"KCP":35,"KCPSUGIND":63,"KDDL":96,"KEC":2,"KECL":73,"KEEPLEARN":24,"KEI":5,"KELLTONTEC":32,"KERNEX":31,"KESORAMIND":71,"KEYFINSERV":35,"KFINTECH":83,"KHADIM":70,"KHAICHEM":31,"KHAITANLTD":36,"KHANDSE":17,"KICL":37,"KILITCH":88,"KIMS":67,"KINGFA":57,"KIOCL":20,"KIRIINDUS":63,"KIRLOSBROS":26,"KIRLOSENG":38,"KIRLOSIND":52,"KIRLPNU":51,"KITEX":96,"KKCL":24,"KMEW":98,"KMSUGAR":90,"KNRCON":21,"KOHINOOR":60,"KOKUYOCMLN":13,"KOLTEPATIL":80,"KOPRAN":97,"KOTAKBANK":93,"KOTARISUG":40,"KOTHARIPET":35,"KOTHARIPRO":19,"KPEL":3,"KPIGREEN":47,"KPIL":49,"KPITTECH":11,"KPRMILL":73,"KRBL":72,"KREBSBIO":56,"KRIDHANINF":10,"KRISHANA":96,"KRISHIVAL":29,"KRITI":7,"KRITIKA":25,"KRITINUT":16,"KRN":23,"KRONOX":87,"KROSS":94,"KRSNAA":48,"KRYSTAL":49,"KSB":18,"KSCL":46,"KSHITIJPOL":86,"KSL":45,"KSOLVES":7,"KTKBANK":75,"KUANTUM":64,"LAGNAM":75,"LAKPRE":16,"LALPATHLAB":81,"LAMBODHARA":72,"LANCORHOL":44,"LANDMARK":33,"LAOPALA":30,"LASA":1,"LATENTVIEW":5,"LATTEYS":9,"LAURUSLABS":97,"LAXMICOT":14,"LAXMIDENTL":38,"LAXMIINDIA":15,"LCCINFOTEC":37,"LEMONTREE":83,"LEXUS":3,"LFIC":8,"LGBBROSLTD":39,"LGEINDIA":76,"LGHL":95,"LIBAS":21,"LIBERTSHOE":85,"LICHSGFIN":86,"LICI":56,"LICMFGOLD":14,"LICNETFGSC":55,"LICNETFN50":77,"LICNETFSEN":82,"LICNFNHGP":76,"LICNMID100":61,"LIKHITHA":27,"LINC":28,"LINCOLN":25,"LINDEINDIA":66,"LIQGRWBEES":58,"LIQUID":54,"LIQUID1":59,"LIQUIDADD":59,"LIQUIDBEES":54,"LIQUIDBETF":58,"LIQUIDCASE":59,"LIQUIDETF":54,"LIQUIDIETF":54,"LIQUIDPLUS":59,"LIQUIDSBI":54,"LIQUIDSHRI":58,"LLOYDSENGG":74,"LLOYDSENT":28,"LLOYDSME":10,"LMW":70,"LODHA":91,"LOKESHMACH":90,"LORDSCHLO":50,"LOTUSDEV":95,"LOTUSEYE":27,"LOVABLE":30,"LOWVOL":69,"LOWVOL1":72,"LOWVOLIETF":70,"LOYALTEX":67,"LPDC":23,"LT":66,"LTF":45,"LTFOODS":52,"LTGILTBEES":56,"LTGILTCASE":55,"LTTS":88,"LUMAXIND":44,"LUMAXTECH":90,"LUPIN":49,"LUXIND":31,"LXCHEM":32,"LYKALABS":79,"M&M":82,"M&MFIN":32,"MAANALU":23,"MACPOWER":99,"MADHAV":38,"MADHUCON":31,"MADRASFERT":49,"MAFANG":87,"MAGADSUGAR":91,"MAGNUM":51,"MAHABANK":92,"MAHAPEXLTD":33,"MAHASTEEL":64,"MAHEPC":37,"MAHESHWARI":79,"MAHKTECH":29,"MAHLIFE":22,"MAHLOG":38,"MAHSEAMLES":6,"MAITHANALL":25,"MAKEINDIA":62,"MALLCOM":14,"MALUPAPER":39,"MAMATA":12,"MANAKALUCO":23,"MANAKCOAT":94,"MANAKSIA":47,"MANAKSTEEL":98,"MANALIPETC":52,"MANAPPURAM":10,"MANBA":63,"MANCREDIT":90,"MANGALAM":30,"MANGLMCEM":51,"MANINDS":77,"MANINFRA":43,"MANKIND":85,"MANOMAY":96,"MANORAMA":70,"MANORG":30,"MANUFGBEES":62,"MANUGRAPH":8,"MANYAVAR":65,"MAPMYINDIA":24,"MARALOVER":36,"MARATHON":68,"MARICO":79,"MARINE":93,"MARKOLINES":39,"MARKSANS":45,"MARUTI":76,"MASFIN":20,"MASKINVEST":36,"MASPTOP50":77,"MASTEK":22,"MASTERTR":81,"MATRIMONY":75,"MAWANASUG":94,"MAXESTATES":93,"MAXHEALTH":86,"MAXIND":69,"MAYURUNIQ":26,"MAZDA":75,"MAZDOCK":25,"MBAPL":96,"MBEL":69,"MBLINFRA":8,"MCL":33,"MCLEODRUSS":3,"MCLOUD":23,"MCX":94,"MEDANTA":81,"MEDIASSIST":9,"MEDICAMEQ":44,"MEDICO":1,"MEDPLUS":17,"MEGASTAR":79,"MEIL":10,"MENONBE":98,"MEP":16,"METAL":30,"METALIETF":31,"METROBRAND":23,"METROPOLIS":80,"MFML":31,"MFSL":61,"MGEL":92,"MGL":56,"MHLXMIRU":38,"MHRIL":37,"MICEL":28,"MID150":61,"MID150BEES":62,"MID150CASE":62,"MIDCAP":66,"MIDCAPETF":62,"MIDCAPIETF":61,"MIDHANI":48,"MIDQ50ADD":53,"MIDSELIETF":69,"MIDSMALL":67,"MIDWESTLTD":33,"MINDACORP":69,"MINDTECK":4,"MIRZAINT":23,"MITCON":49,"MITTAL":15,"MKPL":21,"MMFL":95,"MMP":95,"MMTC":17,"MNC":58,"MOALPHA50":60,"MOBIKWIK":72,"MOCAPITAL":84,"MODEFENCE":70,"MODIRUBBER":31,"MODISONLTD":11,"MODTHREAD":83,"MOENERGY":49,"MOGOLD":11,"MOGSEC":57,"MOHEALTH":84,"MOHITIND":19,"MOIL":38,"MOINFRA":50,"MOKSH":10,"MOL":55,"MOLDTECH":68,"MOLDTKPAC":51,"MOLOWVOL":63,"MOM100":63,"MOM30IETF":62,"MOM50":77,"MOMENTUM":63,"MOMENTUM30":63,"MOMENTUM50":67,"MOMGF":61,"MOMIDMTM":64,"MOMOMENTUM":60,"MON100":41,"MON50EQUAL":74,"MONARCH":38,"MONEXT50":68,"MONEYBOXX":4,"MONIFTY100":76,"MONIFTY500":71,"MONQ50":96,"MONTECARLO":32,"MOPSE":52,"MOQUALITY":62,"MORARJEE":75,"MOREALTY":87,"MOREPENLAB":90,"MOSCHIP":19,"MOSILVER":2,"MOSMALL250":65,"MOTHERSON":67,"MOTILALOFS":94,"MOTISONS":29,"MOTOGENFIN":38,"MOTOUR":81,"MOVALUE":60,"MPHASIS":45,"MPSLTD":18,"MRF":67,"MRPL":41,"MSCIINDIA":72,"MSPL":34,"MSTCLTD":86,"MSUMI":71,"MTARTECH":64,"MTEDUCARE":9,"MTNL":45,"MUFIN":50,"MUFTI":43,"MUKANDLTD":38,"MUKKA":73,"MUKTAARTS":11,"MULTICAP":70,"MUNJALAU":33,"MUNJALSHOW":43,"MURUDCERA":19,"MUTHOOTCAP":34,"MUTHOOTFIN":18,"MUTHOOTMF":21,"MVGJL":33,"MWL":78,"NACLIND":7,"NAGAFERT":3,"NAGREEKCAP":28,"NAGREEKEXP":26,"NAHARCAP":57,"NAHARINDUS":62,"NAHARPOLY":44,"NAHARSPING":72,"NAM-INDIA":27,"NARMADA":28,"NATCAPSUQ":22,"NATCOPHARM":43,"NATHBIOGEN":12,"NATIONALUM":8,"NAUKRI":66,"NAVA":48,"NAVINFLUOR":96,"NAVKARCORP":35,"NAVKARURB":73,"NAVNETEDUL":15,"NAZARA":84,"NBCC":15,"NBIFIN":62,"NCC":33,"NCLIND":51,"NDGL":75,"NDL":5,"NDLVENTURE":84,"NDRAUTO":49,"NDTV":19,"NECCLTD":99,"NECLIFE":12,"NELCAST":87,"NELCO":46,"NEOGEN":97,"NESCO":65,"NESTLEIND":44,"NETF":78,"NETWEB":45,"NETWORK18":25,"NEULANDLAB":82,"NEWGEN":9,"NEXT30ADD":61,"NEXT50":68,"NEXT50IETF":67,"NEXTMEDIA":5,"NFL":36,"NGIL":78,"NGLFINE":63,"NH":71,"NHPC":60,"NIACL":24,"NIBE":30,"NIBL":60,"NIF100BEES":75,"NIF100IETF":75,"NIFTY1":78,"NIFTY100EW":67,"NIFTYBEES":78,"NIFTYBETF":78,"NIFTYCASE":77,"NIFTYETF":78,"NIFTYIETF":78,"NIFTYQLITY":59,"NIITLTD":6,"NIITMTS":34,"NILAINFRA":47,"NILASPACES":3,"NILKAMAL":90,"NINSYS":98,"NIPPOBATRY":23,"NIRAJ":45,"NIRAJISPAT":74,"NITCO":21,"NITINSPIN":92,"NITIRAJ":37,"NIVABUPA":30,"NKIND":47,"NLCINDIA":10,"NMDC":9,"NOCIL":18,"NOIDATOLL":24,"NORBTEAEXP":5,"NORTHARC":21,"NOVAAGRI":38,"NPBET":89,"NPST":80,"NRAIL":82,"NRBBEARING":83,"NRL":99,"NSIL":38,"NSLNISP":13,"NTPC":42,"NTPCGREEN":25,"NUCLEUS":19,"NURECA":68,"NUVAMA":69,"NUVOCO":78,"NV20":76,"NV20BEES":76,"NV20IETF":75,"NYKAA":81,"OAL":86,"OBCL":79,"OBEROIRLTY":83,"OCCLLTD":59,"ODIGMA":24,"OFSS":22,"OIL":21,"OILCOUNTUB":22,"OILIETF":62,"OLAELEC":18,"OLECTRA":12,"OMAXAUTO":78,"OMAXE":53,"OMFREIGHT":92,"OMINFRAL":18,"ONELIFECAP":99,"ONEPOINT":94,"ONESOURCE":21,"ONGC":27,"ONMOBILE":57,"ONWARDTEC":92,"OPTIEMUS":94,"ORBTEXP":89,"ORCHASP":54,"ORCHPHARMA":93,"ORICONENT":50,"ORIENTALTL":28,"ORIENTBELL":53,"ORIENTCEM":37,"ORIENTCER":24,"ORIENTELEC":55,"ORIENTHOT":96,"ORIENTLTD":88,"ORIENTPPR":15,"ORIENTTECH":17,"ORISSAMINE":14,"ORTEL":11,"ORTINGLOBE":82,"OSIAHYPER":1,"OSWALAGRO":3,"OSWALGREEN":23,"OSWALPUMPS":7,"OSWALSEEDS":46,"PACEDIGITK":47,"PAGEIND":14,"PAISALO":80,"PAKKA":56,"PALASHSECU":17,"PALREDTEC":16,"PANACEABIO":31,"PANACHE":99,"PANAMAPET":70,"PANSARI":42,"PAR":60,"PARACABLES":42,"PARADEEP":52,"PARAGMILK":97,"PARAS":97,"PARASPETRO":51,"PARKHOTELS":32,"PARSVNATH":53,"PASHUPATI":1,"PASUPTAC":46,"PATANJALI":63,"PATELENG":43,"PATELRMART":80,"PATINTLOG":34,"PAVNAIND":3,"PAYTM":91,"PCBL":20,"PCJEWELLER":96,"PDMJEPAPER":40,"PDSL":97,"PEARLPOLY":13,"PENIND":67,"PENINLAND":47,"PERSISTENT":77,"PETRONET":90,"PFC":28,"PFIZER":18,"PFOCUS":20,"PFS":22,"PGEL":76,"PGHH":24,"PGHL":48,"PGIL":97,"PHARMABEES":86,"PHOENIXLTD":90,"PICCADIL":9,"PIDILITIND":59,"PIGL":34,"PIIND":1,"PILANIINVS":54,"PILITA":26,"PIONEEREMB":13,"PITTIENG":39,"PIXTRANS":60,"PKTEA":69,"PLASTIBLEN":42,"PLATIND":29,"PLAZACABLE":38,"PNB":95,"PNBGILTS":59,"PNBHOUSING":78,"PNC":29,"PNCINFRA":2,"PNGJL":52,"POCL":7,"PODDARMENT":49,"POKARNA":13,"POLICYBZR":38,"POLYCAB":12,"POLYMED":67,"POLYPLEX":62,"PONNIERODE":68,"POONAWALLA":82,"POWERGRID":47,"POWERINDIA":68,"POWERMECH":72,"PPAP":74,"PPL":52,"PPLPHARMA":92,"PRABHA":51,"PRAENG":9,"PRAJIND":11,"PRAKASH":11,"PRAKASHSTL":8,"PRAXIS":43,"PRECAM":16,"PRECOT":67,"PRECWIRE":39,"PREMEXPLN":41,"PREMIER":34,"PREMIERENE":8,"PREMIERPOL":73,"PRESTIGE":91,"PRICOLLTD":34,"PRIMESECU":82,"PRIMO":26,"PRINCEPIPE":45,"PRITI":10,"PRITIKAUTO":48,"PRIVISCL":84,"PROSTARM":72,"PROTEAN":90,"PROZONER":93,"PRSMJOHNSN":42,"PRUDENT":37,"PRUDMOULI":11,"PSB":53,"PSPPROJECT":43,"PSUBANK":86,"PSUBANKADD":87,"PSUBNKBEES":87,"PSUBNKIETF":87,"PTC":18,"PTCIL":94,"PTL":51,"PUNJABCHEM":18,"PURVA":40,"PVP":50,"PVRINOX":96,"PVSL":18,"PVTBANIETF":89,"PVTBANKADD":91,"PYRAMID":39,"QGOLDHALF":11,"QNIFTY":77,"QPOWER":95,"QUADFUTURE":74,"QUAL30IETF":56,"QUALITY30":57,"QUESS":88,"QUICKHEAL":82,"RACE":40,"RACLGEAR":94,"RADAAN":13,"RADHIKAJWE":26,"RADIANTCMS":29,"RADICO":85,"RADIOCITY":60,"RAILTEL":25,"RAIN":6,"RAINBOW":55,"RAJESHEXPO":1,"RAJMET":22,"RAJOOENG":65,"RAJRATAN":27,"RAJRILTD":51,"RAJSREESUG":51,"RAJTV":10,"RALLIS":17,"RAMANEWS":26,"RAMAPHO":64,"RAMASTEEL":27,"RAMCOCEM":49,"RAMCOIND":72,"RAMCOSYS":88,"RAMKY":65,"RAMRAT":66,"RANASUG":65,"RANEHOLDIN":66,"RATEGAIN":2,"RATNAMANI":22,"RATNAVEER":99,"RAYMOND":99,"RAYMONDLSL":24,"RAYMONDREL":86,"RBA":75,"RBLBANK":85,"RBZJEWEL":59,"RCF":30,"RCOM":34,"RECLTD":46,"REDINGTON":61,"REDTAPE":21,"REFEX":6,"REGAAL":79,"REGENCERAM":26,"RELAXO":9,"RELCHEMQ":77,"RELIABLE":38,"RELIANCE":62,"RELIGARE":39,"RELINFRA":78,"RELTD":39,"REMSONSIND":41,"RENUKA":58,"REPCOHOME":62,"REPL":4,"REPRO":27,"RESPONIND":12,"RETAIL":96,"RGL":88,"RHETAN":1,"RHFL":17,"RHIM":44,"RHL":55,"RICOAUTO":5,"RIIL":39,"RISHABH":43,"RITCO":30,"RITES":29,"RKDL":25,"RKEC":5,"RKFORGE":91,"RKSWAMY":16,"RMDRIP":81,"RML":61,"RNBDENIMS":10,"ROHLTD":52,"ROLEXRINGS":86,"ROLLT":99,"ROML":19,"ROSSARI":18,"ROSSELLIND":14,"ROSSTECH":94,"ROTO":84,"ROUTE":20,"RPEL":98,"RPGLIFE":80,"RPOWER":6,"RPPINFRA":17,"RPPL":89,"RPSGVENT":51,"RPTECH":49,"RRKABEL":2,"RSSOFTWARE":66,"RSWM":87,"RSYSTEMS":40,"RTNINDIA":7,"RTNPOWER":16,"RUBFILA":39,"RUBICON":93,"RUBYMILLS":89,"RUCHINFRA":25,"RUCHIRA":24,"RUPA":10,"RUSHIL":97,"RUSTOMJEE":68,"RVHL":73,"RVNL":24,"RVTH":28,"S&SPOWER":8,"SAATVIKGL":64,"SADBHAV":10,"SADBHIN":48,"SADHNANIQ":51,"SAFARI":78,"SAGARDEEP":61,"SAGCEM":39,"SAGILITY":70,"SAHYADRI":45,"SAIL":14,"SAILIFE":96,"SAKAR":84,"SAKHTISUG":87,"SAKSOFT":51,"SAKUMA":56,"SALASAR":56,"SALONA":38,"SALSTEEL":94,"SALZERELEC":35,"SAMBHAAV":9,"SAMBHV":97,"SAMHI":45,"SAMMAANCAP":14,"SAMPANN":23,"SANATHAN":92,"SANDESH":32,"SANDHAR":12,"SANDUMA":10,"SANGAMIND":93,"SANGHVIMOV":75,"SANOFI":57,"SANOFICONR":26,"SANSERA":97,"SANSTAR":20,"SANWARIA":35,"SAPPHIRE":64,"SARDAEN":45,"SAREGAMA":91,"SARLAPOLY":24,"SARVESHWAR":40,"SASKEN":62,"SATIA":48,"SATIN":56,"SAURASHCEM":17,"SBC":98,"SBCL":94,"SBFC":19,"SBGLP":24,"SBICARD":43,"SBILIFE":70,"SBILIQETF":59,"SBIN":85,"SBISILVER":2,"SCHAEFFLER":43,"SCHAND":20,"SCHNEIDER":47,"SCI":21,"SCILAL":29,"SCODATUBES":3,"SCPL":96,"SDBL":50,"SEAMECLTD":11,"SECMARK":75,"SECURKLOUD":1,"SEJALLTD":86,"SELECTIPO":74,"SELMC":7,"SEMAC":4,"SENCO":27,"SENORES":56,"SENSEXADD":81,"SENSEXETF":80,"SENSEXIETF":81,"SEPC":9,"SERVOTECH":6,"SESHAPAPER":37,"SETCO":46,"SETUINFRA":11,"SEYAIND":58,"SFL":46,"SGFIN":45,"SGIL":39,"SGL":42,"SGMART":75,"SHAH":4,"SHAHALLOYS":8,"SHAILY":82,"SHAKTIPUMP":17,"SHALBY":36,"SHALPAINTS":99,"SHANKARA":18,"SHANTI":28,"SHANTIGEAR":45,"SHANTIGOLD":10,"SHARDACROP":19,"SHARDAMOTR":95,"SHAREINDIA":73,"SHARIABEES":68,"SHEKHAWATI":88,"SHEMAROO":4,"SHILPAMED":92,"SHIVALIK":45,"SHIVAMAUTO":3,"SHIVAMILLS":80,"SHIVATEX":30,"SHK":70,"SHOPERSTOP":67,"SHRADHA":7,"SHREDIGCEM":20,"SHREECEM":55,"SHREEJISPG":98,"SHREEPUSHK":49,"SHREERAMA":83,"SHRENIK":5,"SHREYANIND":13,"SHRINGARMS":92,"SHRIPISTON":64,"SHRIRAMFIN":43,"SHRIRAMPPS":24,"SHYAMCENT":52,"SHYAMMETL":92,"SHYAMTEL":8,"SIEMENS":55,"SIGACHI":89,"SIGIND":60,"SIGMA":36,"SIGNATURE":85,"SIGNPOST":16,"SIKKO":87,"SIL":15,"SILGO":42,"SILVER":2,"SILVER1":2,"SILVER360":1,"SILVERADD":1,"SILVERAG":2,"SILVERBEES":2,"SILVERCASE":2,"SILVERIETF":2,"SILVERTUC":16,"SIMBHALS":26,"SIMPLEXINF":89,"SINCLAIR":53,"SINDHUTRAD":7,"SINTERCOM":32,"SIRCA":41,"SIS":30,"SITINET":19,"SIYSIL":43,"SJS":40,"SJVN":13,"SKFINDIA":32,"SKIPPER":46,"SKMEGGPROD":64,"SKYGOLD":92,"SMALLCAP":67,"SMARTLINK":73,"SMARTWORKS":60,"SMCGLOBAL":85,"SML100CASE":69,"SMLT":62,"SMSPHARMA":92,"SNOWMAN":58,"SNXT30BEES":61,"SOBHA":73,"SOFTTECH":50,"SOLARA":60,"SOLARINDS":64,"SOLARWORLD":6,"SOLEX":35,"SOMANYCERA":47,"SOMATEX":33,"SOMICONVEY":10,"SONACOMS":93,"SONAMLTD":49,"SONATSOFTW":15,"SOTL":35,"SOUTHBANK":85,"SOUTHWEST":3,"SPAL":76,"SPANDANA":4,"SPARC":37,"SPCENET":56,"SPECIALITY":72,"SPECTRUM":99,"SPENCERS":3,"SPIC":25,"SPLIL":14,"SPLPETRO":47,"SPMLINFRA":13,"SPORTKING":95,"SRD":53,"SREEL":80,"SRF":60,"SRGHFL":1,"SRHHYPOLTD":65,"SRM":46,"SSDL":83,"SSWL":95,"STALLION":22,"STANLEY":13,"STAR":38,"STARCEMENT":25,"STARHEALTH":79,"STARPAPER":66,"STARTECK":46,"STCINDIA":43,"STEELCAS":75,"STEELCITY":76,"STEELXIND":26,"STEL":93,"STERTOOLS":51,"STLNETWORK":98,"STLTECH":28,"STOVEKRAFT":47,"STYL":22,"STYLAMIND":73,"STYLEBAAZA":98,"STYRENIX":19,"SUBEXLTD":97,"SUBROS":44,"SUDARSCHEM":70,"SUKHJITS":91,"SULA":34,"SUMEETINDS":2,"SUMICHEM":19,"SUMIT":15,"SUMMITSEC":54,"SUNCLAY":9,"SUNDARAM":19,"SUNDARMFIN":49,"SUNDRMBRAK":10,"SUNDRMFAST":59,"SUNDROP":53,"SUNFLAG":75,"SUNPHARMA":64,"SUNTECK":85,"SUNTV":92,"SUPERHOUSE":60,"SUPERSPIN":69,"SUPRAJIT":35,"SUPREME":4,"SUPREMEIND":25,"SUPREMEINF":3,"SUPRIYA":5,"SURAJEST":42,"SURAJLTD":27,"SURAKSHA":30,"SURANASOL":20,"SURANAT&P":15,"SURYALAXMI":44,"SURYAROSNI":31,"SURYODAY":43,"SUTLEJTEX":47,"SUVEN":56,"SUVIDHAA":1,"SUYOG":1,"SUZLON":7,"SVLL":36,"SVPGLOB":11,"SWANCORP":14,"SWARAJENG":50,"SWELECTES":24,"SWIGGY":6,"SWSOLAR":49,"SYMPHONY":29,"SYNCOMF":99,"SYNGENE":76,"SYRMA":88,"SYSTMTXC":91,"TAINWALCHM":62,"TAJGVK":36,"TAKE":39,"TALBROAUTO":83,"TANLA":81,"TARACHAND":28,"TARAPUR":25,"TARC":76,"TARIL":47,"TARMAT":57,"TARSONS":64,"TASTYBITE":81,"TATACAP":56,"TATACHEM":79,"TATACOMM":48,"TATACONSUM":65,"TATAELXSI":50,"TATAGOLD":12,"TATAINVEST":70,"TATAPOWER":16,"TATASTEEL":13,"TATATECH":51,"TATSILV":2,"TATVA":89,"TBOTEK":60,"TBZ":99,"TCI":16,"TCIEXP":3,"TCIFINANCE":38,"TCPLPACK":95,"TCS":74,"TDPOWERSYS":47,"TEAMGTY":20,"TEAMLEASE":14,"TECH":71,"TECHM":82,"TECHNOE":67,"TECILCHEM":17,"TEGA":36,"TEJASNET":17,"TEMBO":8,"TERASOFT":51,"TEXINFRA":85,"TEXMOPIPES":50,"TEXRAIL":83,"TFCILTD":98,"TFL":41,"TGBHOTELS":48,"THANGAMAYL":4,"THEINVEST":24,"THEJO":79,"THELEELA":94,"THEMISMED":12,"THERMAX":2,"THOMASCOOK":97,"THOMASCOTT":96,"THYROCARE":54,"TI":88,"TICL":1,"TIGERLOGS":88,"TIIL":53,"TIINDIA":17,"TIJARIA":32,"TIL":83,"TIMETECHNO":89,"TIMKEN":32,"TINNARUBR":69,"TIPSFILMS":75,"TIPSMUSIC":87,"TIRUMALCHM":4,"TIRUPATIFL":90,"TITAGARH":43,"TITAN":57,"TMB":47,"TMPV":7,"TNIDETF":69,"TNPETRO":68,"TNPL":34,"TNTELE":51,"TOKYOPLAST":94,"TOLINS":32,"TOP100CASE":76,"TOP10ADD":82,"TOP15IETF":81,"TORNTPHARM":75,"TORNTPOWER":28,"TOTAL":92,"TOUCHWOOD":30,"TPHQ":45,"TPLPLASTEH":91,"TRACXN":6,"TRANSRAILL":29,"TRANSWORLD":83,"TRAVELFOOD":34,"TREEHOUSE":55,"TREJHARA":23,"TREL":85,"TRENT":64,"TRF":48,"TRIDENT":54,"TRIGYN":63,"TRITURBINE":13,"TRIVENI":80,"TRU":93,"TRUALT":2,"TSFINV":83,"TTKHLTCARE":79,"TTKPRESTIG":29,"TTL":74,"TTML":10,"TVSELECT":24,"TVSHLTD":47,"TVSMOTOR":82,"TVSSCS":71,"TVSSRICHAK":62,"TVTODAY":39,"TVVISION":1,"UBL":55,"UCAL":82,"UCOBANK":59,"UDS":78,"UFBL":18,"UFLEX":69,"UFO":34,"UGARSUGAR":26,"UGROCAP":45,"UJJIVANSFB":34,"ULTRACEMCO":66,"UMAEXPORTS":37,"UMESLTD":22,"UNICHEMLAB":64,"UNIDT":2,"UNIECOM":52,"UNIENTER":84,"UNIINFO":60,"UNIMECH":97,"UNIONBANK":88,"UNIONGOLD":10,"UNIPARTS":53,"UNITDSPR":75,"UNITECH":76,"UNITEDPOLY":95,"UNITEDTEA":21,"UNIVASTU":89,"UNIVCABLES":10,"UNIVPHOTO":90,"UNOMINDA":92,"UPL":49,"URAVIDEF":15,"URBANCO":95,"URJA":4,"USHAMART":33,"USK":29,"UTIAMC":50,"UTKARSHBNK":9,"UTTAMSUGAR":97,"UYFINCORP":98,"V2RETAIL":2,"VADILALIND":77,"VAIBHAVGBL":4,"VAISHALI":57,"VAKRANGEE":14,"VAL30IETF":57,"VALIANTLAB":28,"VALIANTORG":56,"VARDHACRLC":36,"VARDMNPOLY":26,"VARROC":83,"VASCONEQ":48,"VASWANI":20,"VBL":51,"VCL":98,"VEDL":14,"VEEDOL":31,"VENKEYS":17,"VENTIVE":26,"VENUSPIPES":78,"VENUSREM":54,"VERANDA":1,"VERTOZ":79,"VESUVIUS":16,"VETO":58,"VGL":34,"VGUARD":52,"VHLTD":66,"VIDHIING":31,"VIJAYA":87,"VIJIFIN":98,"VIKASECO":14,"VIKASLIFE":26,"VIKRAMSOLR":33,"VIKRAN":16,"VIMTALABS":25,"VINATIORGA":58,"VINCOFE":37,"VINDHYATEL":48,"VINEETLAB":61,"VINNY":23,"VINYLINDIA":54,"VIPCLOTHNG":16,"VIPIND":12,"VIPULLTD":5,"VIRINCHI":18,"VISAKAIND":65,"VISHNU":32,"VISHWARAJ":20,"VIVIDHA":32,"VLEGOV":4,"VLSFINANCE":45,"VMART":78,"VMM":14,"VMSTMT":11,"VOLTAMP":42,"VOLTAS":68,"VPRPL":5,"VRAJ":55,"VRLLOG":91,"VSSL":90,"VSTIND":28,"VSTL":38,"VSTTILLERS":6,"VTL":32,"WAAREEENER":22,"WAAREERTL":21,"WABAG":67,"WALCHANNAG":18,"WANBURY":8,"WCIL":8,"WEALTH":46,"WEBELSOLAR":17,"WEIZMANIND":15,"WEL":79,"WELCORP":88,"WELENT":82,"WELSPUNLIV":98,"WENDT":35,"WESTLIFE":89,"WEWIN":12,"WEWORK":69,"WHEELS":94,"WHIRLPOOL":53,"WINDLAS":78,"WINDMACHIN":58,"WIPL":76,"WIPRO":56,"WOCKPHARMA":93,"WONDERLA":60,"WORTHPERI":63,"WSI":49,"WSTCSTPAPR":50,"XCHANGING":30,"XELPMOC":37,"XPROINDIA":72,"XTGLOBAL":48,"YASHO":89,"YATHARTH":93,"YATRA":37,"YESBANK":32,"YUKEN":86,"ZAGGLE":23,"ZEEL":20,"ZEELEARN":29,"ZEEMEDIA":26,"ZENITHEXPO":10,"ZENITHSTL":27,"ZENSARTECH":80,"ZENTEC":83,"ZFCVINDIA":24,"ZIMLAB":92,"ZODIAC":6,"ZODIACLOTH":50,"ZOTA":88,"ZUARI":21,"ZUARIIND":34,"ZYDUSLIFE":61,"ZYDUSWELL":22,"ELIQUID":59,"MAHSCOOTER":54,"SILINV":63,"BGLOBAL":70,"BLUECHIP":3,"CMICABLES":4,"DIGJAMLMTD":80,"EASTSILK":99,"EDUCOMP":41,"GAYAPROJ":14,"GENSOL":1,"GLFL":35,"QUINTEGRA":99,"SICALLOG":35,"SKIL":46,"SUPREMEENG":99,"SWANDEF":85,"UEL":34,"UNIVAFOODS":82,"WAAREEINDO":3,"WELINV":78,"ORKLAINDIA":32,"VHL":63,"PIRAMALFIN":29,"STUDDS":80,"CHOICEGOLD":12,"IBULLSLTD":81,"LENSKART":88,"SMLMAH":42,"GROWW":92,"TMCV":71,"ADVENTHTL":21,"ENERGY":49,"SMALL250":65,"MODIS":89,"PINELABS":85,"SHIVAUM":95,"GROWWMC150":60,"EMMVEE":42,"PWL":93,"CHEMICAL":61,"TENNIND":20,"MOIPO":74,"UTLSOLAR":16,"CAPILLARY":56,"BETA":58,"SHILCTECH":10,"EXCELSOFT":41,"HALEOSLABS":98,"AONETMMQ50":65,"ENIFTY":77,"ESENSEX":81,"KSR":37,"MOSERVICE":77,"SUDEEPPHRM":98,"MSCIADD":72,"PAUSHAKLTD":45,"JAYKAY":69,"GROWWCAPM":84,"MOMNC":54,"SKFINDUS":76,"KNAGRI":92,"AEQUS":86,"CNL":98,"MEESHO":96,"VIDYAWIRES":3,"MODINATUR":15,"GOLDBND":12,"LEMERITE":84,"SILVERBND":2,"BANKADD":87,"CORONA":89,"GOLDADD":11,"ITADD":71,"NIFTYADD":78,"WAKEFIT":65,"NEPHROPLUS":67,"PARKHOSPS":23,"MIDCAPADD":61,"SMALLADD":66,"VIVIMEDLAB":81,"DIVIDEND":54,"ICICIAMC":35,"RUDRA":11,"TOP20":81,"GROWWMETAL":32,"KSHINTL":91,"NEUEON":17,"BANKBETA":86,"BOSCH-HCIL":72,"GILT10BETA":60,"GILT5BETA":62,"GOLDBETA":11,"ITBETA":76,"MIDCAPBETA":63,"NEXT50BETA":68,"NIFTYBETA":77,"SENSEXBETA":80,"SILVERBETA":2,"SNXT50BETA":67,"GKSL":40,"KRISHNADEF":96,"TWCGOLDETF":13,"ALGOQUANT":87,"BUILDPRO":4,"NEXT50ADD":67,"NEXT50ETF":68,"GROWWCHEM":61,"BHARATCOAL":26,"HALDER":95,"SETL":99,"ADVAIT":42,"SUDARCOLOR":53,"AMAGI":77,"VIYASH":44,"SHADOWFAX":95,"CLCIND":70,"CCAVENUE":30,"ARIS":99,"SIGMAADV":99,"AQYLON":1,"GROWWPSE":61,"AYE":16,"FRACTAL":52,"HEALTHCARE":84,"KWIL":74,"DCMSIL":20,"DSFCL":17,"GICL":58,"INFRA":57,"CEINSYS":19,"DEFENCE":71,"ABSLMSCIN":73,"BONLON":6,"AARNAV":91,"TCC":3,"GAUDIUMIVF":13,"LTM":53,"AONESILVER":2,"CLEANMAX":73,"SRTL":38,"ABSL10BANK":89,"PNGSREVA":80,"GROWWHOSPI":75,"OMNI":66,"SBIMIDMOM":65,"INA":7,"SEDEMAC":88,"VITAL":42,"AEPL":28,"BANK10ADD":89,"KOTYARK":44,"MARSONS":94,"RSL":73,"SINGERIND":81,"INNOVISION":9,"GSPCROP":74,"BCPL":36,"GROWWPSUBK":86,"HSBCGOLD":13,"VALUE":52,"CMPDI":58,"RMC":14,"LANDSMILL":31,"POWERICA":45,"SAIPARENT":40,"AHLWEST":54,"NIMBSPROJ":21,"MOBANK10":89,"SAHLIBHFI":86,"JSWDULUX":31,"OMPOWER":28,"3BBLACKBIO":46,"ABANSENT":51,"ABMKNO":9,"ACSTECH":98,"AKCAPIT":87,"AMBALALSA":85,"ARIHANT":54,"ASTAR":63,"BAJAJST":16,"BATLIBOI":59,"BEEKAY":44,"BENGALASM":23,"BI":95,"BIMETAL":50,"BIRLAPREC":82,"BLACKROSE":56,"BLIL":39,"BNAGROCHEM":1,"BNALTD":98,"BTTL":27,"COCKERILL":36,"COMFINTE":24,"DAICHI":48,"DECNGOLD":8,"DISAQ":39,"ELANTAS":76,"ELITECON":1,"EMPOWER":1,"FEDDERSHOL":88,"FERMENTA":81,"FRONTSP":83,"GNRL":17,"GOODYEAR":40,"GRANDOAK":59,"GRAUWEIL":69,"GRAVISSHO":76,"HALDYNGL":94,"HAWKINCOOK":74,"HBESD":54,"INDPRUD":55,"INVPRECQ":97,"IWP":51,"KAMAHOLD":51,"KANCHI":27,"KENNAMET":41,"KIRANVYPAR":69,"KIRLFER":23,"KLBRENG-B":41,"KOTIC":12,"KOVAI":88,"KPL":96,"LAHOTIOV":41,"MADHAVIPL":81,"MAFATIND":54,"MAJESAUT":64,"MCCHRLS-B":9,"MENNPIS":77,"MERCANTILE":21,"METROGLOBL":25,"MMWL":85,"NATIONSTD":9,"NILE":5,"NIRLON":58,"NITTAGELA":44,"PIONRINV":7,"PML":64,"PRADPME":91,"PRAVEG":20,"PREMCO":43,"QUINT":99,"RAJPALAYAM":17,"RRIL":41,"RSDFIN":56,"SCANSTL":35,"SEIL":70,"SHARDUL":90,"SHBAJRG":63,"SHINDL":59,"SHRIKRISH":9,"SICAGEN":55,"SIKA":49,"SURYALA":48,"TAALTECH":65,"TAMBOLIIN":97,"THACKER":8,"TIMEX":96,"TRANSPEK":73,"ULTRAMAR":61,"VELJAN":94,"WELSPLSOL":32,"WPIL":24,"ZSARACOM":47,"SAPPL":78,"SONAL":52,"TECHNVISN":3,"THAKDEV":44,"ZFSTEERING":68,"NEAGI":69,"SAYAJIHOTL":54,"HEALTHX":32,"GRADIENTE":15,"KISSHT":78,"VISACHROME":12,"FMCGADD":72,"ENEXT50":63,"SBISMLETF":65,"SBIVALETF":55,"PVTBKGROWW":89,"MSCI360":71,"MERCURYEV":62,"VIVIANA":20,"CMRGREEN":27,"HEXAGON":62,"VAML":66,"VEDPOWER":62,"VISL":8,"VOGL":19,"QMSMEDI":27,"SMALLGROWW":65,"ONIDA":2,"SMALLIETF":62,"TURTLEMINT":15,"CORDELIA":57,"GUJENERGY":53,"RAMBHAJO":83,"VOEPL":50,"CSM":31,"AGL":66,"BNKETFAXIS":85,"CONSUMAXIS":73,"GOLDAXIS":16,"HEALTHAXIS":80,"ITAXIS":66,"NIFTYAXIS":76,"SENSEXAXIS":77,"SILVERAXIS":4,"VALUEAXIS":58,"AASTHA":5,"KNACK":67,"GYFTR":90,"AURUS":40,"KUSUMGAR":43,"LASERPOWER":4,"RIR":39,"AEROPLANE":95,"ALPINETEX":17,"BANK10BETF":88,"LIQUIDBETA":57,"SBIFUNDS":52,"MOMMIDCAP":63,"PVTBANK":86,"CPL":53,"CMLL":75,"ASHIKAG":61,"CEMNTGROWW":52,"EMETAL":38,"INDOMIM":96,"LCL":20,"XTRANET":82,"HDFCNIMEG":38,"HYBRIDETF":58,"DSKULKARNI":99,"EBANK10":86,"ELMDIV":68,"INSUREIETF":68,"MANIPALHOS":83,"JNPR":33,"MOMETAL":35,"MOOILGAS":63,"MVELECTRO":57,"MIDBANKADD":62,"BURNPUR":4,"ANNAPURNA":4,"ARDEE":6,"SWARAJ":90,"LEAPIND":84,"TECHNOCRAF":94,"ACGL":55,"ADVIKCA":20,"ALFREDHE":37,"ALUFLUOR":91,"AMAL":54,"AMARJOTHI":55,"ANDREWYU":17,"ANSALBU":21,"ARCL":34,"ARYAMAN":94,"ASIANTNE":42,"ASSAMENT":28,"AUSTENG":65,"AVANCE":8,"AXTEL":23,"AZADIND":59,"BENARAS":53,"BLUECLOUDS":7,"BPLPHARMA":98,"BRAHMINFRA":8,"BRIGHTBR":35,"CFEL":50,"CGVAK":55,"CHEMCRUX":34,"COMPEAU":67,"CRAVATEX":77,"CRSL":8,"DEEP":56,"DHABRIYA":66,"DHATRE":28,"DHOOTTRANS":82,"EASTWEST":44,"EBIX":16,"ECORECO":30,"EKI":53,"EMPIND":27,"ENKEIWHEL":44,"FREDUN":90,"GKB":6,"HAMPTON":28,"HAZOOR":8,"HBPOR":50,"HINDADH":5,"HINDALUMI":47,"HRYNSHP":21,"INDOKEM":6,"IPRINGLTD":22,"ISTLTD":46,"ITL":83,"JENBURPH":25,"JYOTIRES":79,"KAMANWALA":66,"KANCOTEA":46,"KJMCFIN":78,"KMCSHIL":95,"KSE":32,"LADDERUP":50,"LANCER":39,"LEENEE":16,"LKPSEC":49,"LOTUSCHO":43,"MAKERSL":95,"MEDICAPQ":39,"MIIL":62,"MINALIND":13,"MKEXIM":47,"MLKFOOD":90,"MOHITE":31,"MOLBIO":89,"MSL":59,"MUKESHB":44,"NTCIND":76,"ODYCORP":43,"ONEGLOBAL":6,"ONIXSOLAR":16,"OPTIFIN":48,"ORIRAIL":57,"PACIFICI":53,"PANCHMAHQ":12,"PANORAMA":79,"PARNAXLAB":31,"PBMPOLY":88,"PERMAGN":96,"PHOENXINTL":80,"POEL":23,"POLYSPIN":75,"PRISMX":31,"RRECL":6,"RTSPOWR":74,"SAB":91,"SAICAPI":36,"SAYAJIIND":18,"SEKURITIND":55,"SGLRES":28,"SGRL":73,"SHERVANI":48,"SHILGRAVQ":55,"SHIVAAGRO":50,"SHIVACEM":40,"SHRADDHA":52,"SHRJAGP":82,"SIEL":33,"SIMPLXREA":5,"SPELS":1,"SUMEDHA":54,"SUNLOC":40,"SUNRAKSHAK":37,"SUNSHIEL":22,"SUPTANERY":2,"SVGLOBAL":36,"SWARNSAR":13,"SWISSMLTRY":18,"TANAA":37,"TERAI":35,"TGVSL":80,"TOYAMSL":40,"TRANSCOR":22,"TRITONV":85,"TUTIALKA":19,"UDAYJEW":91,"VADILENT":12,"VASUPRADA":41,"VEDAVAAG":68,"VGCL":68,"VIJSOLX":91,"VIRTUALG":28,"VISHAL":32,"VIVOBIOT":48,"VOITHPAPR":45,"VTMLTD":11,"WATERBASE":32,"ADDIND":41,"LAKSHMIMIL":78,"MILKYMIST":95,"MPDL":79,"MYSORPETRO":50,"NICCOPAR":36,"SRIKPRIND":60,"STLSTRINF":93,"UPHOT":60,"WHBRADY":70,"YOGI":52,"BLEL":28,"SAMBANDAM":39,"SHIPROCKET":22,"APOORVA":19,"GSEC10ADD":56,"LARGEMID50":70,"NIFTYJBLK":76,"IVZBANKNF":85,"IVZSENSEX":78,"HORIZONIND":61,"LALITHAA":51,"SHANKESH":5,"SILVER001":4,"SUNSHINE":96,"GAJA":22,"NIF500BETA":64,"TEMPSENS":41,"AUGMONT":68,"HTEL":27,"MBECL":87,"SKYWAYS":83,"SYMBIOTEC":94,"ANNU":71,"ENERGYAXIS":64,"KDGREEN":18,"LUMINO":40,"ESDS":31,"PRIORITY":27,"PERNIASPOP":46,"DEEPA":21,"MOMSBELIEF":94,"CRESTO":89,"DOLLEX":84,"PRANAV":43,"GLASSWALL":83,"KANOHAR":52,"PRASOLCHEM":64,"ARCIL":62,"KARAMTARA":79,"LCCPROJECT":18,"MPIMANIPAL":29,"RENTOMOJO":81,"STEAMHOUSE":97,"SECLEDBETA":71,"VEEGALAND":93,"MANIKA":30,"HEGAM":98,"HEROMOTORS":40,"JSIPL":68,"SSRETAIL":64,"SONA":96,"AGASTYAEN":8,"PARIN":45,"VARMORA":75,"ADROITIND":56,"ARMEE":74,"ELEVATE":85,"GSPLTRANS":41,"SWASTIKAIN":44,"AONESTEELS":98,"MONEYVIEW":52,"ACEVECTOR":51,"GERMAN":75,"ORIENTCABL":69,"RUNWALENTR":94,"SHAHINVEST":50,"SRIT":47,"INSURADD":77,"NITYAS":36,"VNL":90,"AGOL":53,"BELDING":40,"TRIVENIPT":84,"NXT100CASE":73,"TIKONA":53,"FARBEES":56,"HFTSEINDIA":73,"HDFIRE":88,"FUSIONCX":52,"IIRM":61,"BONFIG":91,"ICICILIFE":86,"SMT":83,"TONBO":92,"ZETWERK":94,"BIRLATOTAL":74,"KHAZANCHI":57,"SUDARSHAN":6,"JPL":47,"PARASHLTH":91,"PHARMAIETF":80,"BONDADA":41,"SBIDEFETF":76,"ARHAM":71,"INDTONER":28,"SBI10YGILT":58,"SBIBANKNIF":87,"SBICONS":75,"SBIEQLWT50":72,"SBIGOLD":26,"SBIIT":59,"SBIMID150":74,"SBINEXT50":71,"SBINIFTY50":77,"SBIPSUBNK":88,"SBIPVTBNK":88,"SBIQUALITY":66,"ABCIND":54,"EDELALTS":85,"BLSPOLY":82,"SFCTECH":76}}</script><script>
+(function(){
+  var el=document.getElementById("rs-data"); if(!el) return;
+  var D; try{D=JSON.parse(el.textContent);}catch(e){return;}
+  var S=D.s||{};
+  function badge(v){var b=document.createElement("span");b.className="rsb "+(v>=80?"hi":v>=50?"mid":"lo");
+    b.textContent="RS "+v;b.title="RS rating, 1 to 99";return b;}
+  function firstText(n){var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT,null),t;
+    while((t=w.nextNode())){if(t.nodeValue.trim()) return t;} return null;}
+  function after(t,b){t.parentNode.insertBefore(b,t.nextSibling);}
+  function symOf(a){var m=(a.getAttribute("href")||"").match(/symbol=([^&#;]+)/); if(!m) return "";
+    var s=decodeURIComponent(m[1]); if(s.indexOf("NSE:")!==0) return ""; return s.slice(4).replace(/_/g,"-").toUpperCase();}
+  var scope=el.getAttribute("data-scope")||"";
+  var SEL=scope?scope.split(",").map(function(x){return x.trim()+' a[href*="tradingview.com/chart"]';}).join(","):'a[href*="tradingview.com/chart"]';
+  function run(){
+    document.querySelectorAll(SEL).forEach(function(a){
+      if(a.hasAttribute("data-rs")) return; a.setAttribute("data-rs","");
+      var v=S[symOf(a)]; if(!v) return; var t=firstText(a); if(t) after(t,badge(v)); else a.appendChild(badge(v));
+    });
+  }
+  var q=0; function soon(){if(q) return; q=setTimeout(function(){q=0;run();},60);}
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",run); else run();
+  try{new MutationObserver(soon).observe(document.body,{childList:true,subtree:true});}catch(e){}
+})();
+</script><script>
+(function(){
+  var box=document.getElementById("nxt"); if(!box) return;
+  var hol=(box.getAttribute("data-hol")||"").split(","), built=box.getAttribute("data-built")||"";
+  var L=box.querySelector(".nxl"), V=box.querySelector(".nxv");
+  function ist(ms){var d=new Date(ms+19800000);return {y:d.getUTCFullYear(),m:d.getUTCMonth(),d:d.getUTCDate(),wd:d.getUTCDay()};}
+  function ymd(p){return p.y+"-"+String(p.m+1).padStart(2,"0")+"-"+String(p.d).padStart(2,"0");}
+  function tday(ms){var p=ist(ms);return p.wd>=1&&p.wd<=5&&hol.indexOf(ymd(p))<0;}
+  function seven(ms){var p=ist(ms);return Date.UTC(p.y,p.m,p.d,13,30);}          // 7:00 PM IST
+  function nextAfter(ms){var t=seven(ms); if(t<=ms) t+=864e5; for(var i=0;i<15&&!tday(t);i++) t+=864e5; return t;}
+  var b=Date.parse(built+":00+05:30"); if(isNaN(b)) b=Date.now();
+  function two(n){return String(n).padStart(2,"0");}
+  function fmt(s){var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+    return (d?d+"d ":"")+two(h)+":"+two(m)+":"+two(s%60);}
+  function tick(){
+    var now=Date.now(), due=nextAfter(b);
+    if(now>=due&&now<due+2*36e5){box.classList.add("up");L.textContent="Fresh data";V.textContent="updating now";return;}
+    if(now>=due) due=nextAfter(now);
+    box.classList.remove("up"); L.textContent="Next update in"; V.textContent=fmt(Math.max(0,Math.round((due-now)/1000)));
+  }
+  tick(); setInterval(tick,1000);
+})();
+(function(){
+  var b=document.getElementById("ct_open"), ov=document.getElementById("ct_box"); if(!b||!ov) return;
+  var x=document.getElementById("ct_x"); document.body.appendChild(ov);
+  function open(){ov.hidden=false;document.body.style.overflow="hidden";x.focus();}
+  function close(){ov.hidden=true;document.body.style.overflow="";b.focus();
+    if(location.hash==="#contact"){try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}}}
+  b.addEventListener("click",open);
+  x.addEventListener("click",close);
+  ov.addEventListener("click",function(ev){if(ev.target===ov) close();});
+  document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!ov.hidden) close();});
+  if(location.hash==="#contact") open();
+})();
+</script></body>
+</html>
