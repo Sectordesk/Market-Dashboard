@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentals · Sector Desk</title>
+<meta name="description" content="Peer comparison of Indian stocks: sales and profit growth, margins, return on equity, guidance and concall key points.">
+<meta name="theme-color" content="#f4f0e8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("sd-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script><script>try{var h=location.hash;if((h.indexOf("#admin=")==0&&h!="#admin=off")||localStorage.getItem("sd-adm"))localStorage.setItem("skipgc","t");}catch(e){}</script><script>try{if(!localStorage.getItem("sd-auth"))document.documentElement.classList.add("lg-on");}catch(e){}</script><script>try{if(!localStorage.getItem("sd-auth")){var s=document.createElement("script");s.async=true;s.src="//gc.zgo.at/count.js";s.setAttribute("data-goatcounter","https://sectordesk.goatcounter.com/count");document.head.appendChild(s);}}catch(e){}</script>
+<style>:root{--paper:#edf1f5;--paper2:#e1e7ee;--ink:#14213d;--ink2:#2f3d57;--mut:#55627a;--rule:#d3dbe5;--rule2:#14213d;
+--teal:#17806d;--sage:#86c4b4;--ochre:#bb8a1c;--salmon:#f4b0a0;--clay:#c23b2b;--up:#12784f;--dn:#b8322a;--healthy-t:#2f7d6c;--soft-t:#b4553f;
+--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--disp:"Playfair Display",Georgia,"Times New Roman",serif;
+--sans:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif}[data-theme=dark]{--paper:#0f1622;--paper2:#162131;--ink:#e6ecf3;--ink2:#c7d1de;--mut:#9aa9bd;--rule:#26334a;--rule2:#e6ecf3;
+--teal:#44b39c;--sage:#2a6e61;--ochre:#d3a447;--salmon:#9a4f42;--clay:#ee6a52;--up:#4cc99a;--dn:#ef7d6e;--healthy-t:#7cc8b4;--soft-t:#ee9a85}[data-theme=dark]{color-scheme:dark}:root{--disp:"Archivo","Segoe UI",system-ui,-apple-system,sans-serif;--serif:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+--sans:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;--rad:10px}:root{--teal:#4ea68e;--sage:#a9d6c7;--ochre:#d8b45e;--salmon:#f1c2b2;--clay:#d66f5f;--y:#fff0b5;--g:#d3f0de;--b:#dfe5ff;--pk:#fde0ee;--l:#e8e0ff;--o:#ffe6cc;--c:#d8f1f7;--lm:#ebf6cc;--bar:#8fcfaa;
+--bw:1px;--sh:2px 2px 0 var(--rule2);--sh2:1px 1px 0 var(--rule2);--rad:16px;
+--disp:"Archivo","Arial Narrow","Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}[data-theme=dark]{--sh:2px 2px 0 #000;--sh2:1px 1px 0 #000}:root{--paper:#f4f0e8;--paper2:#ebe5d8;--card:#fffdf8;--ink:#18181b;--ink2:#38383d;--mut:#5c5c63;--rule:#e3ddd0;--rule2:#18181b;--brand:#fff0b5;--on:#18181b}[data-theme=dark]{--paper:#131316;--paper2:#26262b;--card:#1d1d21;--ink:#f2efe8;--ink2:#d9d5cc;--mut:#a7a39b;--rule:#34343a;--rule2:#f2efe8;--brand:#fff0b5;--on:#18181b}
+.lg-wrap{display:none}
+html.lg-on{overflow:hidden}
+html.lg-on .lg-wrap{display:flex}
+.lg-wrap{position:fixed;inset:0;z-index:2147483600;align-items:flex-start;justify-content:center;padding:6vh 18px 30px;overflow-y:auto;
+ background:var(--paper,var(--page,#f4f0e8))}
+.lg-card{width:100%;max-width:430px;margin:auto 0;padding:28px 26px 22px;background:var(--card,var(--surface,#fffdf8));color:var(--ink,#18181b);
+ border:var(--bw,1px) solid var(--rule2,var(--border,#18181b));border-radius:18px;box-shadow:var(--sh,3px 3px 0 #18181b);font-family:var(--sans,system-ui)}
+.lg-brand{margin:0 0 18px;font:900 30px/1 var(--disp,system-ui);font-stretch:75%;letter-spacing:-.03em;text-transform:uppercase;word-spacing:.12em}
+.lg-brand span{display:inline-block;margin-left:6px;padding:0 5px;background:var(--y,#fff0b5);color:#18181b;border:1px solid var(--rule2,var(--border,#18181b));box-shadow:var(--sh2,1px 1px 0 #18181b)}
+.lg-card h2{margin:0 0 6px;font:800 22px/1.25 var(--sans,system-ui)}
+.lg-sub{margin:0 0 18px;color:var(--ink2,#55555c);font-size:15.5px;line-height:1.5}
+.lg-g{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:50px;border:1px solid var(--rule2,var(--border,#18181b));border-radius:12px;
+ background:#fff;color:#18181b;font:700 16.5px var(--sans,system-ui);cursor:pointer;box-shadow:var(--sh2,1px 1px 0 #18181b)}
+.lg-g svg{width:20px;height:20px}
+.lg-or{display:flex;align-items:center;gap:10px;margin:18px 0 14px;color:var(--ink2,#55555c);font:600 13px var(--sans,system-ui)}
+.lg-or::before,.lg-or::after{content:"";flex:1;height:1px;background:var(--line,#d9d3c7)}
+.lg-card label{display:block;margin:0 0 6px;font:600 14px var(--sans,system-ui)}
+.lg-card input{width:100%;height:48px;margin:0 0 12px;padding:0 14px;border:1px solid var(--rule2,var(--border,#18181b));border-radius:12px;
+ background:var(--paper2,var(--page,#f4f0e8));color:var(--ink,#18181b);font:500 17px var(--sans,system-ui)}
+.lg-card input:focus,.lg-card button:focus-visible{outline:2px solid var(--ink,#18181b);outline-offset:1px}
+.lg-go{width:100%;height:50px;border:1px solid var(--rule2,var(--border,#18181b));border-radius:12px;background:var(--y,#fff0b5);color:#18181b;
+ font:800 17px var(--sans,system-ui);cursor:pointer;box-shadow:var(--sh2,1px 1px 0 #18181b)}
+.lg-go:disabled,.lg-g:disabled{opacity:.6;cursor:wait}
+.lg-row{display:flex;justify-content:space-between;gap:10px;margin:12px 0 0;flex-wrap:wrap}
+.lg-link{background:none;border:0;padding:6px 0;color:var(--ink,#18181b);font:600 14.5px var(--sans,system-ui);text-decoration:underline;cursor:pointer}
+.lg-tabs{display:flex;gap:6px;margin:0 0 14px;padding:4px;border:1px solid var(--rule2,var(--border,#18181b));border-radius:12px}
+.lg-tabs button{flex:1;height:38px;border:0;border-radius:9px;background:none;color:var(--ink,#18181b);font:700 14.5px var(--sans,system-ui);cursor:pointer}
+.lg-tabs button[aria-pressed=true]{background:var(--y,#fff0b5);color:#18181b}
+.lg-ver{margin:0 0 14px;font-size:15.5px;line-height:1.5}
+.lg-msg{min-height:22px;margin:12px 0 0;font:600 14.5px/1.45 var(--sans,system-ui);color:#b42318}
+.lg-msg.ok{color:#1d7a4d}
+.lg-fine{margin:14px 0 0;color:var(--ink2,#55555c);font-size:13px;line-height:1.5}
+.lg-card [hidden]{display:none!important}
+.lg-card,.lg-card *{box-sizing:border-box}
+.lg-gbox{display:flex;justify-content:center;min-height:44px}
+.lg-chrome{display:flex;align-items:center;justify-content:center;height:44px;margin:0 0 14px;border:var(--bw,1px) solid var(--rule2,#18181b);border-radius:12px;background:var(--y,#fff0b5);color:#18181b;font:700 15px var(--sans,system-ui);text-decoration:none}
+.lg-chrome.soft{height:38px;background:transparent;font-size:14px;font-weight:600}
+.lg-hint{margin:10px 0 14px;color:var(--ink2,#55555c);font:500 13.5px/1.45 var(--sans,system-ui)}
+.lg-plan{font-weight:600}
+.lg-me{margin:18px 0 0;text-align:center;color:var(--ink2,#55555c);font:500 13.5px var(--sans,system-ui)}
+.lg-me button{background:none;border:0;padding:4px;color:var(--ink,#18181b);font:600 13.5px var(--sans,system-ui);text-decoration:underline;cursor:pointer}
+
+html,body{margin:0;min-height:100%;background:var(--paper,#f4f0e8);color:var(--ink,#18181b)}
+.sd-sh{display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:14vh 18px 30px;box-sizing:border-box}
+html.lg-on .sd-sh{visibility:hidden}
+.sd-sh-t{margin:0 0 16px;font:600 16.5px/1.5 var(--sans,system-ui);color:var(--ink,#18181b)}
+.sd-sh-bar{position:relative;height:6px;overflow:hidden;border:1px solid var(--rule2,#18181b);border-radius:6px;background:var(--paper2,#ece6da)}
+.sd-sh-bar i{position:absolute;inset:0 auto 0 0;width:38%;border-radius:5px;background:var(--y,#fff0b5);border-right:1px solid var(--rule2,#18181b);animation:sdsh 1.2s ease-in-out infinite}
+@keyframes sdsh{from{transform:translateX(-100%)}to{transform:translateX(270%)}}
+@media (prefers-reduced-motion:reduce){.sd-sh-bar i{animation:none;width:100%;opacity:.7}}
+.sd-sh [hidden],.sd-sh[hidden]{display:none!important}
+.sd-sh .lg-go{margin-top:4px}
+.sd-sh noscript p{margin:0;font:500 15px/1.5 var(--sans,system-ui)}
+.sd-buy{max-width:460px}
+.sd-bt{margin:4px 0 8px;font:800 24px/1.2 var(--sans,system-ui);color:var(--ink,#18181b)}
+.sd-bp{margin:0 0 14px;font:500 15.5px/1.55 var(--sans,system-ui);color:var(--ink2,#3f3f46)}
+.sd-plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sd-pl{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid var(--rule2,#18181b);border-radius:14px;background:var(--paper,#f4f0e8);box-shadow:var(--sh2,1px 1px 0 #18181b)}
+.sd-pl b{font:700 15px var(--sans,system-ui)}
+.sd-pr{font:900 28px/1 var(--disp,var(--sans,system-ui));color:var(--ink,#18181b)}
+.sd-pay{margin-top:6px;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+.sd-pay[aria-disabled=true]{opacity:.45;pointer-events:none}
+.sd-bn{margin:14px 0 10px;font:500 14px/1.55 var(--sans,system-ui);color:var(--ink2,#3f3f46)}
+.sd-again{width:100%;height:44px;border:1px solid var(--rule2,#18181b);border-radius:10px;background:var(--card,#fffdf8);color:var(--ink,#18181b);font:700 15px var(--sans,system-ui);cursor:pointer}
+.sd-bf{margin:12px 0 0;font:500 14px/1.5 var(--sans,system-ui);color:var(--ink2,#3f3f46)}
+.sd-bf button{border:0;background:none;padding:0;font:inherit;text-decoration:underline;color:inherit;cursor:pointer}
+.sd-bf a{color:inherit}
+@media (max-width:380px){.sd-plans{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!--sd-shell-->
+<div class="sd-sh" id="sd_sh"><div class="lg-card">
+<p class="lg-brand">Sector Desk<span>India</span></p>
+<p class="sd-sh-t" id="sd_sh_t" role="status" aria-live="polite">Loading today's data…</p>
+<div class="sd-sh-bar" id="sd_sh_bar" aria-hidden="true"><i></i></div>
+<button type="button" class="lg-go" id="sd_sh_retry" hidden>Try again</button>
+<noscript><p>Turn on JavaScript in your browser to use Sector Desk.</p></noscript>
+</div></div>
+<div class="sd-sh" id="sd_buy" hidden><div class="lg-card sd-buy">
+<p class="lg-brand">Sector Desk<span>India</span></p>
+<h1 class="sd-bt" id="sd_bt">Choose your plan</h1>
+<p class="sd-bp" id="sd_bp"></p>
+<div class="sd-plans">
+<div class="sd-pl"><b>1 month</b><span class="sd-pr" id="sd_p1"></span><a class="lg-go sd-pay" id="sd_l1" target="_blank" rel="noopener">Pay</a></div>
+<div class="sd-pl"><b>3 months</b><span class="sd-pr" id="sd_p3"></span><a class="lg-go sd-pay" id="sd_l3" target="_blank" rel="noopener">Pay</a></div>
+</div>
+<p class="sd-bn" id="sd_bn"></p>
+<button type="button" class="sd-again" id="sd_again">I have paid: check again</button>
+<p class="sd-bf">Logged in as <b id="sd_bme"></b> · <button type="button" id="sd_bout">Log out</button></p>
+<p class="sd-bf sd-lib"><a href="library.html">Read the free Trading Library</a></p>
+</div></div>
+<div class="lg-wrap" id="lg" role="dialog" aria-modal="true" aria-labelledby="lg_t">
+<div class="lg-card">
+<p class="lg-brand">Sector Desk<span>India</span></p>
+<h2 id="lg_t">Log in to continue</h2>
+<p class="lg-sub">Log in once on this phone or laptop and it remembers you.</p>
+<div id="lg_main">
+<button type="button" class="lg-g" id="lg_google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
+<div class="lg-gbox" id="lg_gbox" hidden></div>
+<p class="lg-hint" id="lg_ghint" hidden></p>
+<a class="lg-chrome" id="lg_chrome" hidden>Open in Chrome</a>
+<p class="lg-or" id="lg_or">or use your email</p>
+<div class="lg-tabs" role="group" aria-label="Email login"><button type="button" id="lg_t_in" aria-pressed="true">Log in</button><button type="button" id="lg_t_up" aria-pressed="false">Create account</button></div>
+<form id="lg_f" novalidate>
+<label for="lg_em">Email</label><input id="lg_em" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+<label for="lg_pw">Password</label><input id="lg_pw" type="password" autocomplete="current-password" placeholder="At least 6 characters" required>
+<button class="lg-go" type="submit" id="lg_go">Log in</button>
+<p class="lg-row"><button type="button" class="lg-link" id="lg_forgot">Forgot password?</button></p>
+</form>
+</div>
+<div id="lg_verify" hidden>
+<p class="lg-ver">We sent a link to <b id="lg_vto"></b>. Open the email, tap the link to confirm it is your email, then come back here.</p>
+<button class="lg-go" type="button" id="lg_vdone">I have confirmed my email</button>
+<p class="lg-row"><button type="button" class="lg-link" id="lg_vagain">Send the link again</button><button type="button" class="lg-link" id="lg_vout">Use another email</button></p>
+</div>
+<p class="lg-msg" id="lg_msg" role="status" aria-live="polite"></p>
+<p class="lg-fine">We use your email only to log you in and to count how many people use Sector Desk. We never share it and never send marketing mail.</p>
+</div></div><script>window.SD_AUTH={"apiKey": "AIzaSyBZgdvqXCRIp39yAbweuz-4Ol8_hmkSn-E", "authDomain": "sector-desk-india.firebaseapp.com", "projectId": "sector-desk-india", "appId": "1:355239941671:web:a7e7af773776b78204e002"};window.SD_FBV="10.12.2";window.SD_GID="";window.SD_ADMINS=["sectordeskindia@gmail.com"];</script>
+<script type="module">
+const PAGE = "funda", LJ = "\nconst C = window.SD_AUTH, V = window.SD_FBV, ADM = window.SD_ADMINS || [], GID = window.SD_GID || \"\";\nconst UA = navigator.userAgent || \"\";\n// iPhone/iPad (every browser there is Safari inside) and Mac Safari block the Google pop-up of firebaseapp.com\nconst APPLE = /iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1)\n  || (/Macintosh/.test(UA) && /Safari\\//.test(UA) && !/Chrome|Chromium|CriOS|FxiOS|EdgiOS|Edg\\/|Firefox/.test(UA));\nconst INAPP = /FBAN|FBAV|Instagram|Line\\/|; wv\\)|Snapchat|LinkedInApp|Telegram|Twitter|Barcelona/i.test(UA);\nconst ANDROID = /Android/i.test(UA), MOBILE = APPLE || /Android|Mobile/i.test(UA);\nconst $ = (i) => document.getElementById(i);\nconst ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; };\nconst msg = (t, ok) => { const m = $(\"lg_msg\"); m.textContent = t || \"\"; m.className = \"lg-msg\" + (ok ? \" ok\" : \"\"); };\nconst show = () => document.documentElement.classList.add(\"lg-on\");\nconst hide = () => { document.documentElement.classList.remove(\"lg-on\"); msg(\"\"); };\nconst day = (d) => (d || new Date()).toLocaleDateString(\"en-CA\", { timeZone: \"Asia/Kolkata\" });\nlet slow = setTimeout(() => { if (document.documentElement.classList.contains(\"lg-on\")) msg(\"The login is taking long to load. Check your internet and refresh the page.\"); }, 15000);\nconst base = \"https://www.gstatic.com/firebasejs/\" + V + \"/\";\nconst [A, AU, FS] = await Promise.all([import(base + \"firebase-app.js\"), import(base + \"firebase-auth.js\"), import(base + \"firebase-firestore.js\")]);\nclearTimeout(slow);\nconst app = (A.getApps && A.getApps().length) ? A.getApp() : A.initializeApp(C), db = FS.getFirestore(app);\n// with the Web client ID, Google login does not use the firebaseapp.com pop-up at all\nlet auth;\ntry { auth = GID ? AU.initializeAuth(app, { persistence: [AU.indexedDBLocalPersistence, AU.browserLocalPersistence] }) : AU.getAuth(app); }\ncatch (e) { auth = AU.getAuth(app); }   // already started once on this page (protected pages)\nconst ERR = {\n  \"auth/invalid-credential\": \"Wrong email or password.\", \"auth/wrong-password\": \"Wrong email or password.\", \"auth/user-not-found\": \"No account with this email. Tap Create account.\",\n  \"auth/invalid-email\": \"Enter a valid email, like you@gmail.com.\", \"auth/email-already-in-use\": \"This email already has an account. Tap Log in.\",\n  \"auth/weak-password\": \"Use a password of at least 6 characters.\", \"auth/too-many-requests\": \"Too many tries. Please wait a few minutes.\",\n  \"auth/popup-blocked\": \"Your browser blocked the Google window. Allow pop-ups, or use your email below.\",\n  \"auth/unauthorized-domain\": \"This website is not added in Firebase yet (Authentication \u2192 Settings \u2192 Authorized domains).\",\n  \"auth/network-request-failed\": \"No internet connection. Try again.\",\n  \"auth/operation-not-supported-in-this-environment\": \"Google login does not work inside this app. Open the site in Chrome or Safari, or use your email below.\",\n  \"auth/web-storage-unsupported\": \"Google login does not work inside this app. Open the site in Chrome or Safari, or use your email below.\"\n};\nconst er = (e) => ERR[e && e.code] || (\"Something went wrong (\" + ((e && (e.code || e.message)) || \"error\") + \"). Try again.\");\nlet MODE = \"in\";\nconst setMode = (m) => { MODE = m; $(\"lg_t_in\").setAttribute(\"aria-pressed\", String(m === \"in\")); $(\"lg_t_up\").setAttribute(\"aria-pressed\", String(m === \"up\"));\n  $(\"lg_go\").textContent = m === \"in\" ? \"Log in\" : \"Create account\"; $(\"lg_pw\").setAttribute(\"autocomplete\", m === \"in\" ? \"current-password\" : \"new-password\"); msg(\"\"); };\n$(\"lg_t_in\").addEventListener(\"click\", () => setMode(\"in\"));\n$(\"lg_t_up\").addEventListener(\"click\", () => setMode(\"up\"));\nconst verifyView = (u) => { $(\"lg_main\").hidden = true; $(\"lg_verify\").hidden = false; $(\"lg_vto\").textContent = u.email || \"\"; };\nconst mainView = () => { $(\"lg_main\").hidden = false; $(\"lg_verify\").hidden = true; };\nconst fresh = () => { try { sessionStorage.setItem(\"sd-fresh\", \"1\"); } catch (e) {} };\n$(\"lg_google\").addEventListener(\"click\", async () => {\n  const b = $(\"lg_google\"); b.disabled = true; msg(\"\"); fresh();\n  try { await AU.signInWithPopup(auth, new AU.GoogleAuthProvider(), AU.browserPopupRedirectResolver); }\n  catch (e) { if (e.code !== \"auth/popup-closed-by-user\" && e.code !== \"auth/cancelled-popup-request\") msg(er(e)); }\n  b.disabled = false;\n});\nconst hint = (t) => { const h = $(\"lg_ghint\"); h.textContent = t || \"\"; h.hidden = !t; };\nfunction noGoogle() {   // the old firebaseapp.com pop-up breaks on phones (iPhone, in-app tabs): email only, said plainly\n  $(\"lg_google\").hidden = true; $(\"lg_gbox\").hidden = true; $(\"lg_or\").hidden = true;\n  hint(APPLE ? \"On iPhone and iPad, log in with your email below.\" : \"On phones, log in with your email below.\");\n}\nfunction gisLoad() {   // Google's own sign-in button (accounts.google.com), loaded on this page\n  return new Promise((ok) => {\n    if (window.google && google.accounts && google.accounts.id) return ok(google.accounts.id);\n    const s = document.createElement(\"script\"); s.src = \"https://accounts.google.com/gsi/client\"; s.async = true;\n    const t = setTimeout(() => ok(null), 12000);\n    s.onload = () => { clearTimeout(t); ok(window.google && google.accounts && google.accounts.id ? google.accounts.id : null); };\n    s.onerror = () => { clearTimeout(t); ok(null); };\n    document.head.appendChild(s);\n  });\n}\nasync function onGoogle(r) {\n  msg(\"Logging you in\u2026\", true); fresh();\n  try { await AU.signInWithCredential(auth, AU.GoogleAuthProvider.credential(r && r.credential)); msg(\"\"); }\n  catch (e) { msg(e && e.code === \"auth/invalid-credential\" ? \"Google login is not fully set up yet. Please use your email below.\" : er(e)); }\n}\nif (GID) {\n  $(\"lg_google\").hidden = true; $(\"lg_gbox\").hidden = false;\n  gisLoad().then((id) => {\n    if (!id) { if (MOBILE) noGoogle(); else { $(\"lg_gbox\").hidden = true; $(\"lg_google\").hidden = false; } return; }\n    id.initialize({ client_id: GID, callback: onGoogle, ux_mode: \"popup\", auto_select: false, cancel_on_tap_outside: true, context: \"signin\" });\n    const w = Math.max(220, Math.min(400, Math.min(window.innerWidth - 36, 430) - 52));\n    id.renderButton($(\"lg_gbox\"), { type: \"standard\", theme: \"outline\", size: \"large\", text: \"continue_with\", shape: \"rectangular\", logo_alignment: \"center\", width: w });\n  });\n} else if (MOBILE) noGoogle();\nconst toChrome = () => { const c = $(\"lg_chrome\"); c.hidden = false;\n  c.href = \"intent://\" + location.host + location.pathname + location.search + \"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=\"\n    + encodeURIComponent(location.href.split(\"#\")[0]) + \";end\"; };\nif (INAPP) {   // link opened inside X, Instagram, Telegram...: Google login is blocked there by Google itself\n  hint(\"You opened Sector Desk inside another app. \" + (ANDROID ? \"Tap Open in Chrome, or log in with your email below.\" : \"Open this page in Safari, or log in with your email below.\"));\n  if (ANDROID) toChrome();\n} else if (ANDROID && GID) {   // links from Gmail, WhatsApp or Claude open in a small in-app tab, where Google login can fail\n  hint(\"Opened from Gmail or WhatsApp and Google login shows an error? Open this page in Chrome.\");\n  toChrome(); $(\"lg_chrome\").classList.add(\"soft\");\n}\n$(\"lg_f\").addEventListener(\"submit\", async (ev) => {\n  ev.preventDefault(); const em = ($(\"lg_em\").value || \"\").trim().toLowerCase(), pw = $(\"lg_pw\").value || \"\";\n  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(em)) { msg(\"Enter a valid email, like you@gmail.com.\"); return; }\n  if (pw.length < 6) { msg(\"Use a password of at least 6 characters.\"); return; }\n  const b = $(\"lg_go\"); b.disabled = true; msg(\"\"); fresh();\n  try {\n    if (MODE === \"up\") { const r = await AU.createUserWithEmailAndPassword(auth, em, pw); await AU.sendEmailVerification(r.user); }\n    else await AU.signInWithEmailAndPassword(auth, em, pw);\n  } catch (e) { msg(er(e)); }\n  b.disabled = false;\n});\n$(\"lg_forgot\").addEventListener(\"click\", async () => {\n  const em = ($(\"lg_em\").value || \"\").trim().toLowerCase();\n  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(em)) { msg(\"Type your email above first, then tap Forgot password.\"); return; }\n  try { await AU.sendPasswordResetEmail(auth, em); msg(\"We sent a link to reset your password. Check your inbox and spam folder.\", true); } catch (e) { msg(er(e)); }\n});\n$(\"lg_vdone\").addEventListener(\"click\", async () => {\n  const u = auth.currentUser; if (!u) { mainView(); return; } fresh();\n  try { await u.reload(); } catch (e) {}\n  if (auth.currentUser && auth.currentUser.emailVerified) { await auth.currentUser.getIdToken(true).catch(() => {}); enter(auth.currentUser); }\n  else msg(\"Not confirmed yet. Open the link in the email first (check the spam folder too).\");\n});\n$(\"lg_vagain\").addEventListener(\"click\", async () => { try { await AU.sendEmailVerification(auth.currentUser); msg(\"We sent the link again.\", true); } catch (e) { msg(er(e)); } });\n$(\"lg_vout\").addEventListener(\"click\", async () => { await AU.signOut(auth); mainView(); });\n\n// one row per person per day (visits) + one row per person (users): this is what the admin sees\nasync function record(u) {\n  const d = day(), key = d + \"|\" + u.uid; if (ls(\"sd-visit\") === key || window.SD_REC === key) return; window.SD_REC = key;\n  const prov = ((u.providerData || [])[0] || {}).providerId || \"password\";\n  let first = false;\n  try { await FS.setDoc(FS.doc(db, \"visits\", u.uid + \"_\" + d), { uid: u.uid, email: u.email || \"\", day: d, at: FS.serverTimestamp() }); first = true; } catch (e) {}\n  const row = { email: u.email || \"\", name: u.displayName || \"\", provider: prov === \"google.com\" ? \"Google\" : \"Email\",\n    first: u.metadata && u.metadata.creationTime ? day(new Date(u.metadata.creationTime)) : d, last: FS.serverTimestamp(), lastDay: d };\n  if (first) row.days = FS.increment(1);\n  try { await FS.setDoc(FS.doc(db, \"users\", u.uid), row, { merge: true }); ls(\"sd-visit\", key); } catch (e) {}\n}\nfunction me(u) {\n  if (document.querySelector(\".lg-me\")) return;\n  const p = document.createElement(\"p\"); p.className = \"lg-me\"; p.innerHTML = 'Logged in as <b><\/b> \u00b7 <button type=\"button\">Log out<\/button>';\n  p.querySelector(\"b\").textContent = u.email || u.displayName || \"you\";\n  p.querySelector(\"button\").addEventListener(\"click\", async () => { await AU.signOut(auth); ls(\"sd-visit\", null); p.remove();\n    try { if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect(); } catch (e) {} });\n  (document.querySelector(\"footer.foot\") || document.querySelector(\".page\") || document.querySelector(\".wrap\") || document.body).appendChild(p);\n}\nconst isAdm = (u) => !!(u && ADM.indexOf((u.email || \"\").toLowerCase()) >= 0);\n// kept on this phone for 10 minutes, so moving between pages does not read Firebase every time\nconst fresh10 = (k) => { try { const c = JSON.parse(ls(k) || \"null\"); if (c && Date.now() >= c.at && Date.now() - c.at < 600000) return c; } catch (e) {} return null; };\nasync function planCfg() {\n  const c = fresh10(\"sd-cfg\"); if (c) return c.d || {};\n  try { const s = await FS.getDoc(FS.doc(db, \"site_config\", \"access\")); const d = s.exists() ? (s.data() || {}) : {};\n    ls(\"sd-cfg\", JSON.stringify({ at: Date.now(), d: { mode: d.mode || \"\", oneDevice: d.oneDevice !== false } })); return d; } catch (e) { return {}; } }\nasync function myPlan(u) {\n  const em = (u.email || \"\").toLowerCase(), c = fresh10(\"sd-myplan\"); if (c && c.em === em) return c.u ? { until: c.u } : null;\n  try { const s = await FS.getDoc(FS.doc(db, \"members\", em)); const d = s.exists() ? (s.data() || {}) : null, t = d && d.until && d.until.toDate ? d.until.toDate().getTime() : 0;\n    ls(\"sd-myplan\", JSON.stringify({ at: Date.now(), em, u: t })); return d; } catch (e) { return null; } }\nconst tsDate = (t) => (t && t.toDate) ? t.toDate() : (t ? new Date(t) : null);\n// members mode: shows \"Plan till ...\" next to Log out, and keeps the account on one device at a time\nfunction planTag() {   // \"plan till 15 Jan 2027\" next to Log out\n  const till = window.SD_PLAN_TILL, m = document.querySelector(\".lg-me b\");\n  if (!m || !till || m.parentNode.querySelector(\".lg-plan\")) return;\n  const sp = document.createElement(\"span\"); sp.className = \"lg-plan\";\n  sp.textContent = \" \u00b7 plan till \" + till.toLocaleDateString(\"en-IN\", { day: \"numeric\", month: \"short\", year: \"numeric\", timeZone: \"Asia/Kolkata\" });\n  m.after(sp);\n}\nasync function planWatch(u) {\n  if (isAdm(u) || window.SD_PLANW === u.uid) return; window.SD_PLANW = u.uid;\n  const cfg = await planCfg(); if (cfg.mode !== \"members\") return;\n  const p = await myPlan(u); window.SD_PLAN_TILL = tsDate(p && p.until); planTag();\n  if (cfg.oneDevice === false) return;\n  let id = ls(\"sd-dev\"); if (!id) { id = Math.random().toString(36).slice(2) + Date.now().toString(36); ls(\"sd-dev\", id); }\n  const ref = FS.doc(db, \"users\", u.uid);\n  let take = false; try { take = sessionStorage.getItem(\"sd-fresh\") === \"1\"; sessionStorage.removeItem(\"sd-fresh\"); } catch (e) {}\n  if (!take) { try { const s = await FS.getDoc(ref); take = !(s.exists() && (s.data() || {}).dev); } catch (e) {} }\n  if (take) { try { await FS.setDoc(ref, { dev: id, devAt: FS.serverTimestamp() }, { merge: true }); } catch (e) {} }\n  try {\n    FS.onSnapshot(ref, (s) => {\n      const d = (s && s.data && s.data()) || {};\n      if (!d.dev || d.dev === id || window.SD_KICKED) return;\n      window.SD_KICKED = 1; ls(\"sd-kick\", \"1\");\n      AU.signOut(auth).catch(() => {});\n    }, () => {});\n  } catch (e) {}\n}\nfunction enter(u) {\n  const again = !!(window.SD_USER && window.SD_USER.uid === u.uid); window.SD_USER = u;\n  document.documentElement.setAttribute(\"data-sdadm\", isAdm(u) ? \"1\" : \"0\");   // admin cards only for the admin email\n  ls(\"sd-uid\", u.uid); ls(\"sd-isadm\", isAdm(u) ? \"1\" : null);   // the journal keeps one journal per login on this browser\n  ls(\"sd-auth\", \"1\"); ls(\"sd-kick\", null); hide(); mainView(); record(u); me(u); window.dispatchEvent(new Event(\"sd-auth-in\"));\n  planWatch(u); planTag();\n  try { if (window.SD_PROT) window.SD_PROT.ready({ FS, db, auth, AU }); } catch (e) {}   // protected page: load it from Firebase\n  if (!again) try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: \"login\", title: \"Login\", event: true }); } catch (e) {}\n}\nwindow.SD_AUTH_OFF = AU.onAuthStateChanged(auth, (u) => {\n  if (!u && window.SD_PROT && window.SD_PROT.rendered) { window.SD_USER = null; ls(\"sd-auth\", null); window.SD_PROT.clear().then(() => location.reload()); return; }   // logged out: back to the login page, copy deleted\n  if (!u) { window.SD_USER = null; ls(\"sd-auth\", null); ls(\"sd-isadm\", null); document.documentElement.setAttribute(\"data-sdadm\", \"0\"); const m = document.querySelector(\".lg-me\"); if (m) m.remove(); mainView(); show();\n    if (ls(\"sd-kick\")) msg(\"Your Sector Desk account was opened on another phone or laptop. It works on one device at a time. Log in again to use it here.\");\n    return; }\n  const pw = ((u.providerData || [])[0] || {}).providerId === \"password\";\n  if (pw && !u.emailVerified) { ls(\"sd-auth\", null); verifyView(u); show(); return; }\n  enter(u);\n});\n// admin numbers (Views card): only the admin email can read these (Firestore rules)\nwindow.SD_LOGIN = {\n  async list() {\n    const u = auth.currentUser; if (!u || ADM.indexOf((u.email || \"\").toLowerCase()) < 0) throw new Error(\"admin\");\n    const snap = await FS.getDocs(FS.collection(db, \"users\")); const out = [];\n    snap.forEach((s) => { const x = s.data() || {}; out.push({ email: x.email || \"\", name: x.name || \"\", provider: x.provider || \"\", first: x.first || \"\", lastDay: x.lastDay || \"\", days: x.days || 0,\n      last: x.last && x.last.toDate ? x.last.toDate() : null }); });\n    return out;\n  },\n  // the card's numbers without reading every person: a count costs about 1 read per 1,000 people, the latest 20 cost 20 reads\n  async stats(d) {\n    const u = auth.currentUser; if (!u || ADM.indexOf((u.email || \"\").toLowerCase()) < 0) throw new Error(\"admin\");\n    const C = FS.collection(db, \"users\");\n    const n = async (w) => { const s = await FS.getCountFromServer(w ? FS.query(C, w) : C); return s.data().count || 0; };\n    const r = await Promise.all([n(null), n(FS.where(\"lastDay\", \"==\", d.t)), n(FS.where(\"lastDay\", \">=\", d.d7)), n(FS.where(\"first\", \">=\", d.d7)),\n      n(FS.where(\"lastDay\", \">=\", d.d30)), FS.getDocs(FS.query(C, FS.orderBy(\"last\", \"desc\"), FS.limit(20)))]);\n    const rows = []; r[5].forEach((s) => { const x = s.data() || {}; rows.push({ email: x.email || \"\", name: x.name || \"\", provider: x.provider || \"\", lastDay: x.lastDay || \"\", days: x.days || 0,\n      last: x.last && x.last.toDate ? x.last.toDate().getTime() : 0 }); });\n    return { all: r[0], today: r[1], week: r[2], fresh: r[3], month: r[4], rows };\n  }\n};\nwindow.SD_FREQ = {   // Fundamentals page: ask for a stock's report (the daily update makes it)\n  async ask(sym) { const u = auth.currentUser; if (!u) throw new Error(\"log in first\");\n    const s = String(sym || \"\").toUpperCase().replace(/[^A-Z0-9&-]/g, \"\").slice(0, 20); if (!s) throw new Error(\"no symbol\");\n    await FS.setDoc(FS.doc(db, \"funda_req\", s), { sym: s, at: FS.serverTimestamp() }); }\n};\nwindow.SD_MEMBERS = {\n  ok() { return isAdm(auth.currentUser); },\n  async cfg() { const s = await FS.getDoc(FS.doc(db, \"site_config\", \"access\")); return s.exists() ? (s.data() || {}) : {}; },\n  async setCfg(c) { await FS.setDoc(FS.doc(db, \"site_config\", \"access\"), { mode: c.mode === \"members\" ? \"members\" : \"free\", p1: +c.p1 || 0, p3: +c.p3 || 0,\n    link1: String(c.link1 || \"\"), link3: String(c.link3 || \"\"), oneDevice: c.oneDevice !== false, updated: FS.serverTimestamp() }, { merge: true }); },\n  async setMode(on, clearPriv) { const d = { mode: on ? \"members\" : \"free\", since: FS.serverTimestamp(), updated: FS.serverTimestamp() }; if (clearPriv) d.priv = false;\n    await FS.setDoc(FS.doc(db, \"site_config\", \"access\"), d, { merge: true }); },\n  async setPriv(on) { await FS.setDoc(FS.doc(db, \"site_config\", \"access\"), { mode: on ? \"members\" : \"free\", priv: !!on, since: FS.serverTimestamp(), updated: FS.serverTimestamp() }, { merge: true }); },\n  async list() {\n    const snap = await FS.getDocs(FS.collection(db, \"members\")); const out = [];\n    snap.forEach((s) => { const x = s.data() || {}; out.push({ email: s.id, plan: x.plan || \"\", note: x.note || \"\", until: tsDate(x.until), added: tsDate(x.added) }); });\n    return out;\n  },\n  async put(m) { await FS.setDoc(FS.doc(db, \"members\", String(m.email).toLowerCase()), { email: String(m.email).toLowerCase(), plan: m.plan || \"\",\n    until: FS.Timestamp.fromDate(m.until), added: FS.serverTimestamp(), note: String(m.note || \"\").slice(0, 200) }); },\n  async del(em) { await FS.deleteDoc(FS.doc(db, \"members\", String(em).toLowerCase())); },\n  async payStatus() { const s = await FS.getDoc(FS.doc(db, \"pay_status\", \"razorpay\")); if (!s.exists()) return null;\n    const x = s.data() || {}; return { at: tsDate(x.at), lastAdd: tsDate(x.lastAdd), error: x.error || \"\", skipped: x.skipped || \"\" }; }\n};\nwindow.dispatchEvent(new Event(\"sd-login-ready\"));\n// admin Notes: kept in Firestore (admin_notes), readable and writable only by the admin email (Firestore rules)\nwindow.SD_NOTES = {\n  ok() { const u = auth.currentUser; return !!(u && ADM.indexOf((u.email || \"\").toLowerCase()) >= 0); },\n  async all() {\n    const snap = await FS.getDocs(FS.collection(db, \"admin_notes\")); const out = [];\n    snap.forEach((s) => { const x = s.data() || {}; out.push({ id: s.id, title: x.title || \"\", body: x.body || \"\", pinned: !!x.pinned, updated: x.updated || 0, photos: Array.isArray(x.photos) ? x.photos : [] }); });\n    return out;\n  },\n  async put(n) { await FS.setDoc(FS.doc(db, \"admin_notes\", n.id), { title: n.title || \"\", body: n.body || \"\", pinned: !!n.pinned, updated: n.updated || Date.now(), photos: n.photos || [] }); },\n  async del(id) { await FS.deleteDoc(FS.doc(db, \"admin_notes\", id)); },\n  async putPhoto(id, x) { await FS.setDoc(FS.doc(db, \"admin_note_photos\", id), { note: x.note, data: x.data, w: x.w || 0, h: x.h || 0, at: x.at || Date.now() }); },\n  async getPhoto(id) { const s = await FS.getDoc(FS.doc(db, \"admin_note_photos\", id)); return s.exists() ? s.data() : null; },\n  async delPhoto(id) { await FS.deleteDoc(FS.doc(db, \"admin_note_photos\", id)); }\n};\n", CN = "sd-data-v1";
+const FILES = { "look.json": "look", "stocks.json": "stocks", "news.json": "news" };
+const $ = (i) => document.getElementById(i);
+const lsg = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const P = window.SD_PROT = { page: PAGE, rendered: false, v: "", busy: false };
+let fbOk; const FB = new Promise((r) => { fbOk = r; });
+let metaP = null;
+const oops = (m, c) => Object.assign(new Error(m), { code: c });
+const MK = "sd-meta", MT = 600000;   // the list of newest versions is kept on this phone for 10 minutes (fewer Firebase reads)
+function meta(fresh) {   // which version of each page is the newest (one small read)
+  if (fresh) metaP = null;
+  if (!metaP && !fresh) {
+    try { const c = JSON.parse(lsg(MK) || "null"); if (c && c.j && Date.now() - c.at < MT && Date.now() >= c.at) metaP = Promise.resolve(c.j); } catch (e) {}
+  }
+  if (!metaP) {
+    metaP = FB.then(async (fb) => { const s = await fb.FS.getDoc(fb.FS.doc(fb.db, "site_pages", "_meta"));
+      if (!s.exists()) throw oops("not ready", "no-meta"); const j = JSON.parse(s.data().j || "{}");
+      try { localStorage.setItem(MK, JSON.stringify({ at: Date.now(), j })); } catch (e) {} return j; });
+    metaP.catch(() => { metaP = null; });
+  }
+  return metaP;
+}
+// this phone keeps a copy of each page (deleted at logout), so the next visit does not download it again
+async function cget(n) { try { const c = await caches.open(CN), r = await c.match(new Request("./sd-data/" + n)); return r ? { v: r.headers.get("x-v") || "", t: await r.text() } : null; } catch (e) { return null; } }
+async function cput(n, v, t) { try { const c = await caches.open(CN); await c.put(new Request("./sd-data/" + n), new Response(t, { headers: { "x-v": v, "content-type": "text/plain;charset=utf-8" } })); } catch (e) {} }
+P.fresh = async () => {   // admin only: look for a newer copy now, without the 10-minute wait
+  const x = await item(PAGE, true);
+  return x && x.v !== P.v ? "new" : "same";
+};
+P.clear = async () => { try { localStorage.removeItem("sd-meta"); } catch (e) {} try { await caches.delete(CN); } catch (e) {} };
+async function pull(n, it) {
+  const fb = await FB, FS = fb.FS;
+  const get = async (k, c) => {
+    const ps = await Promise.all(Array.from({ length: c }, (_, i) => FS.getDoc(FS.doc(fb.db, "site_pages", n + "-" + k + i))));
+    return ps.map((s) => { if (!s.exists()) throw oops("missing part", "no-part"); const x = s.data() || {};
+      if (x.v && it.v && x.v !== it.v) throw oops("newer part", "stale"); return x.d || ""; }).join("");
+  };
+  if (it.g && typeof DecompressionStream === "function") {
+    try {
+      const b = atob(await get("g", it.g)), u = new Uint8Array(b.length);
+      for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+      return await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+    } catch (e) { if (!it.t || e.code === "stale") throw e; }
+  }
+  return await get("t", it.t);
+}
+async function item(n, again) {
+  const m = await meta(again), it = (m.items || {})[n];
+  if (!it) { if (!again) return item(n, true); throw oops("not found", "no-item"); }
+  const c = await cget(n); if (c && c.v === it.v) return { v: it.v, t: c.t };
+  let t;
+  try { t = await pull(n, it); }
+  catch (e) { if (!again && (e.code === "stale" || e.code === "no-part")) return item(n, true); throw e; }   // a new upload came in: read the list again
+  cput(n, it.v, t); return { v: it.v, t };
+}
+P.item = item;
+// the page asks for look.json, stocks.json, news.json as before: they now come from Firebase
+const NF = window.fetch;
+window.fetch = function (input, init) {
+  let f = "";
+  try { const u = new URL(typeof input === "string" ? input : (input && input.url) || String(input), location.href); if (u.origin === location.origin) f = u.pathname.split("/").pop(); } catch (e) {}
+  if (!FILES[f]) return NF.call(window, input, init);
+  return Promise.race([item(FILES[f]), new Promise((_, no) => setTimeout(() => no(new Error("timeout")), 30000))])
+    .then((x) => new Response(x.t, { status: 200, headers: { "content-type": "application/json" } }))
+    .catch(() => NF.call(window, input, init));
+};
+function say(t, bad) { const e = $("sd_sh_t"); if (e) e.textContent = t; const b = $("sd_sh_bar"); if (b) b.hidden = !!bad; const r = $("sd_sh_retry"); if (r) r.hidden = !bad; }
+function render(t) {
+  P.rendered = true;
+  try { if (typeof window.SD_AUTH_OFF === "function") window.SD_AUTH_OFF(); } catch (e) {}
+  window.SD_AUTH_OFF = null;
+  const h = location.hash;
+  document.open(); document.write(t); document.close();
+  if (h.length > 1) {
+    const go = () => { try { const el = document.getElementById(decodeURIComponent(h.slice(1))); if (el) el.scrollIntoView(); } catch (e) {} };
+    if (document.readyState === "complete") setTimeout(go, 80); else window.addEventListener("load", () => setTimeout(go, 80), { once: true });
+  }
+}
+const tsd = (t) => (t && t.toDate) ? t.toDate() : (t ? new Date(t) : null);
+const rupee = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
+async function gate() {   // members mode and no active plan: the plan screen instead of the page
+  const fb = await FB, FS = fb.FS, u = fb.auth && fb.auth.currentUser; if (!u) return false;
+  let cfg = {}, mem = null;
+  try { const s = await FS.getDoc(FS.doc(fb.db, "site_config", "access")); cfg = s.exists() ? (s.data() || {}) : {}; } catch (e) { return false; }
+  if (cfg.mode !== "members") return false;
+  try { const s = await FS.getDoc(FS.doc(fb.db, "members", (u.email || "").toLowerCase())); mem = s.exists() ? (s.data() || {}) : null; } catch (e) {}
+  const till = tsd(mem && mem.until);
+  if (till && till > new Date()) return false;   // has a plan: the problem is something else
+  if (cfg.priv === true) {   // private site: no plans, no payment links
+    $("sd_sh").hidden = true; $("sd_buy").hidden = false;
+    $("sd_bt").textContent = "This site is private";
+    $("sd_bp").textContent = "Sector Desk is open only to invited members right now.";
+    document.querySelectorAll("#sd_buy .sd-plans, #sd_again, #sd_buy .sd-lib").forEach((x) => { x.style.display = "none"; });
+    $("sd_bn").textContent = "If you were invited, log in with the email address you were invited with.";
+    $("sd_bme").textContent = u.email || "";
+    return true;
+  }
+  const d = (x) => x.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
+  $("sd_sh").hidden = true; $("sd_buy").hidden = false;
+  $("sd_bt").textContent = till ? "Your plan has ended" : "Choose your plan";
+  $("sd_bp").textContent = till ? "Your Sector Desk plan ended on " + d(till) + ". Nothing was charged automatically. Pay again to see today's sectors, scans and your journal."
+    : "Sector Desk's sectors, scans and journal are for members. Pick a plan to start.";
+  $("sd_p1").textContent = rupee(cfg.p1 || 99); $("sd_p3").textContent = rupee(cfg.p3 || 279);
+  [["sd_l1", cfg.link1], ["sd_l3", cfg.link3]].forEach(([id, href]) => { const a = $(id);
+    if (href && /^https:\/\//.test(href)) { a.href = href; a.removeAttribute("aria-disabled"); } else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.textContent = "Soon"; } });
+  $("sd_bn").textContent = (cfg.link1 || cfg.link3)
+    ? "Pay with the same email you log in with (" + (u.email || "") + "). Your plan starts within 5 minutes of payment and we email you. Keep this page open: it opens by itself. One-time payment: nothing is charged automatically, you pay again only if you want more time."
+    : "Payments open soon. Questions: sectordeskindia@gmail.com";
+  $("sd_bme").textContent = u.email || "";
+  if ((cfg.link1 || cfg.link3) && !P.wait) {   // after paying: look for the new plan every 20 seconds (for 20 minutes)
+    let n = 0; const em = (u.email || "").toLowerCase();
+    P.wait = setInterval(async () => {
+      if (++n > 60 || document.hidden && n % 3) { if (n > 60) clearInterval(P.wait); return; }
+      try { const s = await FS.getDoc(FS.doc(fb.db, "members", em)); const t = s.exists() ? tsd((s.data() || {}).until) : null;
+        if (t && t > new Date()) { clearInterval(P.wait); location.reload(); } } catch (e) {}
+    }, 20000);
+  }
+  return true;
+}
+$("sd_again").addEventListener("click", () => location.reload());
+$("sd_bout").addEventListener("click", async () => { try { const fb = await FB; await P.clear(); await fb.AU.signOut(fb.auth); } catch (e) {} location.reload(); });
+async function load() {
+  if (P.busy || P.rendered) return; P.busy = true;
+  say("Loading today's data…");
+  try { const x = await item(PAGE); P.v = x.v; render(x.t); }
+  catch (e) {
+    P.busy = false; const c = (e && e.code) || "";
+    if (c === "permission-denied" && await gate()) return;
+    say(c === "permission-denied" ? "Your login could not open today's data. Log out and log in again, or try again in a minute."
+      : (c === "no-meta" || c === "no-item" || c === "no-part") ? "Today's data is being updated. Try again in a few minutes."
+      : "Could not load today's data. Check your internet and try again.", true);
+  }
+}
+function toast() {
+  if ($("sd_new")) return;
+  const s = document.createElement("style");
+  s.textContent = "#sd_new{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;padding:9px 9px 9px 16px;background:var(--card,#fffdf8);color:var(--ink,#18181b);border:var(--bw,1px) solid var(--rule2,#18181b);border-radius:12px;box-shadow:var(--sh,2px 2px 0 #18181b);font:600 15px/1.3 var(--sans,system-ui)}"
+    + "#sd_new button{height:36px;padding:0 14px;border:1px solid var(--rule2,#18181b);border-radius:9px;background:var(--y,#fff0b5);color:#18181b;font:700 14.5px var(--sans,system-ui);cursor:pointer}"
+    + "@media (min-width:900px){#sd_new{bottom:24px}}";
+  document.head.appendChild(s);
+  const d = document.createElement("div"); d.id = "sd_new"; d.setAttribute("role", "status");
+  d.innerHTML = "<span>New data is ready.</span><button type=\"button\">Refresh</button>";
+  d.querySelector("button").addEventListener("click", () => location.reload());
+  document.body.appendChild(d);
+}
+async function check() {   // the page came from this phone's copy: is there a newer one? (and is the plan still on?)
+  try { const x = await item(PAGE); if (!x || x.v === P.v) return; toast(); }
+  catch (e) { if (e && e.code === "permission-denied") { await P.clear(); location.reload(); } }
+}
+// the login script calls this once it knows who is logged in
+P.ready = (fb) => { fbOk(fb); if (P.rendered) check(); else load(); };
+$("sd_sh_retry").addEventListener("click", load);
+const age = (v) => { const m = /^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)/.exec(v || ""); return m ? (Date.now() - (Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5]) - 19800000)) / 3600000 : 99; };
+(async () => {
+  if (lsg("sd-auth") === "1") {   // logged in before, and this phone has a fresh copy: show it at once
+    const c = await cget(PAGE);
+    let known = "";   // newest version this phone already knows (no Firebase read)
+    try { const m = JSON.parse(lsg("sd-meta") || "null"); known = ((m && m.j && m.j.items) || {})[PAGE]?.v || ""; } catch (e) {}
+    if (c && c.t && age(c.v) < 20 && !(known && known > c.v)) { P.v = c.v; render(c.t); return; }
+  }
+  const s = document.createElement("script"); s.type = "module"; s.textContent = LJ; document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>

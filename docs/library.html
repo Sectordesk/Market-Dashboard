@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading Library · Sector Desk</title>
+<meta name="description" content="A free, chapter-by-chapter guide for new traders in India: charts, VCP, entries, position sizing, risk, selling, market environment, books and traders to learn from.">
+<meta name="theme-color" content="#f4f0e8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("sd-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script>try{var h=location.hash;if((h.indexOf("#admin=")==0&&h!="#admin=off")||localStorage.getItem("sd-adm"))localStorage.setItem("skipgc","t");}catch(e){}</script>
+<script data-goatcounter="https://sectordesk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{--paper:#edf1f5;--paper2:#e1e7ee;--ink:#14213d;--ink2:#2f3d57;--mut:#55627a;--rule:#d3dbe5;--rule2:#14213d;
+--teal:#17806d;--sage:#86c4b4;--ochre:#bb8a1c;--salmon:#f4b0a0;--clay:#c23b2b;--up:#12784f;--dn:#b8322a;--healthy-t:#2f7d6c;--soft-t:#b4553f;
+--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--disp:"Playfair Display",Georgia,"Times New Roman",serif;
+--sans:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif}
+[data-theme=dark]{--paper:#0f1622;--paper2:#162131;--ink:#e6ecf3;--ink2:#c7d1de;--mut:#9aa9bd;--rule:#26334a;--rule2:#e6ecf3;
+--teal:#44b39c;--sage:#2a6e61;--ochre:#d3a447;--salmon:#9a4f42;--clay:#ee6a52;--up:#4cc99a;--dn:#ef7d6e;--healthy-t:#7cc8b4;--soft-t:#ee9a85}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);color-scheme:light}[data-theme=dark]{color-scheme:dark}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+.page{max-width:1290px;margin:0 auto;padding:28px clamp(16px,4vw,48px) 60px}
+a{color:inherit}
+.up{color:var(--up)}.dn{color:var(--dn)}
+td,.hln,.hll,.rk,b,.meta{font-variant-numeric:tabular-nums lining-nums}
+.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 28px;flex-wrap:wrap;padding-bottom:14px;border-bottom:4px double var(--rule2)}
+.mast h1{margin:0;font:900 clamp(34px,5.4vw,58px)/1.02 var(--disp);letter-spacing:-.01em}
+.mast .dot{font-weight:700}
+.mast-r{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-left:auto}
+.ctl2{display:flex;gap:8px;align-items:center}
+.segs{display:inline-flex;border:1px solid var(--rule2);border-radius:3px;overflow:hidden}
+.seg{display:inline-block;padding:7px 18px;font:600 16px var(--sans);text-decoration:none;color:var(--ink)}
+.seg.on{background:var(--ink);color:var(--paper)}
+a.seg:hover{background:var(--paper2)}
+.menu{position:relative}.menu summary,.tog{list-style:none;cursor:pointer;font:15px var(--sans);color:var(--mut);background:transparent;border:1px solid var(--rule);border-radius:3px;padding:4px 12px}
+.menu summary::-webkit-details-marker{display:none}
+.menu-b{position:absolute;right:0;top:calc(100% + 6px);z-index:5;background:var(--paper);border:1px solid var(--rule2);padding:8px 0;min-width:240px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.menu-b a,.menu-b button{display:block;width:100%;text-align:left;padding:7px 16px;text-decoration:none;font:15px var(--sans);color:var(--ink);background:none;border:0;cursor:pointer}
+.menu-b a:hover,.menu-b button:hover{background:var(--paper2)}
+.menu-b button{border-top:1px solid var(--rule);margin-top:6px;color:var(--mut)}
+.meta{margin:0;text-align:right;color:var(--mut);font-size:15px;line-height:1.5}
+.mst{color:var(--clay);font-weight:700}.mst.ok{color:var(--teal)}
+.sec{padding:22px 0 26px;border-bottom:1px solid var(--rule)}
+.sec.hid{padding-top:14px;padding-bottom:14px}
+.sec.hid > :not(.sh):not(.hid-t):not(.hide){display:none!important}
+.sec.hid .sh{margin-bottom:0}
+.hid-t{display:none}
+.sec.hid > .hid-t{display:inline-block;margin-right:auto;font:700 15px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.sec.strip.hid{display:flex;align-items:center;gap:12px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sh h2{margin:0;font:700 17px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.h3{margin:0;font:700 18px var(--sans)}
+.cnt{font:600 15px var(--sans);letter-spacing:0;color:var(--mut);margin-left:6px}
+.hide{flex:none;background:none;border:0;color:var(--mut);opacity:.75;font:14px var(--sans);cursor:pointer;padding:2px 0}
+.hide:hover{opacity:1;color:var(--ink)}
+button.hide{display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;border:1px solid var(--rule2);border-radius:999px;background:var(--card);opacity:1;white-space:nowrap}
+.sec.hid button.hide{background:var(--y);color:#18181b;border-color:var(--ink);font-weight:700}
+.desc{margin:6px 0 16px;color:var(--mut);max-width:78ch;font-size:16px}
+.fine{margin:10px 0 0;color:var(--mut);font-size:14px;max-width:90ch}
+.empty{color:var(--mut)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.strip{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+.ixs{display:flex;flex-wrap:wrap;gap:6px 30px;color:var(--mut);font-size:16px}
+.ix b{color:var(--ink);font-weight:700}.ix b.up,.ix b.dn{color:var(--ink)}
+.read{padding-top:14px}
+.kick{margin:0;font:800 22px var(--disp);letter-spacing:.14em;text-transform:uppercase}
+.k-strength{color:var(--teal)}.k-healthy{color:var(--healthy-t)}.k-mixed{color:var(--ochre)}.k-soft{color:var(--soft-t)}.k-weak{color:var(--clay)}
+.lede{margin:6px 0 4px;font:400 clamp(22px,2.7vw,33px)/1.42 var(--serif);font-feature-settings:"onum";max-width:34em;color:var(--ink)}
+.lede.sm{font-size:clamp(19px,2vw,24px);margin-bottom:14px}
+.lede b{font-weight:600}
+.rng{display:inline-flex;border:1px solid var(--rule2);border-radius:2px;overflow:hidden;flex:none}
+.rng button{font:15px var(--sans);padding:6px 14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.rng button+button{border-left:1px solid var(--rule2)}
+.rng button.on{background:var(--ink);color:var(--paper)}
+#history .sh{align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.hbar{display:flex;height:42px;gap:0;cursor:pointer}
+.hbar i{flex:1;display:block;min-width:1px}
+.hbar i:hover,.hbar i.sel{outline:2px solid var(--ink);outline-offset:-2px;position:relative;z-index:1}
+.c-strength{background:var(--teal)}.c-healthy{background:var(--sage)}.c-mixed{background:var(--ochre)}.c-soft{background:var(--salmon)}.c-weak{background:var(--clay)}.c-none{background:var(--rule)}
+.hax{display:flex;justify-content:space-between;gap:12px;color:var(--mut);font-size:15px;margin-top:10px}
+#hday{text-align:center}
+.leg{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;font-size:16px}
+.leg span{display:inline-flex;align-items:center;gap:7px}.leg i{width:14px;height:14px;display:inline-block}
+.leg b{font-weight:700}
+.tops{list-style:none;margin:6px 0 0;padding:0}
+.tops li{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(150px,240px);gap:18px;align-items:center;padding:14px 0;border-top:1px solid var(--rule)}
+.tops li:first-child{border-top:0}
+.rk{font:800 32px/1 var(--disp);color:var(--ink)}
+.tn{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.tn b{font:700 22px/1.25 var(--serif)}
+.tm{display:flex;flex-wrap:wrap;gap:2px 18px;color:var(--mut);font-size:15px;margin-top:4px}
+.tm b{color:var(--ink);font-weight:700}.tm b.up{color:var(--up)}.tm b.dn{color:var(--dn)}
+.ts{display:flex;align-items:center;gap:12px}
+.ts .bar{flex:1;height:10px;background:var(--paper2);display:block}
+.ts .bar i{display:block;height:100%;background:var(--teal)}
+.ts b{font:800 26px var(--disp);min-width:38px;text-align:right}
+.mv{font-size:13px;font-weight:700;white-space:nowrap}.mv small{font-weight:400;color:var(--mut)}
+.mv.up{color:var(--up)}.mv.dn{color:var(--dn)}.mv.new{color:var(--ochre)}
+.streak{color:var(--mut);font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 0}
+.pill{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--rule2);border-radius:2px;background:transparent;color:var(--ink);font:600 15px var(--sans);text-decoration:none;cursor:pointer}
+.pill:hover{background:var(--paper2)}
+.cpok{color:var(--teal);font-size:14px}
+.hl{display:grid;gap:4px;max-width:1180px}
+.hlr{display:grid;grid-template-columns:60px minmax(0,1fr) 84px minmax(0,1fr) 140px;align-items:center;gap:12px;min-height:38px}
+.hlh{color:var(--mut);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.hlh .r{text-align:right}.hlh .c{text-align:center}
+.hll{font:800 22px var(--disp)}
+.hlo{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+.hlo i{display:block;height:30px;background:var(--clay)}
+.hhi{display:flex;align-items:center;gap:8px}
+.hhi i{display:block;height:30px;background:var(--teal)}
+.hlo small,.hhi small{color:var(--mut);font-size:15px}
+.hln{text-align:center;font:800 24px var(--disp)}.hln.up{color:var(--up)}.hln.dn{color:var(--dn)}
+.hly{text-align:right;color:var(--mut);font-size:16px}
+.rng[data-for=sq]{margin:0 0 14px}
+.rng[data-for=hist]{margin:0 0 14px}
+#history .sh{flex-wrap:nowrap;align-items:flex-start;margin-bottom:10px}
+#history .sh .h3{flex:1;min-width:0}
+#history .sh .hide{margin-top:8px}
+.sh-r{display:inline-flex;align-items:baseline;gap:12px;margin-left:auto}
+.sqs{display:grid;gap:10px}
+.sqr{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:center}
+.sqr>span{font-size:16px}
+.sqc{display:flex;gap:2px;height:30px}
+.sqc i{flex:1;display:block;border-radius:1px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mut);font-size:14px;padding:8px 8px;border-bottom:1px solid var(--rule2)}
+td{padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}
+.r{text-align:right;white-space:nowrap}.c{text-align:center;white-space:nowrap}
+td.nm{font-weight:600}
+td.sc2{white-space:nowrap;font-weight:700}
+.mb{display:inline-block;width:52px;height:7px;background:var(--paper2);margin-right:8px;vertical-align:middle}
+.mb i{display:block;height:100%;background:var(--teal)}
+tr.off td{color:var(--mut)}tr.off td.nm{font-weight:400}
+.ex{display:inline-block;white-space:nowrap;font-size:12px;color:var(--mut);border:1px solid var(--rule);padding:0 6px;margin-left:6px}
+.flowt th[scope=row]{font-weight:400;color:var(--ink2);border-bottom:1px solid var(--rule);white-space:nowrap}
+.flowt thead th{font:700 16px var(--sans);color:var(--ink);text-align:center}
+.flowt .win{background:var(--paper2)}
+.flowt thead th.win{border-top:3px solid var(--teal)}
+.flowt td.best{text-decoration:underline;text-decoration-color:var(--ochre);text-decoration-thickness:2px;text-underline-offset:4px}
+.lead{display:block;font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.sbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:8px 36px}
+.sb{overflow-x:auto}
+.sb h3{display:flex;align-items:baseline;gap:10px;margin:14px 0 4px;font:700 19px var(--serif)}
+.sb h3 .rk{font-size:20px}
+table.mini{font-size:14px}table.mini td.sym{font-weight:700}table.mini td.sym a{color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}table.mini td.sym a:hover{text-decoration-color:currentColor}
+.wl{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));border-top:1px solid var(--rule)}
+.wl li{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule)}
+.wl b{display:block;font-weight:700;overflow-wrap:anywhere}
+.wl a.tv{color:inherit;text-decoration:none}.wl a.tv b{text-decoration:underline dotted;text-underline-offset:3px}
+.wl small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.top{color:var(--teal);font-weight:600}.nw{white-space:nowrap}
+.tvl{margin:16px 0 0}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{padding:5px 14px;border:1px solid var(--clay);color:var(--clay);font-weight:600}
+.foot{padding:22px 0 0;color:var(--ink2);font-size:15px}
+.foot p{max-width:95ch;margin:0 0 10px}
+@media (max-width:760px){
+ .mast{align-items:flex-start}.mast-r{align-items:flex-start;margin-left:0}.meta{text-align:left}
+ .menu-b{left:0;right:auto;max-width:calc(100vw - 32px)}
+ .tops li{grid-template-columns:34px minmax(0,1fr);gap:2px 10px;align-items:start;padding:12px 0}.ts{grid-column:2}.rk{font-size:24px;line-height:1.3}
+ .ts b{font-size:22px}.tm{gap:0 14px;font-size:14px}
+ .tn b{font-size:20px}
+ .hlr{grid-template-columns:44px minmax(0,1fr) 54px minmax(0,1fr);gap:8px}.hly,.hlh span:last-child{display:none}
+ .hln{font-size:20px}.hll{font-size:18px}
+ .sqr{grid-template-columns:1fr;gap:4px}.sqc{height:22px;gap:1px}
+ .hax{font-size:13px}.leg{font-size:14px}
+ table{font-size:14px}th,td{padding:8px 5px}
+}
+@media print{.hide,.ctl1,.ctl2,.rng,.acts,.tvl{display:none}}
+
+#possize .sh{align-items:center}
+#ps_tog[aria-expanded=false]{color:var(--ink);font-weight:700;opacity:1;border:1px solid var(--rule2);padding:4px 14px}
+.ps{margin-top:14px}
+.ps [hidden]{display:none!important}
+.ps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.ps-col{display:grid;gap:16px;align-content:start}
+.ps-slip{background:var(--ink);color:var(--paper);padding:18px 20px 16px}
+.ps-sh{display:flex;justify-content:space-between;gap:10px;font-size:14px;opacity:.75}
+#ps_rsym{font-weight:700;letter-spacing:.03em}
+.ps-q{display:flex;align-items:baseline;gap:10px;margin:2px 0 12px}
+#ps_qty{font:800 clamp(56px,9vw,88px)/1.02 var(--disp);font-variant-numeric:lining-nums tabular-nums}
+.ps-q small{font-size:17px;opacity:.75}
+.ps-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.ps-stats div{border-top:1px solid color-mix(in srgb,var(--paper) 30%,transparent);padding-top:8px}
+.ps-stats dt{font-size:13px;opacity:.75}
+.ps-stats dd{margin:0;font-size:clamp(15px,2.2vw,20px);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ps-stats dd small{display:block;font-size:13px;font-weight:400;opacity:.75}
+.ps-meter{height:6px;background:color-mix(in srgb,var(--paper) 20%,transparent);margin:14px 0 0}
+.ps-meter i{display:block;height:100%;width:0;background:var(--paper);transition:width .3s}
+.ps-msg{margin:10px 0 0;font-size:14px;opacity:.8;min-height:1.5em}
+.ps-msg.warn{color:var(--soft-t);opacity:1}
+.ps-acts{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.ps-btn{font:600 15px var(--sans);min-height:42px;padding:0 16px;border-radius:2px;cursor:pointer}
+.ps-light{background:var(--paper);color:var(--ink);border:0}.ps-light:disabled{opacity:.5;cursor:default}
+.ps-ghost{background:transparent;color:var(--paper);border:1px solid color-mix(in srgb,var(--paper) 50%,transparent)}
+.ps-small{background:transparent;color:var(--ink);border:1px solid var(--rule2);min-height:36px;flex:none}
+.ps-ok{font-size:14px;color:var(--healthy-t)}
+.ps-card{border:1px solid var(--rule);padding:16px;display:grid;gap:12px}
+.ps-card h3{margin:0;font:700 19px var(--serif)}
+.ps-ch{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ps-f{display:grid;gap:5px}
+.ps-f>span{font-size:14px;color:var(--mut)}.ps-f em{font-style:normal;opacity:.7}
+.ps input{font:600 19px var(--sans);width:100%;height:48px;padding:0 12px;border-radius:2px;border:1px solid var(--rule);background:var(--paper2);color:var(--ink);font-variant-numeric:tabular-nums;-webkit-appearance:none;appearance:none}
+.ps input::placeholder{color:var(--mut);opacity:.6;font-weight:400}
+.ps input:focus{outline:none;border-color:var(--teal);background:var(--paper);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 22%,transparent)}
+.ps input.ps-red{color:var(--clay)}
+.ps input.ps-grn{color:#1f6e49}
+[data-theme=dark] .ps input.ps-grn{color:#9fe0bb}
+.ps-rrs{margin-top:10px!important}
+#possize .ps-slip .ps-rrs dd.rr-g{color:#0f5132}
+#possize .ps-slip .ps-rrs dd.rr-a{color:#8a5a00}
+#possize .ps-slip .ps-rrs dd.rr-r{color:#b8322a}
+[data-theme=dark] #possize .ps-slip .ps-rrs dd.rr-g{color:#bdf0d3}
+[data-theme=dark] #possize .ps-slip .ps-rrs dd.rr-a{color:#f3c96b}
+[data-theme=dark] #possize .ps-slip .ps-rrs dd.rr-r{color:#ff9b8f}
+.ps-chg{margin-top:10px}
+#ps_sym{text-transform:uppercase;letter-spacing:.02em}
+.ps-pair{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);align-items:end;gap:6px}
+.ps-lnk{height:48px;display:flex;align-items:center;justify-content:center;color:var(--mut)}
+.ps-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ps-chips button{font:15px var(--sans);min-height:40px;min-width:56px;padding:0 12px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer}
+.ps-chips button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ps-seg{display:inline-flex;border:1px solid var(--rule2)}
+.ps-seg button{font:600 15px var(--sans);min-height:38px;padding:0 14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.ps-seg button+button{border-left:1px solid var(--rule2)}
+.ps-seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#ps_side button[data-v=short][aria-pressed=true]{background:var(--clay);color:#fff}
+.ps-seg.ps-wide{display:grid;grid-template-columns:1fr 1fr}
+.ps-box{display:grid;gap:12px}
+.ps-f.ps-row{grid-template-columns:minmax(0,1fr) 104px;align-items:center;gap:12px}
+.ps-f.ps-row input{height:44px;font-size:17px}
+.ps-hint{font-size:14px;color:var(--mut);margin:0}
+table.ps-t{font-size:16px}
+table.ps-t th{text-align:right}table.ps-t td{text-align:right;white-space:nowrap}
+table.ps-t th:first-child,table.ps-t td:first-child{text-align:left}
+table.ps-t td:first-child{font-weight:700;color:var(--teal)}
+.ps-quote{margin:0;padding:16px 18px;border-left:3px solid var(--clay);background:var(--paper2)}
+.ps-quote blockquote{margin:0 0 10px;font:italic 19px/1.45 var(--serif);transition:opacity .3s}
+.ps-quote blockquote.fade{opacity:0}
+.ps-quote figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14.5px;font-weight:600}
+@media (prefers-reduced-motion:reduce){.ps *{transition:none!important}}
+
+:root{--disp:"Archivo","Segoe UI",system-ui,-apple-system,sans-serif;--serif:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+--sans:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;--rad:10px}
+body{font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+.page{max-width:1240px;padding:22px clamp(12px,3vw,36px) 60px}
+.mast{border-bottom:0;padding:4px 0 14px;align-items:center}
+.mast h1{font:800 clamp(30px,4.6vw,46px)/1.05 var(--disp);font-stretch:108%;letter-spacing:-.02em;color:var(--ink)}
+.mast h1 .dot,.mast h1 .cty{color:var(--mut);font-weight:600}
+.segs{border:1px solid var(--rule);border-radius:8px;background:var(--card);padding:3px;gap:2px}
+.seg{border-radius:6px;padding:6px 16px;font:600 15px var(--sans)}
+.seg.on{background:var(--brand);color:var(--on)}
+a.seg:hover{background:var(--paper2)}
+.menu summary,.tog{border-radius:8px;background:var(--card);border-color:var(--rule);color:var(--ink2);padding:6px 12px}
+.menu-b{background:var(--card);border:1px solid var(--rule);border-radius:10px;box-shadow:0 12px 32px rgba(15,23,42,.14)}
+.menu-b a{border-radius:6px;margin:0 6px;width:calc(100% - 12px)}
+.meta{font-size:14px}
+.sec{background:var(--card);border:1px solid var(--rule);border-radius:var(--rad);padding:20px 22px 22px;margin-top:14px}
+.sh h2{font:700 20px/1.3 var(--disp);letter-spacing:-.005em;text-transform:none}
+.h3{font:700 17px var(--disp)}
+.desc{font-size:15px;margin:4px 0 14px}
+.strip{padding:12px 18px}
+.ixs{font-size:15px;gap:6px 26px}
+.read{border-left:6px solid var(--rcol,var(--rule));padding-top:18px}
+.read.r-strength{--rcol:var(--teal)}.read.r-healthy{--rcol:var(--sage)}.read.r-mixed{--rcol:var(--ochre)}.read.r-soft{--rcol:var(--salmon)}.read.r-weak{--rcol:var(--clay)}
+.kick{display:inline-flex;align-items:center;gap:8px;font:700 15px var(--sans);letter-spacing:0;text-transform:none;
+ padding:4px 12px 4px 10px;border-radius:999px;background:color-mix(in srgb,currentColor 11%,transparent)}
+.kick::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.lede{font:400 clamp(19px,2.2vw,25px)/1.5 var(--sans);font-feature-settings:normal;letter-spacing:-.005em;max-width:42em;margin-top:12px}
+.lede b{font-weight:600}
+.rng{border:1px solid var(--rule);border-radius:8px;padding:2px;gap:2px;background:var(--paper)}
+.rng button{border-radius:6px;padding:5px 12px;font-size:14px}
+.rng button+button{border-left:0}
+.rng button.on{background:var(--brand);color:var(--on)}
+.hbar{border-radius:6px;overflow:hidden}
+.leg i{border-radius:3px}
+.tops li{padding:14px 0}
+.rk{font:800 30px/1 var(--disp);color:var(--mut)}
+.tops li:first-child .rk{color:var(--ink)}
+.tn b{font:700 20px/1.3 var(--sans)}
+.ts .bar{height:8px;border-radius:999px;overflow:hidden}
+.ts .bar i{border-radius:999px}
+.ts b{font:800 24px var(--disp)}
+.pill{border:1px solid var(--rule);border-radius:8px;background:var(--card);font:600 15px var(--sans)}
+.pill:hover{border-color:var(--brand);background:var(--card)}
+.hll,.hln{font-family:var(--disp)}
+.hlo i,.hhi i{border-radius:4px}
+.sqc i{border-radius:2px}
+th{border-bottom:1px solid var(--rule);font-size:13px;color:var(--mut)}
+td{border-bottom:1px solid var(--rule)}
+tbody tr:hover td{background:var(--paper)}
+.mb{border-radius:999px;overflow:hidden}
+.ex{border-radius:999px}
+.sb h3{font:700 18px var(--sans)}
+.wl{border-top:0;gap:0 18px}
+.chips li{border-radius:999px}
+.foot{margin-top:18px;padding:18px 4px 0;font-size:14px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--brand)}
+#views{border:1px solid var(--rule);border-radius:var(--rad)}
+.vw-k div{border-top-color:var(--brand)}
+.vw-d .bar{border-radius:999px;overflow:hidden}.vw-d .bar i{border-radius:999px}
+.ps-slip{border-radius:10px;background:var(--brand);color:var(--on)}
+[data-theme=dark] .ps-slip{background:#0b111b;color:var(--ink);border:1px solid var(--rule)}
+.ps-card{border-radius:10px}
+.ps-card h3{font:700 18px var(--sans)}
+.ps input{border-radius:8px}
+.ps-btn{border-radius:8px}
+.ps-seg{border-radius:8px;overflow:hidden;border-color:var(--rule)}
+.ps-seg button+button{border-left-color:var(--rule)}
+.ps-seg button[aria-pressed=true],.ps-chips button[aria-pressed=true]{background:var(--brand);color:var(--on);border-color:var(--brand)}
+.hlh{letter-spacing:0;text-transform:none;font-size:13px}
+.lead{letter-spacing:0;text-transform:none;font-size:12px}
+#ps_tog{border-radius:8px}
+.dgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;margin-top:14px}
+.dg{border:1px solid var(--rule);border-radius:10px;padding:12px 14px 14px}
+.dg.dwk{background:var(--paper);border-style:dashed}
+.dgh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dgh h3{margin:0;flex:1;font:700 17px/1.3 var(--sans);display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 6px}
+.dgh .cpok{flex-basis:100%;text-align:right}
+.dtag{font:600 12px var(--sans);padding:1px 8px;border-radius:999px;white-space:nowrap}
+.dtag.top{background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal)}
+.dtag.wk{background:var(--paper2);color:var(--mut)}
+.pill.sm{min-height:32px;padding:0 12px;font-size:14px}
+.dsl{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.dsl a{display:inline-block;padding:5px 11px;border:1px solid var(--rule);border-radius:8px;text-decoration:none;color:var(--ink);background:var(--card)}
+.dsl a:hover{border-color:var(--brand)}
+.dsl b{font-weight:600;font-size:15px}
+.chartsw{display:inline-flex;align-items:center;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--card)}
+.chartsw .cl{font-size:13px;color:var(--mut);padding:0 8px 0 10px}
+.chartsw button{font:600 14px var(--sans);min-height:36px;padding:0 12px;background:transparent;color:var(--ink2);border:0;border-left:1px solid var(--rule);cursor:pointer}
+.chartsw button[aria-pressed=true]{background:var(--brand);color:var(--on)}
+#ps_tog[aria-expanded=false]{border-color:var(--brand);color:var(--brand)}
+@media (max-width:760px){
+ .page{padding:14px 12px 48px}
+ .sec{padding:16px 14px 18px;margin-top:12px}
+ .read{border-left-width:5px}
+ .rk{font-size:22px}
+ .seg{padding:6px 13px}
+}
+
+:root{--teal:#4ea68e;--sage:#a9d6c7;--ochre:#d8b45e;--salmon:#f1c2b2;--clay:#d66f5f;--y:#fff0b5;--g:#d3f0de;--b:#dfe5ff;--pk:#fde0ee;--l:#e8e0ff;--o:#ffe6cc;--c:#d8f1f7;--lm:#ebf6cc;--bar:#8fcfaa;
+--bw:1px;--sh:2px 2px 0 var(--rule2);--sh2:1px 1px 0 var(--rule2);--rad:16px;
+--disp:"Archivo","Arial Narrow","Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+[data-theme=dark]{--sh:2px 2px 0 #000;--sh2:1px 1px 0 #000}
+body{background:var(--paper)}
+.page{max-width:1180px}
+.eyebrow{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.eyebrow .live{width:12px;height:12px;border-radius:50%;background:var(--g);border:var(--bw) solid var(--rule2);display:inline-block}
+.spill{display:inline-block;margin:12px 0 0;padding:5px 14px;font:700 14px var(--mono);letter-spacing:.04em;text-transform:uppercase;
+ background:var(--y);color:#18181b;border:var(--bw) solid var(--rule2);border-radius:999px;box-shadow:var(--sh2)}
+.mast{align-items:flex-end;padding:6px 0 18px;border-bottom:0}
+.mast h1{font:900 clamp(36px,6vw,66px)/.92 var(--disp);font-stretch:75%;letter-spacing:-.035em;text-transform:uppercase;color:var(--ink);word-spacing:.22em}
+.mast h1 .dot{display:none}
+.mast h1 .cty{display:inline-block;margin-left:.12em;padding:0 .14em;background:var(--y);color:#18181b;border:var(--bw) solid var(--rule2);box-shadow:var(--sh);font-weight:900}
+.segs{border:0;background:none;padding:0;gap:8px;overflow:visible}
+.seg{border:var(--bw) solid var(--rule2);border-radius:10px;background:var(--card);box-shadow:var(--sh2);padding:7px 14px;font:700 15px var(--sans);color:var(--ink)}
+.seg.on{background:var(--y);color:#18181b}
+a.seg:hover{background:var(--paper2)}
+.menu summary,.tog{border:var(--bw) solid var(--rule2);border-radius:10px;background:var(--card);box-shadow:var(--sh2);color:var(--ink);font:600 15px var(--sans);padding:6px 12px}
+.menu-b{background:var(--card);border:var(--bw) solid var(--rule2);border-radius:14px;box-shadow:var(--sh)}
+.meta{font:500 13px/1.6 var(--mono);color:var(--ink2)}
+.sec{background:var(--card);border:var(--bw) solid var(--rule2);border-radius:var(--rad);box-shadow:var(--sh);padding:20px 22px 22px;margin-top:22px}
+.sh{align-items:center}
+.sh h2{display:flex;align-items:center;gap:12px;font:900 clamp(24px,3.4vw,32px)/1 var(--disp);font-stretch:78%;letter-spacing:-.02em;text-transform:uppercase}
+.sh h2::before{content:var(--ic,"●");flex:none;display:grid;place-items:center;width:40px;height:40px;border:var(--bw) solid var(--rule2);border-radius:10px;
+ background:var(--acc,var(--y));color:#18181b;font:700 18px var(--mono);box-shadow:var(--sh2);text-transform:none;letter-spacing:0}
+.cnt{font:700 15px var(--mono);color:var(--ink2);margin-left:2px}
+#views{--acc:var(--c);--ic:"◉"}#holdings{--acc:var(--pk);--ic:"♥"}#history{--acc:var(--l);--ic:"≋"}#top{--acc:var(--y);--ic:"↑"}#highs{--acc:var(--g);--ic:"⇅"}
+#sessions{--acc:var(--b);--ic:"▦"}#flow{--acc:var(--o);--ic:"₹"}#strong{--acc:var(--pk);--ic:"★"}#daily{--acc:var(--g);--ic:"◆"}
+#weekly{--acc:var(--lm);--ic:"W"}#weeklyonly{--acc:var(--paper2);--ic:"!"}#all{--acc:var(--c);--ic:"≡"}#possize{--acc:var(--o);--ic:"%"}
+.hide{font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.04em;opacity:1;color:var(--mut)}
+.desc{font-size:15px;color:var(--ink2)}
+.fine{color:var(--mut)}
+.strip{padding:14px 20px;background:var(--card)}
+.ixs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 34px;flex:1;font:500 17px/1.55 var(--mono);color:var(--ink)}
+.ixh{grid-column:1/-1;font:600 13px/1.4 var(--sans);color:var(--mut);margin-bottom:2px}
+.ix{display:flex;justify-content:space-between;align-items:baseline;gap:14px;white-space:nowrap}
+.ix b{font-weight:700}.ix b.up{color:var(--up)}.ix b.dn{color:var(--dn)}
+@media (max-width:600px){.ixs{grid-template-columns:1fr;font-size:16.5px}}
+.sb h3{flex-wrap:wrap}.sb h3 .rsb,.sb h3 .cbd{flex:none}
+.ix b{font-weight:700}
+.read{--rbg:var(--card);background:var(--rbg);border-left-width:var(--bw)}
+.read.r-strength{--rbg:#ecf8f0}.read.r-healthy{--rbg:#f2faf5}.read.r-mixed{--rbg:#fff9e3}.read.r-soft{--rbg:#fff2ec}.read.r-weak{--rbg:#fff0ef}
+[data-theme=dark] .read.r-strength{--rbg:#183428}[data-theme=dark] .read.r-healthy{--rbg:#1b2e25}[data-theme=dark] .read.r-mixed{--rbg:#342d14}
+[data-theme=dark] .read.r-soft{--rbg:#3a241c}[data-theme=dark] .read.r-weak{--rbg:#3d1c1b}
+.kick{font:700 14px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border:var(--bw) solid var(--rule2);background:var(--card);box-shadow:var(--sh2)}
+.lede{font:500 clamp(19px,2.2vw,25px)/1.5 var(--sans);color:var(--ink)}
+.kick{color:var(--ink)}.kick.k-strength::before{background:var(--teal)}.kick.k-healthy::before{background:var(--sage)}.kick.k-mixed::before{background:var(--ochre)}.kick.k-soft::before{background:var(--salmon)}.kick.k-weak::before{background:var(--clay)}
+.rng{border:var(--bw) solid var(--rule2);border-radius:10px;background:var(--card);padding:3px}
+.rng button{font:600 14px var(--sans);border-radius:7px}
+.rng button.on{background:var(--y);color:#18181b}
+.hbar{border:var(--bw) solid var(--rule2);border-radius:8px}
+.leg i{border:1px solid var(--rule2)}
+.tops li{border-top:var(--bw) dashed var(--rule)}
+.rk{display:inline-grid;place-items:center;width:44px;height:44px;border:var(--bw) solid var(--rule2);border-radius:12px;background:var(--card);
+ font:900 22px/1 var(--disp);color:var(--ink);box-shadow:var(--sh2)}
+.tops li:first-child .rk{background:var(--y);color:#18181b}
+.tops li:nth-child(2) .rk,.tops li:nth-child(3) .rk{background:var(--paper2)}
+.tn b{font:800 21px/1.25 var(--sans)}
+.ts .bar{height:12px;border:var(--bw) solid var(--rule2);background:var(--card)}
+.ts .bar i{background:var(--bar);border-radius:0}
+.ts b{font:900 28px var(--disp)}
+.pill{border:var(--bw) solid var(--rule2);border-radius:10px;background:var(--card);box-shadow:var(--sh2);font:700 15px var(--sans);transition:transform .08s,box-shadow .08s}
+.pill:hover{background:var(--y);color:#18181b;border-color:var(--rule2)}
+.pill:active,.seg:active,.dsl a:active{transform:translate(2px,2px);box-shadow:none}
+.cpok{font:600 13px var(--mono)}
+.hlh{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.hlo i,.hhi i{border:1px solid var(--rule2)}
+.hll,.hln{font-family:var(--disp)}
+th{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;border-bottom:var(--bw) solid var(--rule2)}
+tbody tr:hover td{background:var(--paper)}
+.mb{border:1px solid var(--rule2)}
+.sb h3{font:900 22px var(--disp);font-stretch:80%;text-transform:uppercase;letter-spacing:-.01em}
+.sb h3 .rk{width:32px;height:32px;font-size:16px;border-radius:9px}
+.wl{gap:0 18px}
+.wl li{border-bottom:var(--bw) dashed var(--rule)}
+.wl b{font-weight:700}
+.chips li{border-width:var(--bw);border-radius:999px;background:var(--card)}
+.dg{border:1.5px solid var(--rule);border-radius:14px;box-shadow:none;background:var(--card)}
+.dg.dwk{background:var(--paper);border:1.5px dashed var(--rule);box-shadow:none}
+.dg .pill.sm{border-width:1px;box-shadow:none}
+.dgh h3{font:900 21px/1.1 var(--disp);font-stretch:80%;text-transform:uppercase;letter-spacing:-.01em}
+.dtag{font:700 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--rule2);padding:2px 8px}
+.dtag.top{background:var(--y);color:#18181b}.dtag.wk{background:var(--paper2);color:var(--ink2)}
+.dsl a{border:1px solid var(--rule);border-radius:8px;box-shadow:none;background:var(--paper);padding:6px 12px}
+.dsl a:hover{background:var(--y);color:#18181b;border-color:var(--ink2)}
+.dsl b{font:700 15px var(--sans);letter-spacing:.01em;color:var(--ink)}
+#weekly .wl a.tv{display:inline-block;border:1px solid var(--rule);border-radius:8px;box-shadow:none;background:var(--paper);padding:6px 12px;margin:0 0 6px;color:var(--ink)}
+#weekly .wl a.tv:hover{background:var(--y);color:#18181b;border-color:var(--ink2)}
+#weekly .wl a.tv:active{transform:translate(2px,2px)}
+#weekly .wl a.tv b{display:inline;font:700 15px var(--sans);letter-spacing:.01em;color:var(--ink);text-decoration:none}
+#weekly .wl a.tv:hover b{color:#18181b}
+#weekly ol.wl li>.stb{top:14px}
+.chartsw{border:var(--bw) solid var(--rule2);border-radius:10px;box-shadow:var(--sh2)}
+.chartsw .cl{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.chartsw button{border-left:var(--bw) solid var(--rule2);font:700 14px var(--sans);color:var(--ink)}
+.chartsw button[aria-pressed=true]{background:var(--y);color:#18181b}
+#views{border:var(--bw) solid var(--rule2)}
+.vw-k div{border-top:1.5px solid var(--rule2)}
+.vw-k b{font:900 clamp(34px,6vw,52px)/1 var(--disp)}
+.vw-k span,.vw-own,.vw-msg{font-family:var(--mono);font-size:13px}
+.vw-d .bar{border:1px solid var(--rule2);background:var(--card)}.vw-d .bar i{background:var(--bar);border-radius:0}
+.vw-tr input{border:var(--bw) solid var(--rule2);border-radius:10px}
+#views{padding:14px 18px 12px}
+#views .sh h2{font-size:22px}#views .sh h2::before{width:30px;height:30px;font-size:14px}
+.vw-k{margin:8px 0 8px;gap:10px}
+.vw-k b{font:900 clamp(24px,4vw,30px)/1.1 var(--disp)}
+.vw-k span{font-size:12px}
+.vw-d{gap:3px 10px;font-size:13px;max-width:460px}
+.vw-d .bar{height:8px}
+.vw-pg{margin:8px 0 0;font-size:13px}
+.vw-msg{margin:4px 0 0;font-size:12px}
+#views .acts{margin:8px 0 0;gap:8px}
+#views .pill{min-height:32px;padding:0 12px;font-size:13px}
+#vw_note{font-size:12px;margin-top:6px}
+.ps-slip{background:#18181b;color:#fffdf8;border:var(--bw) solid var(--rule2);box-shadow:var(--sh);border-radius:14px}
+[data-theme=dark] .ps-slip{background:#0b0b0d;color:var(--ink)}
+.ps-slip .ps-light{background:var(--y);color:#18181b}
+.ps-slip .ps-ghost{color:#fffdf8;border-color:rgba(255,253,248,.5)}
+/* Position size: "Buy quantity" box in the same light, pastel look as the rest of the page */
+#possize .ps-slip{background:#e6f4ec;color:#18181b;border:var(--bw) solid var(--rule2);box-shadow:var(--sh);border-radius:14px}
+#possize .ps-slip .ps-sh,#possize .ps-slip .ps-q small,#possize .ps-slip .ps-stats dt,#possize .ps-slip .ps-stats dd small{color:#3f4a44;opacity:1}
+#possize .ps-slip .ps-q span{color:#0f5132}
+#possize .ps-slip .ps-stats div{border-top:1px solid rgba(24,24,27,.18)}
+#possize .ps-slip .ps-meter{background:rgba(24,24,27,.12);border-radius:999px;overflow:hidden}
+#possize .ps-slip .ps-meter i{background:#2f8f6b}
+#possize .ps-slip .ps-msg{color:#3f4a44;opacity:1}
+#possize .ps-slip .ps-msg.warn{color:#b8322a}
+#possize .ps-slip .ps-light{background:#18181b;color:#fffdf8;border:var(--bw) solid #18181b;border-radius:10px;box-shadow:var(--sh2)}
+#possize .ps-slip .ps-ghost{background:#fffdf8;color:#18181b;border:var(--bw) solid #18181b;border-radius:10px}
+[data-theme=dark] #possize .ps-slip{background:#16302a;color:#eaf5ef;border-color:#8fcfaa}
+[data-theme=dark] #possize .ps-slip .ps-sh,[data-theme=dark] #possize .ps-slip .ps-q small,[data-theme=dark] #possize .ps-slip .ps-stats dt,[data-theme=dark] #possize .ps-slip .ps-stats dd small,[data-theme=dark] #possize .ps-slip .ps-msg{color:#b9d6c6}
+[data-theme=dark] #possize .ps-slip .ps-stats div{border-top-color:rgba(234,245,239,.22)}
+[data-theme=dark] #possize .ps-slip .ps-q span{color:#bdf0d3}
+[data-theme=dark] #possize .ps-slip .ps-ghost{background:transparent;color:#eaf5ef;border-color:#eaf5ef}
+[data-theme=dark] #possize .ps-slip .ps-light{background:#eaf5ef;color:#16302a;border-color:#eaf5ef}
+.ps-card{border:var(--bw) solid var(--rule2);border-radius:14px;box-shadow:var(--sh2)}
+.ps-card h3{font:900 21px var(--disp);font-stretch:80%;text-transform:uppercase}
+.ps input{border:var(--bw) solid var(--rule2);border-radius:10px;background:var(--card)}
+.ps-btn,.ps-small{border-radius:10px}
+.ps-seg{border:var(--bw) solid var(--rule2);border-radius:10px}
+.ps-seg button+button{border-left:var(--bw) solid var(--rule2)}
+.ps-seg button[aria-pressed=true],.ps-chips button[aria-pressed=true]{background:var(--y);color:#18181b;border-color:var(--rule2)}
+.ps-chips button{border:var(--bw) solid var(--rule2)}
+#ps_side button[data-v=short][aria-pressed=true]{background:#ff8f87;color:#18181b}
+#ps_tog{border:var(--bw) solid var(--rule2);border-radius:10px;box-shadow:var(--sh2);background:var(--y);color:#18181b;font:700 14px var(--sans);padding:5px 14px}
+.foot{font-size:14px}
+.hupd{font:500 12px var(--mono);color:var(--mut)}
+.hadd{display:flex;gap:8px;max-width:560px}
+.hadd input{flex:1;min-width:0;height:44px;padding:0 12px;font:500 16px var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--rule2);border-radius:10px}
+.hadd input:focus{outline:2px solid var(--y);outline-offset:1px}
+.hpick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.hopt{font:500 14px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:6px 10px;cursor:pointer;text-align:left}
+.hopt:hover{background:var(--y)}
+.hmsg{margin:8px 0 0;color:var(--mut);font-size:14px;width:100%}
+.hchips{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.hchips li{display:inline-flex;align-items:center;gap:2px;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:3px 4px 3px 11px;font:700 15px var(--sans)}
+.hchips button{border:0;background:none;color:var(--mut);font:600 18px/1 var(--sans);padding:2px 6px;cursor:pointer}
+.hchips button:hover{color:var(--clay)}
+.hn{border-top:1px dashed var(--rule);margin-top:14px;padding-top:12px}
+.hnh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.hnh b{font:800 17px var(--sans)}.hnh span{color:var(--mut);font-size:14px;flex:1}
+.hnh a{font:600 13px var(--sans);color:var(--ink)}
+.hlist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.hlist li{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.hlist li.new{background:var(--y);border-color:var(--rule2)}
+.hd{display:block;font:500 12px var(--mono);color:var(--mut)}
+.hd i{font-style:normal;font-weight:700;color:#18181b;background:#fff;border:1px solid var(--rule2);border-radius:999px;padding:0 6px;margin-left:4px}
+.hlist b{display:block;font:700 15px/1.35 var(--sans);margin-top:2px}
+.hlist p{margin:4px 0 0;font-size:14px;color:var(--ink2)}
+.hlist li.new p{color:#38383d}
+.hlist a{display:inline-block;margin-top:6px;font:600 13px var(--sans);color:var(--ink)}
+.hlist li.new b,.hlist li.new a,.hlist li.new .hd{color:#18181b}
+.hasnew{position:relative}
+.hasnew::after{content:"";position:absolute;top:4px;right:calc(50% - 18px);width:9px;height:9px;border-radius:50%;background:#e5484d;border:1.5px solid var(--card)}
+.seg.hasnew::after{top:-4px;right:-4px}
+.hpop{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:55;display:flex;align-items:center;gap:12px;max-width:94vw;width:max-content;
+ background:#18181b;color:#fffdf8;border-radius:12px;padding:10px 10px 10px 16px;box-shadow:0 8px 24px rgba(0,0,0,.25);font:500 15px var(--sans)}
+.hpop a{background:var(--y);color:#18181b;font-weight:700;text-decoration:none;border-radius:8px;padding:6px 12px}
+.hpop button{background:none;border:0;color:#fffdf8;font-size:20px;cursor:pointer;padding:0 4px}
+@media (min-width:761px){.hpop{bottom:24px}}
+.seg{white-space:nowrap}
+.adm{display:none}body.is-adm .adm{display:revert}
+.mst{display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:2px 10px;border:1px solid currentColor;border-radius:999px;font:700 13px var(--mono);letter-spacing:.02em;background:#fdeceb;color:#c4473a}
+.mst::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.mst.ok{background:#e4f6ec;color:#1f8a5b}
+[data-theme=dark] .mst{background:transparent}
+.hlink{text-decoration:none;display:inline-block}
+/* header: buttons next to the "stocks scanned" pill on wide screens */
+@media (min-width:700px){
+ .mast{display:grid;grid-template-columns:1fr auto;column-gap:24px;row-gap:10px;align-items:center}
+ .mast-l,.mast-r{display:contents}
+ .mast .eyebrow,.mast h1{grid-column:1/-1}
+ .mast .spill{grid-column:1;grid-row:3;justify-self:start;margin:0}
+ .mast .ctl1{grid-column:2;grid-row:3;justify-self:end}
+ .mast .ctl2{grid-column:2;grid-row:4;justify-self:end}
+ .mast .meta{grid-column:2;grid-row:5;justify-self:end;text-align:right}
+}
+@media (max-width:699px){.mast{row-gap:10px}.mast-r{gap:8px}}
+.sh .h3{display:flex;align-items:center;gap:12px;font:900 clamp(22px,3vw,28px)/1 var(--disp);font-stretch:78%;letter-spacing:-.02em;text-transform:uppercase}
+.sh .h3::before{content:var(--ic,"●");flex:none;display:grid;place-items:center;width:40px;height:40px;border:var(--bw) solid var(--rule2);border-radius:10px;background:var(--acc,var(--y));color:#18181b;font:700 18px var(--mono);box-shadow:var(--sh2)}
+.wl .top{font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;background:var(--y);color:#18181b;border:1px solid var(--rule2);border-radius:999px;padding:0 7px}
+@media (max-width:760px){
+ .page{padding:16px 14px 110px}
+ .mast h1{font-size:clamp(34px,10vw,46px)}
+ .sec{padding:16px 15px 18px;margin-top:18px;border-radius:14px}
+ .sh h2{font-size:24px;gap:10px}.sh h2::before{width:34px;height:34px;font-size:16px}
+ .rk{width:36px;height:36px;font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){.pill,.seg{transition:none}}
+
+.incomp{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:14px 0 4px;padding:10px 14px;background:#fff4d6;color:#5c4400;border:var(--bw) solid #c99a2e;border-radius:12px;font:500 14px/1.4 var(--sans)}
+.incomp b{font-weight:800;color:#3d2d00}
+.incomp b::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:#d99a00;vertical-align:1px}
+[data-theme="dark"] .incomp{background:#3a2f12;color:#f3dfa6;border-color:#8a6a1c}
+[data-theme="dark"] .incomp b{color:#ffe9a8}
+
+.bnav{display:none}
+@media (max-width:760px){
+ .bnav{display:grid;grid-template-columns:repeat(7,1fr);align-items:end;position:fixed;left:0;right:0;bottom:0;z-index:20;
+  background:var(--card);border-top:var(--bw) solid var(--rule2);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;text-decoration:none;color:var(--ink);font:700 12px var(--sans)}
+ .bnav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ .bnav a[aria-current=page]{color:var(--ink);box-shadow:inset 0 3px 0 var(--rule2)}
+ .bnav a.mid span.ic{display:grid;place-items:center;width:52px;height:44px;margin-top:-18px;background:var(--y);color:#18181b;border:var(--bw) solid var(--rule2);border-radius:12px;box-shadow:var(--sh2)}
+}
+
+.side{display:none}
+@media (min-width:1000px){
+ body{padding-left:256px}
+ .side{display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;width:256px;z-index:30;overflow-y:auto;
+  padding:18px 14px 16px;background:var(--card,var(--surface));border-right:var(--bw,1px) solid var(--rule2,var(--border))}
+ .side a.side-brand{display:block;width:auto;margin:4px 8px 16px;padding:0;border:0;background:none;color:var(--ink);text-decoration:none;
+  font:900 30px/1 var(--disp);font-stretch:75%;letter-spacing:-.03em;text-transform:uppercase;word-spacing:.12em}
+ .side a.side-brand:hover{background:none}
+ .side a.side-brand span{display:inline-block;margin-left:6px;padding:0 5px;background:var(--y);color:#18181b;border:1px solid var(--rule2,var(--border));box-shadow:var(--sh2)}
+ .side-h{margin:16px 10px 6px;font:600 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut,var(--ink2))}
+ .side a,.side button{display:flex;align-items:center;gap:10px;width:100%;margin:1px 0;padding:8px 10px;border:1px solid transparent;border-radius:10px;
+  background:none;color:var(--ink);font:600 15px/1.25 var(--sans);text-decoration:none;text-align:left;cursor:pointer}
+ .side svg{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ .side a:hover,.side button:hover{background:var(--paper2,var(--line))}
+ .side a:focus-visible,.side button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+ .side a[aria-current=page]{background:var(--y);color:#18181b;border-color:var(--rule2,var(--border));box-shadow:var(--sh2)}
+ .side .sub a{padding:6px 10px 6px 12px;font-weight:500;font-size:14.5px;color:var(--ink2)}
+ .side .sub a.on{color:var(--ink);font-weight:700;background:var(--paper2,var(--line));box-shadow:inset 3px 0 0 var(--ink)}
+ .side-foot{margin-top:auto;padding-top:16px}
+ .side-foot button{justify-content:center;border:1px solid var(--rule2,var(--border));font-size:14px}
+ .bnav{display:none!important}
+ html{scroll-padding-top:14px}
+}
+:root{--paper:#f4f0e8;--paper2:#ebe5d8;--card:#fffdf8;--ink:#18181b;--ink2:#38383d;--mut:#5c5c63;--rule:#e3ddd0;--rule2:#18181b;--brand:#fff0b5;--on:#18181b}[data-theme=dark]{--paper:#131316;--paper2:#26262b;--card:#1d1d21;--ink:#f2efe8;--ink2:#d9d5cc;--mut:#a7a39b;--rule:#34343a;--rule2:#f2efe8;--brand:#fff0b5;--on:#18181b}
+html[data-sdadm="1"] #nxt{cursor:pointer}
+.nxbar{display:flex;flex-direction:column;align-items:flex-end;gap:5px;margin:12px 0 4px}
+.nxs{margin:0;font:600 12.5px/1.3 "IBM Plex Sans",system-ui,sans-serif;color:#1f6e49}
+.nxs.nxw{color:#8a5a00}
+.nxs.nxw::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#d99a00;vertical-align:1px}
+[data-theme=dark] .nxs.nxw{color:#f3c96b}
+.nxs2{margin:0;font:500 12.5px/1.3 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color:#3f3f46}
+[data-theme=dark] .nxs2{color:#d6d0c4}
+[data-theme=dark] .nxs{color:#9fe0bb}
+.nxt{display:inline-flex;align-items:baseline;gap:8px;padding:6px 11px;border:1px solid #18181b;border-radius:10px;background:#fffdf8;color:#18181b;box-shadow:2px 2px 0 #18181b;font:500 12.5px/1.2 "IBM Plex Sans",system-ui,sans-serif;white-space:nowrap}
+.nxt b{font:700 15px/1.2 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:0}
+.nxt.up{background:#e4f6ec;border-color:#1f8a5b;box-shadow:2px 2px 0 #1f8a5b}
+.nxt.up b{color:#1f6e49}
+[data-theme=dark] .nxt{background:#1d1c1a;color:#f1ede4;border-color:#f1ede4;box-shadow:2px 2px 0 #f1ede4}
+.nxtop{display:flex;align-items:center;gap:8px}
+.ctbtn{display:inline-grid;place-items:center;width:38px;height:38px;padding:0;border:1.5px solid #18181b;border-radius:10px;background:#fffdf8;color:#18181b;box-shadow:2px 2px 0 #18181b;cursor:pointer}
+.ctbtn svg{width:20px;height:20px}
+.ctbtn:hover{background:#f7dc7a}
+.ctbtn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #18181b}
+.ctbtn:focus-visible,.ctx:focus-visible,.ctl:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+[data-theme=dark] .ctbtn{background:#1d1c1a;color:#f1ede4;border-color:#f1ede4;box-shadow:2px 2px 0 #f1ede4}
+.ctov[hidden]{display:none!important}
+.ctov{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(24,24,27,.5)}
+.ctbox{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 36px);overflow:auto;padding:26px 22px 24px;background:#ece8df;color:#27272a;border:2px solid #18181b;border-radius:14px;box-shadow:5px 5px 0 #18181b;text-align:left}
+.ctbox h2{margin:0 0 14px;font:900 clamp(46px,13vw,64px)/.9 "Archivo","Arial Black",system-ui,sans-serif;font-stretch:88%;letter-spacing:-.045em;text-transform:uppercase;color:#27272a}
+.ctbox p{margin:0;font:400 19px/1.5 "IBM Plex Sans",system-ui,sans-serif;color:#27272a}
+.ctbox hr{margin:22px 0 24px;border:0;border-top:2.5px solid #27272a}
+.ctls{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.ctl{display:inline-flex;align-items:center;gap:12px;max-width:100%;padding:14px 18px;border:2px solid #18181b;border-radius:8px;background:#27272a;color:#f4f0e8;box-shadow:3px 3px 0 #18181b;font:800 16.5px/1.2 "Archivo","IBM Plex Sans",system-ui,sans-serif;letter-spacing:-.01em;text-decoration:none;overflow-wrap:anywhere}
+.ctl i{font-style:normal;font-size:21px;font-weight:800;line-height:1}
+.ctl svg{flex:none;width:22px;height:22px}
+.ctl.ml{background:#f7dc7a;color:#18181b}
+.ctl:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #18181b}
+.ctx{position:absolute;top:12px;right:12px;width:36px;height:36px;padding:0;border:1.5px solid #18181b;border-radius:9px;background:#fffdf8;color:#18181b;font:600 22px/1 system-ui,sans-serif;cursor:pointer}
+[data-theme=dark] .ctbox{background:#1d1c1a;color:#f1ede4;border-color:#f1ede4;box-shadow:5px 5px 0 #f1ede4}
+[data-theme=dark] .ctbox h2,[data-theme=dark] .ctbox p{color:#f1ede4}
+[data-theme=dark] .ctbox hr{border-top-color:#f1ede4}
+[data-theme=dark] .ctl{background:#f1ede4;color:#18181b;border-color:#f1ede4;box-shadow:3px 3px 0 #8a857b}
+[data-theme=dark] .ctl.ml{background:#f7dc7a;border-color:#f7dc7a}
+[data-theme=dark] .ctx{background:#2a2926;color:#f1ede4;border-color:#f1ede4}
+@media (prefers-reduced-motion:reduce){.ctl:hover,.ctbtn:active{transform:none}}
+
+.stb{display:inline-grid;place-items:center;width:28px;height:28px;margin:0 0 0 2px;padding:0;border:0;border-radius:8px;background:transparent;color:#71717a;cursor:pointer;vertical-align:middle;flex:none}
+.stb svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.stb:hover{color:#18181b;background:rgba(24,24,27,.07)}
+.stb.on{color:#b7791f}
+.stb.on svg{fill:#f2b632;stroke:#9a6412}
+.stb:focus-visible{outline:2px solid #2563eb;outline-offset:1px}
+.stb.big{width:auto;height:40px;gap:6px;padding:0 14px 0 11px;display:inline-flex;align-items:center;border:1.5px solid #18181b;background:#fffdf8;color:#18181b;font:700 15px "IBM Plex Sans",system-ui,sans-serif;box-shadow:2px 2px 0 #18181b}
+.stb.big.on{background:#fff1c2}
+[data-theme=dark] .stb{color:#a8a29e}
+[data-theme=dark] .stb:hover{color:#f1ede4;background:rgba(241,237,228,.1)}
+[data-theme=dark] .stb.on{color:#f2b632}
+[data-theme=dark] .stb.big{background:#1d1c1a;color:#f1ede4;border-color:#f1ede4;box-shadow:2px 2px 0 #f1ede4}
+[data-theme=dark] .stb.big.on{background:#3b3112}
+.segs{flex-wrap:wrap;row-gap:8px}
+@media (max-width:440px){.segs .seg{padding:7px 10px;font-size:14.5px}}
+#weekly .wl li{position:relative;padding-right:36px}
+#weekly .wl li>.stb{position:absolute;top:6px;right:2px}
+.disc{margin:14px 0 0;padding:10px 12px;border:1.5px dashed #a1a1aa;border-radius:10px;font:600 13.5px/1.45 "IBM Plex Sans",system-ui,sans-serif;color:#3f3f46;animation:discGlow 3.2s ease-in-out infinite}
+@keyframes discGlow{0%,100%{background-color:rgba(255,240,181,0);border-color:#a1a1aa}50%{background-color:#fff0b5;border-color:#d9a400}}
+[data-theme=dark] .disc{color:#e4dfd5;border-color:#6b6760;animation-name:discGlowD}
+@keyframes discGlowD{0%,100%{background-color:rgba(59,49,18,0);border-color:#6b6760}50%{background-color:#3b3112;border-color:#c99a1a}}
+@media (prefers-reduced-motion:reduce){.disc{animation:none;background-color:#fff0b5;border-color:#d9a400}[data-theme=dark] .disc{background-color:#3b3112;border-color:#c99a1a}}
+.disc-w{max-width:1000px;margin:-88px auto 0;padding:0 16px 120px;position:relative}
+
+.lib .sec p,.lib .sec li{font-size:16.5px;line-height:1.65;color:var(--ink)}
+.lib .sec p{max-width:72ch;margin:0 0 12px}
+.lib .sec ul,.lib .sec ol{max-width:72ch;padding-left:22px;margin:0 0 14px}
+.lib .sec li{margin:0 0 7px}
+.lib a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
+.lk{margin:0 0 8px;font:600 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.lt{margin:0 0 14px;font:900 clamp(27px,4.2vw,40px)/1 var(--disp);font-stretch:78%;letter-spacing:-.02em;text-transform:uppercase;color:var(--ink)}
+.lib h3{margin:24px 0 8px;font:800 19px/1.25 var(--sans);color:var(--ink)}
+.lw p{font-size:18px!important;line-height:1.7!important}
+.sig{font:700 16px var(--mono)!important;margin-top:16px!important}
+.la{background:var(--pk);color:#18181b}
+.la .lt,.la p,.la li,.la a{color:#18181b!important}
+[data-theme=dark] .la{background:var(--card);border-color:var(--clay)}
+[data-theme=dark] .la .lt,[data-theme=dark] .la p,[data-theme=dark] .la li,[data-theme=dark] .la a{color:var(--ink)!important}
+.truths{list-style:none;padding:0!important}
+.truths li{position:relative;padding:12px 0 12px 46px!important;margin:0!important;border-top:1px solid rgba(24,24,27,.18)}
+.truths li:first-child{border-top:0}
+.truths li::before{content:"!";position:absolute;left:0;top:12px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;
+ background:var(--clay);color:#fff;font:800 17px var(--mono);border:1px solid #18181b}
+.src{font-size:13.5px!important;color:var(--ink2)!important;margin-top:8px!important}
+#path{--acc:var(--g);--ic:"→"}#toc{--acc:var(--y);--ic:"≡"}#people{--acc:var(--b);--ic:"@"}#india{--acc:var(--o);--ic:"₹"}
+#books{--acc:var(--l);--ic:"B"}#stories{--acc:var(--pk);--ic:"★"}
+#toc .sh{flex-wrap:wrap;gap:10px}
+.steps{list-style:none;padding:0!important;counter-reset:st}
+.steps li{position:relative;padding:12px 0 12px 54px!important;margin:0!important;border-top:1px solid var(--rule);counter-increment:st}
+.steps li:first-child{border-top:0}
+.steps li::before{content:counter(st);position:absolute;left:0;top:12px;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;
+ background:var(--g);color:#18181b;font:800 17px var(--mono);border:1px solid var(--rule2);box-shadow:var(--sh2)}
+.steps .when{display:block;font:600 13px var(--mono);color:var(--ink2);letter-spacing:.03em;margin-bottom:2px}
+.steps b{display:block}
+.lprog{flex:none;font:700 14px var(--mono);color:var(--ink2);border:1px solid var(--rule2);border-radius:999px;padding:4px 12px;background:var(--paper);white-space:nowrap}
+.toc{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;max-width:none!important}
+.toc li{margin:0!important}
+.toc a{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--rule2);border-radius:12px;background:var(--paper);
+ box-shadow:var(--sh2);text-decoration:none;font:600 15.5px/1.3 var(--sans);color:var(--ink);height:100%}
+.toc a:hover{background:var(--paper2)}
+.toc .n{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:var(--y);color:#18181b;font:800 15px var(--mono);border:1px solid var(--rule2)}
+.toc .ok{margin-left:auto;font-style:normal;font-weight:800;color:var(--up);visibility:hidden}
+.toc li.lr-on .ok{visibility:visible}
+.toc li.lr-on .n{background:var(--g)}
+.ch{scroll-margin-top:12px}
+.ch.big{border-width:2px}
+.key{margin:18px 0 6px;padding:14px 16px;background:var(--y);color:#18181b;border:1px solid var(--rule2);border-radius:12px;box-shadow:var(--sh2);
+ font:500 16px/1.55 var(--sans);max-width:72ch}
+.key b{display:block;font:700 13px var(--mono);letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+.chx{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.done{border:1px solid var(--rule2);border-radius:999px;background:var(--card);box-shadow:var(--sh2);padding:9px 16px;font:700 15px var(--sans);color:var(--ink);cursor:pointer}
+.done.on{background:var(--g);color:#18181b}
+.nxt{font:600 15px var(--sans)}
+.fig{margin:14px 0 16px;padding:12px;border:1px solid var(--rule2);border-radius:14px;background:var(--paper);max-width:420px}
+.fig.wide{max-width:720px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{margin-top:8px;font-size:14px;color:var(--ink2)}
+.fig .wk{stroke:var(--ink);stroke-width:2.5}
+.fig .cu{fill:var(--up);stroke:var(--ink);stroke-width:1.5}
+.fig .cd{fill:var(--dn);stroke:var(--ink);stroke-width:1.5}
+.fig .lb text{font:500 13px var(--mono);fill:var(--ink2)}
+.fig .cap text{font:600 13px var(--sans);fill:var(--ink2)}
+.fig.wide .cap text{font-size:18px}
+.fig .pv{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 5}
+.fig .pr{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.fig .bo{fill:none;stroke:var(--up);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.fig .vb rect{fill:var(--paper2);stroke:var(--rule2);stroke-width:1}
+.fig .vbo rect{fill:var(--up);stroke:var(--rule2);stroke-width:1}
+.fig .ax{stroke:var(--rule2);stroke-width:1}
+.formula{margin:12px 0 16px;padding:14px 16px;border:1px solid var(--rule2);border-radius:12px;background:var(--paper2);font:700 16.5px/1.5 var(--mono);
+ color:var(--ink);max-width:72ch}
+.ltab{border-collapse:collapse;margin:8px 0 16px;width:100%;max-width:460px;font-size:15.5px}
+.ltab td,.ltab th{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:left}
+.ltab th{font:600 13px var(--mono);color:var(--ink2)}
+.ltab td:last-child{font-family:var(--mono);text-align:right}
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:6px}
+.pc{padding:14px 16px;border:1px solid var(--rule2);border-radius:14px;background:var(--paper);box-shadow:var(--sh2)}
+.lib .pc h3{margin:0 0 6px;font:800 19px/1.2 var(--sans)}
+.pc h3 span{display:block;font:500 13px var(--mono);color:var(--ink2);margin-top:2px}
+.lib .pc p{font-size:15.5px}
+.lnks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0!important}
+.lnks a{padding:5px 11px;border:1px solid var(--rule2);border-radius:999px;background:var(--card);font:600 14px var(--sans);text-decoration:none;color:var(--ink)}
+.lnks a:hover{background:var(--y);color:#18181b}
+.bh{margin-top:18px!important}
+.bks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.bk{padding:13px 15px;border:1px solid var(--rule2);border-radius:12px;background:var(--paper)}
+.bk>b{display:block;font:800 16.5px/1.3 var(--sans)}
+.bk>span{display:block;margin:3px 0 6px;font:500 13px var(--mono);color:var(--ink2)}
+.lib .bk p{font-size:15px;margin:0}
+.sts{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.st{padding:14px 16px;border:1px solid var(--rule2);border-radius:14px;background:var(--paper);box-shadow:var(--sh2)}
+.lib .st h3{margin:0 0 6px}
+.lib .st p{font-size:15.5px}
+.ls{padding-top:8px;border-top:1px dashed var(--rule)}
+.tight li{margin-bottom:4px!important}
+@media (max-width:600px){.lib .sec p,.lib .sec li{font-size:16px}.lw p{font-size:17px!important}.toc{grid-template-columns:1fr}}
+</style>
+<style id="sd-login-css">
+.lg-wrap{display:none}
+html.lg-on{overflow:hidden}
+html.lg-on .lg-wrap{display:flex}
+.lg-wrap{position:fixed;inset:0;z-index:2147483600;align-items:flex-start;justify-content:center;padding:6vh 18px 30px;overflow-y:auto;
+ background:var(--paper,var(--page,#f4f0e8))}
+.lg-card{width:100%;max-width:430px;margin:auto 0;padding:28px 26px 22px;background:var(--card,var(--surface,#fffdf8));color:var(--ink,#18181b);
+ border:var(--bw,1px) solid var(--rule2,var(--border,#18181b));border-radius:18px;box-shadow:var(--sh,3px 3px 0 #18181b);font-family:var(--sans,system-ui)}
+.lg-brand{margin:0 0 18px;font:900 30px/1 var(--disp,system-ui);font-stretch:75%;letter-spacing:-.03em;text-transform:uppercase;word-spacing:.12em}
+.lg-brand span{display:inline-block;margin-left:6px;padding:0 5px;background:var(--y,#fff0b5);color:#18181b;border:1px solid var(--rule2,var(--border,#18181b));box-shadow:var(--sh2,1px 1px 0 #18181b)}
+.lg-card h2{margin:0 0 6px;font:800 22px/1.25 var(--sans,system-ui)}
+.lg-sub{margin:0 0 18px;color:var(--ink2,#55555c);font-size:15.5px;line-height:1.5}
+.lg-g{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:50px;border:1px solid var(--rule2,var(--border,#18181b));border-radius:12px;
+ background:#fff;color:#18181b;font:700 16.5px var(--sans,system-ui);cursor:pointer;box-shadow:var(--sh2,1px 1px 0 #18181b)}
+.lg-g svg{width:20px;height:20px}
+.lg-or{display:flex;align-items:center;gap:10px;margin:18px 0 14px;color:var(--ink2,#55555c);font:600 13px var(--sans,system-ui)}
+.lg-or::before,.lg-or::after{content:"";flex:1;height:1px;background:var(--line,#d9d3c7)}
+.lg-card label{display:block;margin:0 0 6px;font:600 14px var(--sans,system-ui)}
+.lg-card input{width:100%;height:48px;margin:0 0 12px;padding:0 14px;border:1px solid var(--rule2,var(--border,#18181b));border-radius:12px;
+ background:var(--paper2,var(--page,#f4f0e8));color:var(--ink,#18181b);font:500 17px var(--sans,system-ui)}
+.lg-card input:focus,.lg-card button:focus-visible{outline:2px solid var(--ink,#18181b);outline-offset:1px}
+.lg-go{width:100%;height:50px;border:1px solid var(--rule2,var(--border,#18181b));border-radius:12px;background:var(--y,#fff0b5);color:#18181b;
+ font:800 17px var(--sans,system-ui);cursor:pointer;box-shadow:var(--sh2,1px 1px 0 #18181b)}
+.lg-go:disabled,.lg-g:disabled{opacity:.6;cursor:wait}
+.lg-row{display:flex;justify-content:space-between;gap:10px;margin:12px 0 0;flex-wrap:wrap}
+.lg-link{background:none;border:0;padding:6px 0;color:var(--ink,#18181b);font:600 14.5px var(--sans,system-ui);text-decoration:underline;cursor:pointer}
+.lg-tabs{display:flex;gap:6px;margin:0 0 14px;padding:4px;border:1px solid var(--rule2,var(--border,#18181b));border-radius:12px}
+.lg-tabs button{flex:1;height:38px;border:0;border-radius:9px;background:none;color:var(--ink,#18181b);font:700 14.5px var(--sans,system-ui);cursor:pointer}
+.lg-tabs button[aria-pressed=true]{background:var(--y,#fff0b5);color:#18181b}
+.lg-ver{margin:0 0 14px;font-size:15.5px;line-height:1.5}
+.lg-msg{min-height:22px;margin:12px 0 0;font:600 14.5px/1.45 var(--sans,system-ui);color:#b42318}
+.lg-msg.ok{color:#1d7a4d}
+.lg-fine{margin:14px 0 0;color:var(--ink2,#55555c);font-size:13px;line-height:1.5}
+.lg-card [hidden]{display:none!important}
+.lg-card,.lg-card *{box-sizing:border-box}
+.lg-gbox{display:flex;justify-content:center;min-height:44px}
+.lg-chrome{display:flex;align-items:center;justify-content:center;height:44px;margin:0 0 14px;border:var(--bw,1px) solid var(--rule2,#18181b);border-radius:12px;background:var(--y,#fff0b5);color:#18181b;font:700 15px var(--sans,system-ui);text-decoration:none}
+.lg-chrome.soft{height:38px;background:transparent;font-size:14px;font-weight:600}
+.lg-hint{margin:10px 0 14px;color:var(--ink2,#55555c);font:500 13.5px/1.45 var(--sans,system-ui)}
+.lg-plan{font-weight:600}
+.lg-me{margin:18px 0 0;text-align:center;color:var(--ink2,#55555c);font:500 13.5px var(--sans,system-ui)}
+.lg-me button{background:none;border:0;padding:4px;color:var(--ink,#18181b);font:600 13.5px var(--sans,system-ui);text-decoration:underline;cursor:pointer}
+</style><script>try{if(!localStorage.getItem("sd-auth"))document.documentElement.classList.add("lg-on");}catch(e){}</script>
+</head>
+<body>
+<aside class="side" aria-label="Menu"><a class="side-brand" href="./">Sector Desk<span>India</span></a><p class="side-h">Pages</p><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Sectors</a><a href="swing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>Swing</a><a href="funda.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Fundamentals</a><a href="journal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg>Trade journal</a><a href="library.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5h4v15M10 20V4h4v16"/><path d="M15.5 6.2l3.9-1 3 13.6-3.9 1z"/><path d="M3 20h18"/></svg>Trading library</a><p class="side-h">On this page</p><div class="sub"><a href="#first">Read this first</a><a href="#path">Your path</a><a href="#toc">The 10 chapters</a><a href="#ch4">VCP and breakouts</a><a href="#people">Traders to follow</a><a href="#india">Traders from India</a><a href="#books">Books</a><a href="#stories">Stories</a></div><p class="side-h">My tools</p><div class="sub"><a href="./#find">Find a stock</a><a href="./#watch">My watchlist</a><a href="./#holdings">My holdings</a><a href="./#possize">Position size</a></div></aside><script>(function(){
+function init(){
+  var side=document.querySelector(".side"); if(!side) return;
+  var tabLinks=[].slice.call(side.querySelectorAll("[data-tab]"));
+  function mark(){var on=document.querySelector(".tabs button.on");tabLinks.forEach(function(a){a.classList.toggle("on",!!on&&on.getAttribute("data-t")===a.getAttribute("data-tab"));});}
+  side.addEventListener("click",function(ev){var b=ev.target.closest("[data-click],[data-tab]");if(!b)return;ev.preventDefault();
+    if(b.hasAttribute("data-click")){var t=document.getElementById(b.getAttribute("data-click"));if(t)t.click();return;}
+    var tb=document.querySelector('.tabs [data-t="'+b.getAttribute("data-tab")+'"]');
+    if(tb){tb.click();var tabs=document.querySelector(".tabs");if(tabs)tabs.scrollIntoView({behavior:"smooth",block:"start"});}mark();});
+  if(tabLinks.length){document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".tabs button"))setTimeout(mark,0);});mark();}
+  // highlight the section you are reading
+  var links=[].slice.call(side.querySelectorAll('.sub a[href^="#"]')), secs=links.map(function(a){return document.getElementById(a.getAttribute("href").slice(1));});
+  function spy(){var th=window.innerHeight*0.3,bi=-1,bt=-1e9;
+    secs.forEach(function(s,i){if(!s||!s.getClientRects().length)return;var r=s.getBoundingClientRect();if(r.top<=th&&r.top>bt){bt=r.top;bi=i;}});
+    links.forEach(function(a,i){a.classList.toggle("on",i===bi);});}
+  var q=0; if(links.length){window.addEventListener("scroll",function(){if(!q)q=requestAnimationFrame(function(){q=0;spy();});},{passive:true});spy();}
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();</script>
+<div class="page">
+<header class="mast">
+  <div class="mast-l"><p class="eyebrow"><i class="live"></i>Free · for beginners · 10 chapters</p><h1>Trading <span class="cty">Library</span></h1></div>
+  <div class="mast-r">
+    <div class="ctl1"><nav class="segs" aria-label="Pages"><a class="seg" href="./">Sectors</a><a class="seg" href="swing.html">Swing</a><a class="seg" href="funda.html">Fundamentals</a><a class="seg" href="./#possize">Position size</a><a class="seg" href="journal.html">Journal</a><span class="seg on" aria-current="page">Library</span></nav></div>
+    <div class="ctl2"><button type="button" class="tog" id="theme">☾ Dark</button></div>
+  </div>
+</header>
+<main class="lib">
+<section class="sec lw" id="welcome">
+<p class="lk">A letter for you</p>
+<h2 class="lt">Welcome, new trader</h2>
+<p>Hello, and welcome, whoever you are and wherever you are reading this from.</p>
+<p>If you are here, you have decided to learn the stock market properly. That already puts you ahead of most people, who walk in chasing a tip.</p>
+<p>Trading is one of the few skills where nobody cares about your degree, your city or your English. The chart looks the same to a student in Patna and a fund manager in Mumbai. What matters is how well you prepare, how small you keep your losses and how patient you can be.</p>
+<p>It will not be fast. Your first year is for learning, not earning. Protect your capital, keep your positions small, and let your skill grow before your money does. Every great trader in this library lost money at the start. They did not quit. They studied, cut their losses and kept going.</p>
+<p>This library is the guide we wish we had on day one: ten chapters, in the order you should learn them, with the best free teachers in the world. Read one chapter at a time. Open charts and practise. Then come back for the next one.</p>
+<p>Let's begin.</p>
+<p class="sig">Sector Desk India</p>
+</section>
+
+<section class="sec la" id="first">
+<h2 class="lt">Read this before anything else</h2>
+<ul class="truths">
+<li><b>Nobody can make you profitable.</b> Not a course, not a mentor, not a Telegram group. Only your own hours of study, screen time and discipline can.</li>
+<li><b>Buying a course will not make you profitable.</b> The best traders in the world teach for free on YouTube, X and their blogs. Everything you need is free, and every source in this library is free.</li>
+<li><b>Don't fall for anyone.</b> Screenshots of huge profits, "guaranteed returns" and "100% accurate calls" are red flags. Real traders talk about risk first and profit later.</li>
+<li><b>Stay away from options (F&amp;O) as a beginner.</b> SEBI's own studies found that 9 out of 10 individual F&amp;O traders lose money: 91% of them lost money in 2024-25. Learn to trade stocks first.</li>
+<li><b>Don't chase quick returns.</b> A good first year is one where you survive with a small loss or a small gain and a lot of learning. Big money comes from a skill that compounds, not from one lucky trade.</li>
+</ul>
+<p class="src">Source: SEBI study of individual traders in equity derivatives, July 2025, summarised by <a href="https://www.nism.ac.in/?p=40677" target="_blank" rel="noopener">NISM</a>.</p>
+</section>
+
+<section class="sec" id="path">
+<div class="sh"><h2>Your step-by-step path</h2></div>
+<p class="desc">Follow these steps in order. Don't skip ahead to real money.</p>
+<ol class="steps">
+<li><span class="when">Weeks 1–2</span><b>Learn to read a chart.</b> Read chapters 1 to 3. Open a free TradingView account and look at 100 charts of stocks that went up a lot. Notice where they started.</li>
+<li><span class="when">Weeks 3–4</span><b>Learn one setup.</b> Read chapter 4 (VCP and breakouts) and Qullamaggie's free write-up on <a href="https://qullamaggie.com" target="_blank" rel="noopener">qullamaggie.com</a>. Start a "model book": save the chart of every big winner just before it moved.</li>
+<li><span class="when">Month 2</span><b>Learn to protect money.</b> Read chapters 5 to 8: entries, position size, stop losses and selling. Run every idea through our <a href="./#possize">Position size</a> calculator.</li>
+<li><span class="when">Months 2–3</span><b>Paper trade.</b> Pick trades on paper with an entry, a stop and a reason. Write each one in the <a href="journal.html">Trade journal</a> with a chart photo.</li>
+<li><span class="when">Month 3</span><b>Learn when not to trade.</b> Read chapter 9 on the market environment. Check our Swing page every day and see how the market's mood changes.</li>
+<li><span class="when">Month 4</span><b>Trade real money, very small.</b> Risk only 0.25% to 0.5% of your capital on each trade. The goal is practice, not profit.</li>
+<li><span class="when">Every weekend</span><b>Review your journal.</b> Find your biggest mistake of the week and fix only that one. Read chapter 10.</li>
+<li><span class="when">After 6–12 months</span><b>Grow slowly.</b> Increase your size only when your journal shows steady results over many trades, not after one good week.</li>
+</ol>
+</section>
+
+<section class="sec" id="toc">
+<div class="sh"><h2>The 10 chapters</h2><span class="lprog" id="lprog"></span></div>
+<ol class="toc">
+<li><a href="#ch1"><span class="n">1</span><span>What to learn, and what to skip</span><i class="ok" aria-hidden="true">✓</i></a></li>
+<li><a href="#ch2"><span class="n">2</span><span>Reading a chart: candles, support and resistance</span><i class="ok" aria-hidden="true">✓</i></a></li>
+<li><a href="#ch3"><span class="n">3</span><span>Volume and relative strength: finding the leaders</span><i class="ok" aria-hidden="true">✓</i></a></li>
+<li><a href="#ch4"><span class="n">4</span><span>VCP and breakouts: the big read</span><i class="ok" aria-hidden="true">✓</i></a></li>
+<li><a href="#ch5"><span class="n">5</span><span>Entries: when exactly to buy</span><i class="ok" aria-hidden="true">✓</i></a></li>
+<li><a href="#ch6"><span class="n">6</span><span>Position sizing: how much to buy</span><i class="ok" aria-hidden="true">✓</i></a></li>
+<li><a href="#ch7"><span class="n">7</span><span>Risk management: the job that keeps you alive</span><i class="ok" aria-hidden="true">✓</i></a></li>
+<li><a href="#ch8"><span class="n">8</span><span>Profit booking: how to sell</span><i class="ok" aria-hidden="true">✓</i></a></li>
+<li><a href="#ch9"><span class="n">9</span><span>Market environment and situational awareness</span><i class="ok" aria-hidden="true">✓</i></a></li>
+<li><a href="#ch10"><span class="n">10</span><span>Psychology, routine and your journal</span><i class="ok" aria-hidden="true">✓</i></a></li>
+</ol>
+<p class="desc">Also in the library: <a href="#people">Traders to follow</a> · <a href="#india">Traders from India</a> · <a href="#books">Books</a> · <a href="#stories">Stories to keep you going</a></p>
+</section>
+
+<!-- ================= CHAPTER 1 ================= -->
+<section class="sec ch" id="ch1">
+<p class="lk">Chapter 1 · 6 min read</p>
+<h2 class="lt">What to learn, and what to skip</h2>
+<p>There is more information about the market than anyone can read in ten lifetimes. Most of it will not help you. A beginner's first job is to choose what to study.</p>
+<h3>The style this library teaches</h3>
+<p>This library teaches <b>momentum swing trading in stocks</b>: buy strong stocks in strong sectors when the market is healthy, hold them for days to weeks, and cut the losers quickly. It is the style used by William O'Neil, Mark Minervini, Kristjan Kullamägi (Qullamaggie) and Pradeep Bonde, and by the winners of the US Investing Championship you will meet later.</p>
+<p>It suits beginners because the rules are clear, you only need closing data and a few minutes in the morning, and your risk is always known before you buy.</p>
+<h3>Learn these, in this order</h3>
+<ol class="tight">
+<li>Candles, trend, support and resistance (chapter 2)</li>
+<li>Volume and relative strength (chapter 3)</li>
+<li>One setup, learned deeply: the VCP or breakout (chapter 4)</li>
+<li>Entries and stop losses (chapter 5)</li>
+<li>Position sizing (chapter 6) and risk management (chapter 7)</li>
+<li>Selling and profit booking (chapter 8)</li>
+<li>Reading the market environment (chapter 9)</li>
+<li>Psychology, routine and journaling (chapter 10)</li>
+</ol>
+<h3>Skip these, at least for now</h3>
+<ul>
+<li><b>Options and futures.</b> Leverage turns small mistakes into big losses. Come back to them, if ever, after a year of steady results in stocks.</li>
+<li><b>Elliott Waves.</b> Wave counts are subjective: two experts can count the same chart differently, and counts are often redrawn after the move has happened. They don't give you a clear entry, stop and size. Spend that time on price, volume and risk instead.</li>
+<li><b>A chart full of indicators.</b> The best traders mostly look at price, volume and two or three moving averages. Ten indicators give you ten opinions and no decision.</li>
+<li><b>Tips, "operator" stocks and Telegram calls.</b> If you don't know why you bought, you won't know when to sell.</li>
+<li><b>Intraday trading on day one.</b> It is the fastest game in the market, with the most costs and the least time to think. Learn on the daily chart first.</li>
+</ul>
+<div class="key"><b>Key takeaway</b> Learn one style and one setup properly. Depth beats variety.</div>
+<button type="button" class="done" data-ch="ch1">Mark chapter 1 as read</button>
+</section>
+
+<!-- ================= CHAPTER 2 ================= -->
+<section class="sec ch" id="ch2">
+<p class="lk">Chapter 2 · 9 min read</p>
+<h2 class="lt">Reading a chart: candles, support and resistance</h2>
+<h3>The candlestick</h3>
+<p>Each candle shows one day: where the price opened, the highest and lowest prices of the day, and where it closed. The thick part is the <b>body</b> (open to close). The thin lines are the <b>wicks</b> (the high and the low).</p>
+<figure class="fig">
+<svg viewBox="0 0 360 210" role="img" aria-label="Two candles: a green up candle and a red down candle, with the high, close, open and low marked">
+<line x1="90" y1="20" x2="90" y2="190" class="wk"/><rect x="66" y="55" width="48" height="95" rx="3" class="cu"/>
+<line x1="250" y1="20" x2="250" y2="190" class="wk"/><rect x="226" y="45" width="48" height="110" rx="3" class="cd"/>
+<g class="lb"><text x="122" y="24">High</text><text x="122" y="60">Close</text><text x="122" y="152">Open</text><text x="122" y="192">Low</text>
+<text x="282" y="24">High</text><text x="282" y="50">Open</text><text x="282" y="160">Close</text><text x="282" y="192">Low</text></g>
+<g class="cap"><text x="90" y="206" text-anchor="middle">Up day</text><text x="250" y="206" text-anchor="middle">Down day</text></g>
+</svg>
+<figcaption>Green: closed higher than it opened. Red: closed lower.</figcaption>
+</figure>
+<p>Don't memorise fifty candle patterns. Ask two questions about every candle:</p>
+<ul>
+<li><b>Where did it close in its range?</b> A close near the high means buyers won the day. A close near the low means sellers won.</li>
+<li><b>How much volume was behind it?</b> A wide green candle on heavy volume is demand. A long upper wick on heavy volume near an old high is supply.</li>
+</ul>
+<h3>Trend: higher highs and higher lows</h3>
+<p>A stock is in an uptrend when each high is above the last high and each low is above the last low. Stan Weinstein described four stages every stock goes through:</p>
+<ol class="tight">
+<li><b>Stage 1, basing:</b> the stock goes sideways after a fall. Nobody is interested.</li>
+<li><b>Stage 2, advancing:</b> it breaks out and makes higher highs above rising moving averages. <b>This is the only stage we buy in.</b></li>
+<li><b>Stage 3, topping:</b> it swings wildly and stops making progress.</li>
+<li><b>Stage 4, declining:</b> lower highs and lower lows. Never buy here, however "cheap" it looks.</li>
+</ol>
+<h3>Moving averages</h3>
+<p>Use the 10, 20 and 50-day averages for swing trading and the 200-day for the big picture. A healthy leader trades above a rising 50-day and 200-day average, and its 10-day stays above its 20-day while it trends. Minervini's "Trend Template" turns this idea into a checklist, and you will find it in his books.</p>
+<h3>Support and resistance</h3>
+<ul>
+<li><b>Resistance</b> is a price where the stock turned down before. Sellers are waiting there.</li>
+<li><b>Support</b> is a price where the stock turned up before. Buyers are waiting there.</li>
+<li>Once resistance is clearly broken, it often becomes support.</li>
+<li>The most important resistance of all is the <b>52-week high</b>. A stock breaking out to new highs has no unhappy sellers above it.</li>
+</ul>
+<h3>Which timeframe</h3>
+<p>Make decisions on the daily chart. Check the weekly chart for the big picture: is the stock in stage 2 on the weekly too?</p>
+<div class="key"><b>Key takeaway</b> Buy stocks in stage 2 uptrends, above rising averages, near their highs. Leave falling stocks alone.</div>
+<button type="button" class="done" data-ch="ch2">Mark chapter 2 as read</button>
+</section>
+
+<!-- ================= CHAPTER 3 ================= -->
+<section class="sec ch" id="ch3">
+<p class="lk">Chapter 3 · 7 min read</p>
+<h2 class="lt">Volume and relative strength: finding the leaders</h2>
+<h3>Volume is the footprint of big money</h3>
+<p>Mutual funds and institutions can't hide their buying. When they buy, volume rises. Read volume like this:</p>
+<ul>
+<li><b>Breakout on high volume</b> (1.5 times the average or more): big buyers are stepping in. Good.</li>
+<li><b>Pullback on low volume:</b> sellers are not aggressive. Healthy.</li>
+<li><b>Volume drying up inside a base:</b> nobody wants to sell any more. The stock is getting ready.</li>
+<li><b>Big drop on huge volume:</b> institutions are leaving. Be careful.</li>
+</ul>
+<h3>Relative strength: who is stronger than the market</h3>
+<p>Relative strength (RS) compares a stock with the market. When the Nifty falls 5% and a stock falls only 1%, or goes up, someone is holding it tightly. Those stocks usually lead the next rally.</p>
+<p>On Sector Desk every stock has an <b>RS rating from 1 to 99</b>. Focus on stocks rated 80 and above.</p>
+<h3>Leaders move in groups</h3>
+<p>Big winners rarely move alone. When a theme is hot, several stocks in the same sector move together. Start with the strongest sectors (our <a href="./#top">Top 7 sectors</a>) and look for the best stocks inside them.</p>
+<h3>How to build a watchlist</h3>
+<ol class="tight">
+<li>Scan for the top gainers over 1 month, 3 months and 6 months. Clement Ang, whom you will meet later, uses a combined scan like this.</li>
+<li>Keep only liquid stocks (we use ₹10 crore or more traded a day) above their rising 50-day average.</li>
+<li>Prefer companies with fast-growing earnings and sales. That is the "C" and "A" of William O'Neil's CAN SLIM.</li>
+<li>Keep a short list of 20 to 40 names, and watch them every day for a setup.</li>
+</ol>
+<div class="key"><b>Key takeaway</b> Trade the strongest stocks in the strongest sectors. Volume tells you whether big money agrees.</div>
+<button type="button" class="done" data-ch="ch3">Mark chapter 3 as read</button>
+</section>
+
+<!-- ================= CHAPTER 4: VCP ================= -->
+<section class="sec ch big" id="ch4">
+<p class="lk">Chapter 4 · 15 min read · the most important chapter</p>
+<h2 class="lt">VCP and breakouts: the big read</h2>
+<p>If you learn only one setup, learn this one. Almost every big winner in history paused and got quiet before its biggest move. Learning to spot that quiet moment is the core skill of a swing trader.</p>
+<h3>What is a VCP?</h3>
+<p><b>VCP</b> stands for <b>Volatility Contraction Pattern</b>, a name made popular by Mark Minervini, two-time US Investing Champion. After a strong move up, the stock rests and moves sideways. Each pullback inside that rest is <b>smaller than the one before</b>, for example 25%, then 12%, then 6%. The lows get higher, the swings get tighter, and the volume dries up. Then the stock breaks above the top of the base, the <b>pivot</b>, on big volume.</p>
+<figure class="fig wide">
+<svg viewBox="0 0 640 334" role="img" aria-label="A volatility contraction pattern: a strong uptrend, three pullbacks of 25, 12 and 6 percent, volume drying up, then a breakout above the pivot on big volume">
+<line x1="170" y1="60" x2="610" y2="60" class="pv"/>
+<polyline class="pr" points="20,210 50,190 80,175 105,150 130,128 150,100 170,60 192,110 215,160 240,110 265,68 283,92 300,116 320,88 340,64 355,76 370,88 385,74 400,62 412,70 425,66 438,71 452,64 466,67 478,60"/>
+<polyline class="bo" points="478,60 495,38 520,30 548,18 575,14"/>
+<g class="cap"><text x="192" y="184">−25%</text><text x="280" y="140">−12%</text><text x="336" y="114">−6%</text>
+<text x="472" y="86">Pivot = buy point</text><text x="18" y="102">Strong</text><text x="18" y="124">prior trend</text>
+<text x="404" y="126">Tight, quiet</text></g>
+<g class="vb">
+<rect x="22" y="262" width="12" height="38"/><rect x="42" y="256" width="12" height="44"/><rect x="62" y="252" width="12" height="48"/><rect x="82" y="258" width="12" height="42"/><rect x="102" y="250" width="12" height="50"/><rect x="122" y="254" width="12" height="46"/><rect x="142" y="248" width="12" height="52"/><rect x="162" y="256" width="12" height="44"/>
+<rect x="182" y="254" width="12" height="46"/><rect x="202" y="258" width="12" height="42"/><rect x="222" y="266" width="12" height="34"/><rect x="242" y="268" width="12" height="32"/><rect x="262" y="270" width="12" height="30"/>
+<rect x="282" y="274" width="12" height="26"/><rect x="302" y="276" width="12" height="24"/><rect x="322" y="280" width="12" height="20"/><rect x="342" y="282" width="12" height="18"/><rect x="362" y="284" width="12" height="16"/>
+<rect x="382" y="287" width="12" height="13"/><rect x="402" y="289" width="12" height="11"/><rect x="422" y="290" width="12" height="10"/><rect x="442" y="291" width="12" height="9"/><rect x="462" y="290" width="12" height="10"/></g>
+<g class="vbo"><rect x="482" y="238" width="12" height="62"/><rect x="502" y="250" width="12" height="50"/><rect x="522" y="258" width="12" height="42"/><rect x="542" y="262" width="12" height="38"/></g>
+<line x1="16" y1="300" x2="624" y2="300" class="ax"/>
+<g class="cap"><text x="120" y="324">Volume dries up as the base gets tighter</text><text x="462" y="230">Breakout volume</text></g>
+</svg>
+<figcaption>A VCP in its simplest form. Each pullback is smaller, the lows get higher and volume fades. The buy point is the break above the pivot on rising volume.</figcaption>
+</figure>
+<h3>Why it works</h3>
+<p>Every pullback shakes out people who want to sell. The first one shakes out many, the next one fewer, and the last one almost nobody: that is why the swings and the volume shrink. When there are no sellers left, even a little buying moves the price up fast. The pattern is a picture of <b>supply drying up</b>.</p>
+<h3>The VCP checklist</h3>
+<ol class="tight">
+<li><b>A strong prior uptrend.</b> The stock is already in stage 2 and has moved up a lot (often 30% or more) before the base.</li>
+<li><b>Two to four contractions,</b> each one smaller than the last.</li>
+<li><b>Higher lows</b> on the right side of the base.</li>
+<li><b>Volume drying up</b> in the last, tightest part.</li>
+<li><b>Tight closes</b>: in the last days, closing prices are very close to each other.</li>
+<li><b>A clear pivot</b>: the high of the last tight area, where you will buy.</li>
+<li><b>A breakout on volume</b>, ideally 1.5 times the average or more.</li>
+<li><b>A healthy market and a strong sector</b> behind it (chapters 3 and 9).</li>
+</ol>
+<h3>Qullamaggie's breakout: the same family</h3>
+<p>Kristjan Kullamägi (Qullamaggie) made his fortune with three setups he calls timeless: <b>breakouts, episodic pivots and parabolic shorts</b>. His breakout is a close cousin of the VCP, even though he doesn't use that name:</p>
+<ul>
+<li>First, a big move: the stock is a leader that has already risen strongly in the last one to three months.</li>
+<li>Then an orderly pullback and sideways move with higher lows, the price "surfing" its rising 10 and 20-day averages, and the range getting tighter.</li>
+<li>Then the breakout, which he usually buys on the break of the opening range high on an intraday chart, with the stop at the low of the day.</li>
+</ul>
+<p>He explains all three setups himself, for free, on his website <a href="https://qullamaggie.com" target="_blank" rel="noopener">qullamaggie.com</a>. Read it slowly, then read it again. Hundreds of his old live streams, where he goes through charts one by one, are on his YouTube channel <a href="https://www.youtube.com/qullamaggie" target="_blank" rel="noopener">youtube.com/qullamaggie</a>.</p>
+<h3>Where to study the VCP</h3>
+<ul>
+<li><b>Mark Minervini's books:</b> <i>Trade Like a Stock Market Wizard</i> explains the VCP and stage analysis. <i>Think &amp; Trade Like a Champion</i> adds entries, stops and selling.</li>
+<li><b>Qullamaggie's website and streams</b> (above) for breakouts on real charts.</li>
+<li><b>TraderLion on YouTube:</b> free interviews and chart reviews with Minervini-style traders. Search "TraderLion VCP".</li>
+<li><b>Manas Arora on X</b> for VCPs in Indian stocks, shared as he trades them.</li>
+<li><b>Your own model book:</b> collect 50 charts of big Indian winners. Mark the base and the pivot on each. This teaches more than any video.</li>
+</ul>
+<h3>Trading VCPs in the Indian market</h3>
+<ul>
+<li><b>Liquidity first.</b> Trade stocks with ₹10 crore or more traded a day, so you can get in and out at a fair price.</li>
+<li><b>Check the circuit limit.</b> A stock with a 5% band can get stuck at its lower circuit and you may not be able to sell. Sector Desk shows a "Ckt" badge next to every stock; for breakouts, prefer 20% band or F&amp;O stocks.</li>
+<li><b>Avoid trade-to-trade (BE series) and SME stocks</b> while you learn: wider spreads, fewer buyers and different rules.</li>
+<li><b>Know the results date.</b> A breakout one day before quarterly results is a gamble on the numbers.</li>
+<li><b>Set realistic targets.</b> Many good Indian swings run 20% to 40% rather than the multi-fold moves you see in US examples, so book partial profits along the way (chapter 8).</li>
+</ul>
+<h3>Mistakes beginners make with VCPs</h3>
+<ul>
+<li>Buying a wide, loose base and calling it a VCP. If the swings are not getting smaller, it is not one.</li>
+<li>Buying long after the breakout, when the stock is already far above the pivot.</li>
+<li>Buying breakouts when the market is falling: most of them fail.</li>
+<li>Buying without a stop, then "giving it room" while the loss grows.</li>
+</ul>
+<div class="key"><b>Key takeaway</b> Look for strong stocks that go quiet: smaller swings, higher lows, less volume. Buy the break of the pivot, with a stop just below the tight area.</div>
+<button type="button" class="done" data-ch="ch4">Mark chapter 4 as read</button>
+</section>
+
+<!-- ================= CHAPTER 5 ================= -->
+<section class="sec ch" id="ch5">
+<p class="lk">Chapter 5 · 7 min read</p>
+<h2 class="lt">Entries: when exactly to buy</h2>
+<h3>Plan before 9:15</h3>
+<p>Every trade is decided the evening before, not in the excitement of the open. For each stock on your list, write down three numbers: the <b>entry price</b> (just above the pivot), the <b>stop loss</b>, and the <b>quantity</b> (chapter 6). Then set alerts and wait.</p>
+<h3>Four common entries</h3>
+<ul>
+<li><b>Pivot breakout:</b> buy when the price trades above the top of the tight area, ideally with volume picking up.</li>
+<li><b>Opening range high:</b> wait for the first 5, 15 or 60 minutes, then buy when the price breaks above that range's high. Qullamaggie uses this to avoid weak opens.</li>
+<li><b>Pullback to a rising average:</b> in a strong trend, buy a quiet dip to the 10 or 20-day average that holds. Martin Luk, the 2025 US Investing Champion, is known for tight pullback entries like this.</li>
+<li><b>Episodic pivot:</b> a stock gaps up 10% or more on big news or results with very heavy volume, and keeps going. Pradeep Bonde and Qullamaggie both trade these. Learn breakouts first.</li>
+</ul>
+<h3>Where to put the stop</h3>
+<ul>
+<li>Below the low of the day you bought, or below the low of the last tight area.</li>
+<li>The stop goes where your idea is proven wrong, not where the loss "feels okay".</li>
+<li>If the logical stop is too far away (more than about 7% to 8% below your entry), the trade is too risky. Skip it, or wait for a tighter entry.</li>
+</ul>
+<h3>Don't chase</h3>
+<p>If the stock is already more than 3% to 5% above the pivot when you see it, let it go. Another setup always comes. Chasing gives you a bigger stop, a smaller position and a worse trade.</p>
+<div class="key"><b>Key takeaway</b> Entry, stop and size are decided before the market opens. If you missed it, you missed it.</div>
+<button type="button" class="done" data-ch="ch5">Mark chapter 5 as read</button>
+</section>
+
+<!-- ================= CHAPTER 6 ================= -->
+<section class="sec ch" id="ch6">
+<p class="lk">Chapter 6 · 6 min read</p>
+<h2 class="lt">Position sizing: how much to buy</h2>
+<p>Position sizing is the most important skill nobody teaches beginners. You don't decide how many shares to buy. <b>You decide how much money you are willing to lose,</b> and the number of shares follows from that.</p>
+<div class="formula">Shares = (Capital × Risk %) ÷ (Entry price − Stop loss)</div>
+<h3>A worked example</h3>
+<table class="ltab">
+<tr><td>Capital</td><td>₹5,00,000</td></tr>
+<tr><td>Risk per trade (0.5%)</td><td>₹2,500</td></tr>
+<tr><td>Entry price</td><td>₹500</td></tr>
+<tr><td>Stop loss</td><td>₹480</td></tr>
+<tr><td>Risk per share</td><td>₹20</td></tr>
+<tr><td><b>Shares to buy</b></td><td><b>2,500 ÷ 20 = 125</b></td></tr>
+<tr><td>Money in the trade</td><td>₹62,500 (12.5% of capital)</td></tr>
+</table>
+<p>If the stop is hit, you lose ₹2,500, which is 0.5% of your capital. You can be wrong 20 times in a row and still have 90% of your money.</p>
+<p>Now see what a tighter stop does. With the stop at ₹490, the risk per share is ₹10, so you can buy 250 shares for the same ₹2,500 risk. If the stock then rises 20%, you make twice as much. This is why champions like Martin Luk work so hard on tight entries: he is reported to risk about half a percent of his account on each trade and uses very tight stops.</p>
+<h3>Rules for beginners</h3>
+<ul>
+<li>Risk <b>0.25% to 0.5%</b> of your capital per trade while you learn. Never more than 1%.</li>
+<li>Don't put more than about <b>20% to 25%</b> of your capital in one stock.</li>
+<li>Use our <a href="./#possize">Position size calculator</a> for every trade. It does this sum for you.</li>
+</ul>
+<div class="key"><b>Key takeaway</b> Decide the rupee loss first. The quantity comes from the stop, not from your feelings.</div>
+<button type="button" class="done" data-ch="ch6">Mark chapter 6 as read</button>
+</section>
+
+<!-- ================= CHAPTER 7 ================= -->
+<section class="sec ch" id="ch7">
+<p class="lk">Chapter 7 · 8 min read</p>
+<h2 class="lt">Risk management: the job that keeps you alive</h2>
+<p>Every great trader says the same thing in different words: <b>you are a risk manager first and a trader second.</b> You can't control whether a trade works. You can always control how much it costs you when it doesn't.</p>
+<h3>Why small losses matter so much</h3>
+<table class="ltab">
+<tr><th>If you lose</th><th>You need this to get back</th></tr>
+<tr><td>5%</td><td>+5.3%</td></tr>
+<tr><td>10%</td><td>+11.1%</td></tr>
+<tr><td>20%</td><td>+25%</td></tr>
+<tr><td>30%</td><td>+42.9%</td></tr>
+<tr><td>50%</td><td>+100%</td></tr>
+</table>
+<p>A 50% loss needs a 100% gain just to break even. That is why you cut losses while they are small.</p>
+<h3>You don't need to be right often</h3>
+<p>In 2025, Martin Luk set the US Investing Championship record with +969.8%, and he is reported to have lost 731 of his 940 trades that year. His losers were small and his winners were big. Win rate matters far less than the size of your wins compared with your losses.</p>
+<h3>The rules</h3>
+<ul>
+<li><b>Every trade has a stop loss,</b> decided before you buy. Put it in the system.</li>
+<li><b>Never move a stop down.</b> You may move it up as the trade works.</li>
+<li><b>Never average down</b> a losing trade. Add only to winners.</li>
+<li><b>Watch your total open risk.</b> Add up what you lose if every stop is hit. Keep it under 2% to 3% of your capital. Our journal shows this as "portfolio heat".</li>
+<li><b>Trade smaller after losses.</b> After three losers in a row, halve your size. If your account falls 10% from its peak, stop and review your journal before the next trade.</li>
+<li><b>No borrowed money</b> (margin or MTF) while you are learning.</li>
+</ul>
+<p>Clement Ang learned an order of priorities from the classic book <i>Trader Vic</i>: first protect your capital, then become consistently profitable, and only then chase big returns. Follow the same order.</p>
+<div class="key"><b>Key takeaway</b> Small losses are the cost of doing business. Big losses end careers.</div>
+<button type="button" class="done" data-ch="ch7">Mark chapter 7 as read</button>
+</section>
+
+<!-- ================= CHAPTER 8 ================= -->
+<section class="sec ch" id="ch8">
+<p class="lk">Chapter 8 · 6 min read</p>
+<h2 class="lt">Profit booking: how to sell</h2>
+<p>Buying is half the trade. Most beginners sell their winners too early and hold their losers too long. A selling plan, made before you buy, fixes both.</p>
+<h3>Qullamaggie's way, step by step</h3>
+<ol class="tight">
+<li>After the stock has moved up for <b>3 to 5 days</b>, sell <b>one-third to one-half</b> of the position.</li>
+<li>Move the stop on the rest to your <b>entry price</b>. Now the trade can't become a loss.</li>
+<li>Hold the rest and <b>trail it with the 10-day or 20-day moving average</b>: sell when the stock closes below it. Use the 10-day for fast movers and the 20-day for slower ones.</li>
+</ol>
+<p>This one method takes care of the two big feelings: the first partial sale satisfies the urge to "lock in", and the trailing average lets the best trades run for weeks.</p>
+<h3>Sell into strength when a stock goes vertical</h3>
+<p>When a stock is far above its 10-day average after many up days in a row, often on the biggest volume of the move, it is stretched. Selling more into that strength is smart, not greedy.</p>
+<h3>In the Indian market</h3>
+<p>Because many good swings here run 20% to 40%, it often pays to book a partial profit once the trade is up two to three times what you risked, and trail the rest.</p>
+<h3>Never let a good winner become a loss</h3>
+<p>Once a trade is up well (for example twice your risk), raise the stop at least to your entry price.</p>
+<div class="key"><b>Key takeaway</b> Sell part early, protect the rest at break-even, and let a moving average decide when the trend is over.</div>
+<button type="button" class="done" data-ch="ch8">Mark chapter 8 as read</button>
+</section>
+
+<!-- ================= CHAPTER 9 ================= -->
+<section class="sec ch" id="ch9">
+<p class="lk">Chapter 9 · 8 min read</p>
+<h2 class="lt">Market environment and situational awareness</h2>
+<p>Most stocks follow the market. The same setup that makes 30% in a healthy market fails three times in a row in a weak one. Knowing <b>what kind of market you are in</b> is half the game.</p>
+<h3>A simple daily checklist</h3>
+<ul>
+<li>Are the Nifty, the Midcap and the Smallcap indices above their rising 20 and 50-day averages?</li>
+<li><b>Breadth:</b> what share of stocks are above their 20 and 50-day averages? Rising is good; below 30% to 40% is weak.</li>
+<li>Are more stocks making <b>new 52-week highs</b> than new lows?</li>
+<li>Are <b>breakouts working</b>? If the last few breakouts reversed the next day, the market is telling you something.</li>
+<li>Are there clear <b>leading sectors</b>? When the same sectors stay on top week after week, money has a direction.</li>
+</ul>
+<h3>Situational awareness</h3>
+<p>Pradeep Bonde calls this situational awareness: always knowing which kind of market you are in and which setups are working in it, then adjusting how aggressive you are. In a strong market you trade more and bigger. In a choppy market you trade less and smaller. In a falling market you mostly wait.</p>
+<p>Sector Desk does this check for you every day. The <b>Situational awareness</b> card on the <a href="swing.html">Swing page</a> shows "Play big", "Play small" or "Sit out", along with breadth, money flow and the strongest sectors.</p>
+<h3>Cash is a position</h3>
+<p>You don't have to trade every day. Sitting in cash during a bad market is one of the most profitable decisions you can make, because it saves your capital and your confidence for the next good market.</p>
+<div class="key"><b>Key takeaway</b> Trade hard when the market is healthy, small when it is mixed, and not at all when it is falling.</div>
+<button type="button" class="done" data-ch="ch9">Mark chapter 9 as read</button>
+</section>
+
+<!-- ================= CHAPTER 10 ================= -->
+<section class="sec ch" id="ch10">
+<p class="lk">Chapter 10 · 7 min read</p>
+<h2 class="lt">Psychology, routine and your journal</h2>
+<p>Once you know the rules, trading becomes a test of character. Fear makes you sell too early. Greed makes you buy too late. After a loss, the urge to "win it back" makes you take bad trades. Every trader feels this. Good traders have a routine that keeps those feelings from deciding.</p>
+<h3>A simple daily routine</h3>
+<ol class="tight">
+<li><b>Evening:</b> check the market and the leading sectors, scan for setups, and update your watchlist with entry, stop and size.</li>
+<li><b>Morning:</b> set your alerts. No new ideas after the open.</li>
+<li><b>Market hours:</b> take only the planned trades. Place the stop at once.</li>
+<li><b>After the close:</b> write every trade in your journal with a chart photo of the entry, and later of the exit.</li>
+<li><b>Weekend:</b> review the week. Find one mistake and fix it.</li>
+</ol>
+<h3>Keep a journal and a model book</h3>
+<p>Your <a href="journal.html">Trade journal</a> shows what you actually do, not what you think you do: your win rate, your average win and loss, your best entry time and your most expensive mistakes. TraderLion's list of what top traders do includes building a "model book" of past winners, studied in detail. Do both.</p>
+<h3>Rules for your mind</h3>
+<ul>
+<li>Accept every loss as a business cost. If your stop was hit, the system worked.</li>
+<li>Never trade to win back a loss. After a bad day, close the app.</li>
+<li>Don't compare yourself with screenshots on social media.</li>
+<li>Sleep, exercise and a calm mind are part of your edge. Don't trade when you are upset.</li>
+<li>Read <i>Trading in the Zone</i> and <i>Best Loser Wins</i>. Read them again after your first big losing streak.</li>
+</ul>
+<div class="key"><b>Key takeaway</b> Your edge is a routine you follow on the days you don't feel like it.</div>
+<button type="button" class="done" data-ch="ch10">Mark chapter 10 as read</button>
+</section>
+
+<!-- ================= PEOPLE ================= -->
+<section class="sec" id="people">
+<div class="sh"><h2>Traders to follow</h2></div>
+<p class="desc">These traders teach most of what they know for free. Some of them also sell courses or services: you don't need those. Their free posts, videos and interviews are enough.</p>
+<div class="ppl">
+<article class="pc"><h3>Kristjan Kullamägi <span>Qullamaggie</span></h3>
+<p>Swedish swing trader who explains his three setups for free and streamed his trading for years. The clearest teacher of breakouts and episodic pivots.</p>
+<p class="lnks"><a href="https://x.com/Qullamaggie" target="_blank" rel="noopener">X @Qullamaggie</a><a href="https://www.youtube.com/qullamaggie" target="_blank" rel="noopener">YouTube</a><a href="https://qullamaggie.com" target="_blank" rel="noopener">qullamaggie.com</a></p></article>
+<article class="pc"><h3>Pradeep Bonde <span>Stockbee</span></h3>
+<p>Veteran trader, originally from India, and mentor to many top traders, Qullamaggie among them. Known for momentum bursts, episodic pivots and situational awareness. His blog is a free goldmine.</p>
+<p class="lnks"><a href="https://x.com/PradeepBonde" target="_blank" rel="noopener">X @PradeepBonde</a><a href="https://stockbee.blogspot.com" target="_blank" rel="noopener">Stockbee blog</a><a href="https://www.youtube.com/@Stockbeevideos" target="_blank" rel="noopener">YouTube</a></p></article>
+<article class="pc"><h3>Mark Minervini</h3>
+<p>Two-time US Investing Champion (1997 and 2021) and author of three bestselling books. Made the VCP famous. Learn his risk rules even if you never trade his setup.</p>
+<p class="lnks"><a href="https://x.com/markminervini" target="_blank" rel="noopener">X @markminervini</a><a href="https://www.youtube.com/results?search_query=Mark+Minervini+interview" target="_blank" rel="noopener">YouTube search</a></p></article>
+<article class="pc"><h3>William O'Neil</h3>
+<p>Founder of Investor's Business Daily and creator of CAN SLIM. His book <i>How to Make Money in Stocks</i> is where most of the traders on this page started.</p>
+<p class="lnks"><a href="https://www.investors.com" target="_blank" rel="noopener">investors.com</a><a href="https://www.youtube.com/results?search_query=William+O%27Neil+CAN+SLIM" target="_blank" rel="noopener">YouTube search</a></p></article>
+<article class="pc"><h3>Oliver Kell</h3>
+<p>Won the 2020 US Investing Championship with +941.1%. His book <i>Victory in Stock Trading</i> explains his "cycle of price action" in plain words.</p>
+<p class="lnks"><a href="https://x.com/1charts6" target="_blank" rel="noopener">X @1charts6</a><a href="https://www.kelltrading.com" target="_blank" rel="noopener">kelltrading.com</a><a href="https://www.youtube.com/results?search_query=Oliver+Kell+TraderLion" target="_blank" rel="noopener">YouTube search</a></p></article>
+<article class="pc"><h3>Martin Luk</h3>
+<p>Young trader from Hong Kong who started with about $1,300 and set the US Investing Championship record in 2025 (+969.8%). A master of tight stops and pullback entries. His streams are on YouTube.</p>
+<p class="lnks"><a href="https://x.com/search?q=Martin%20Luk%20trader" target="_blank" rel="noopener">Find on X</a><a href="https://www.youtube.com/results?search_query=Martin+Luk+trading" target="_blank" rel="noopener">YouTube search</a></p></article>
+<article class="pc"><h3>Clement Ang</h3>
+<p>Started as a part-time trader with a full-time job in Hong Kong and went on to manage money. Shares his daily plans on X. Great on watchlists, model books and part-time routines.</p>
+<p class="lnks"><a href="https://x.com/Clement_Ang17" target="_blank" rel="noopener">X @Clement_Ang17</a><a href="https://www.youtube.com/results?search_query=Clement+Ang+trader" target="_blank" rel="noopener">YouTube search</a></p></article>
+<article class="pc"><h3>TraderLion</h3>
+<p>A trading education platform whose YouTube channel and podcast interview many of the best traders in the world, for free. Also gives away a free "Ultimate Trading Guide" and publishes <i>The Trader's Handbook</i>.</p>
+<p class="lnks"><a href="https://x.com/TraderLion_" target="_blank" rel="noopener">X @TraderLion_</a><a href="https://www.youtube.com/results?search_query=TraderLion" target="_blank" rel="noopener">YouTube search</a><a href="https://traderlion.com" target="_blank" rel="noopener">traderlion.com</a></p></article>
+</div>
+</section>
+
+<section class="sec" id="india">
+<div class="sh"><h2>Traders from India</h2></div>
+<p class="desc">Indian traders who apply these methods to NSE stocks and share their work in public.</p>
+<div class="ppl">
+<article class="pc"><h3>Manas Arora</h3>
+<p>Full-time swing trader who started as a sub-broker in 2006 and learned risk management from Mark Minervini's work. Adapts the VCP to Indian stocks and shares trades as he takes them.</p>
+<p class="lnks"><a href="https://x.com/iManasArora" target="_blank" rel="noopener">X @iManasArora</a><a href="https://www.youtube.com/results?search_query=Manas+Arora+swing+trading" target="_blank" rel="noopener">YouTube search</a></p></article>
+<article class="pc"><h3>Himanshu Sharma <span>The Chartist</span></h3>
+<p>Swing trader focused on earnings growth, relative strength and new listings, often on the weekly chart. Learned risk management the hard way after a big early loss, and talks openly about it in podcast interviews.</p>
+<p class="lnks"><a href="https://x.com/TheChartist26" target="_blank" rel="noopener">X @TheChartist26</a><a href="https://www.youtube.com/results?search_query=Himanshu+Sharma+swing+trading" target="_blank" rel="noopener">YouTube search</a></p></article>
+<article class="pc"><h3>Mohit Vidyarthi</h3>
+<p>The voice behind Sector Desk India. Indian swing setups, sector strength and lessons from the trade journal.</p>
+<p class="lnks"><a href="https://x.com/MohitVidyarthii" target="_blank" rel="noopener">X @MohitVidyarthii</a></p></article>
+</div>
+</section>
+
+<!-- ================= BOOKS ================= -->
+<section class="sec" id="books">
+<div class="sh"><h2>Books worth your time</h2></div>
+<p class="desc">You don't need to buy all of them. Start with the first three, and check your local library before you buy.</p>
+<h3 class="bh">Start here</h3>
+<div class="bks">
+<article class="bk"><b>How to Make Money in Stocks</b><span>William J. O'Neil</span><p>CAN SLIM, chart bases and the rule to cut every loss short. The foundation of this whole style.</p></article>
+<article class="bk"><b>Trade Like a Stock Market Wizard</b><span>Mark Minervini, 2013</span><p>Stage analysis, the trend template and the VCP. Read it with a chart open.</p></article>
+<article class="bk"><b>Think &amp; Trade Like a Champion</b><span>Mark Minervini, 2017</span><p>Entries, stops, position sizing and when to sell. The practical sequel.</p></article>
+<article class="bk"><b>How I Made $2,000,000 in the Stock Market</b><span>Nicolas Darvas, 1960</span><p>A dancer's true story and his "box theory". Short, easy and very motivating.</p></article>
+<article class="bk"><b>Reminiscences of a Stock Operator</b><span>Edwin Lefèvre, 1923</span><p>The story of Jesse Livermore. A hundred years old and still true. <a href="https://www.gutenberg.org/ebooks/60979" target="_blank" rel="noopener">Free to read on Project Gutenberg</a>.</p></article>
+</div>
+<h3 class="bh">Go deeper</h3>
+<div class="bks">
+<article class="bk"><b>Secrets for Profiting in Bull and Bear Markets</b><span>Stan Weinstein, 1988</span><p>The four stages of a stock, explained properly.</p></article>
+<article class="bk"><b>Victory in Stock Trading</b><span>Oliver Kell</span><p>How a US Investing Champion reads the cycle of a stock, from base to top.</p></article>
+<article class="bk"><b>The Trader's Handbook</b><span>TraderLion</span><p>Lessons from top traders: simple systems, tight risk and model books.</p></article>
+<article class="bk"><b>Market Wizards</b> (series)<span>Jack D. Schwager, from 1989</span><p>Interviews with the best traders in the world. Start with <i>Market Wizards</i>, then <i>Stock Market Wizards</i>.</p></article>
+<article class="bk"><b>Trader Vic: Methods of a Wall Street Master</b><span>Victor Sperandeo, 1991</span><p>Protect capital first, then profit. A book Clement Ang credits.</p></article>
+</div>
+<h3 class="bh">For your mind</h3>
+<div class="bks">
+<article class="bk"><b>Trading in the Zone</b><span>Mark Douglas, 2000</span><p>Why thinking in probabilities frees you from fear and hope.</p></article>
+<article class="bk"><b>The Disciplined Trader</b><span>Mark Douglas, 1990</span><p>The mental habits that make or break a trader.</p></article>
+<article class="bk"><b>Best Loser Wins</b><span>Tom Hougaard, 2022</span><p>Why the trader who loses best wins in the end.</p></article>
+<article class="bk"><b>Mindset Secrets for Winning</b><span>Mark Minervini, 2019</span><p>Goals, discipline and performance, from a champion.</p></article>
+</div>
+</section>
+
+<!-- ================= STORIES ================= -->
+<section class="sec" id="stories">
+<div class="sh"><h2>Stories to keep you going</h2></div>
+<p class="desc">Read these on the days you want to quit.</p>
+<div class="sts">
+<article class="st"><h3>Jesse Livermore</h3><p>Started at 14 as a quotation-board boy in a broker's office. Sold short before the 1929 crash and was worth about $100 million after it. He also went bankrupt more than once and had lost most of that fortune again by 1934.</p><p class="ls"><b>Lesson:</b> skill makes money; only discipline keeps it.</p></article>
+<article class="st"><h3>Nicolas Darvas</h3><p>A Hungarian professional dancer, self-taught in the market, who read around 200 books on the market and sent his orders to New York by telegram while touring the world. With his "box theory" and stop orders he made about $2 million in 18 months in the late 1950s.</p><p class="ls"><b>Lesson:</b> you don't need to be a professional. You need a method and a stop loss.</p></article>
+<article class="st"><h3>George Soros</h3><p>In 1992, with Stanley Druckenmiller, he bet heavily against the British pound. On 16 September, "Black Wednesday", Britain was forced out of the European exchange-rate system and his fund made about $1 billion.</p><p class="ls"><b>Lesson:</b> when the setup is right and the risk is clear, have the courage to size up.</p></article>
+<article class="st"><h3>Kristjan Kullamägi</h3><p>In 2010 he was a 23-year-old security guard in Stockholm. He started trading with a few thousand dollars and grew it to around $100 million, using three simple setups, and shares how he did it for free.</p><p class="ls"><b>Lesson:</b> a few simple setups, repeated thousands of times, beat a hundred complicated ones.</p></article>
+<article class="st"><h3>Pradeep Bonde</h3><p>Worked in marketing at DHL and FedEx in India, then started trading around 2000. He built the Stockbee community and became a mentor to some of the best swing traders in the world.</p><p class="ls"><b>Lesson:</b> mastery comes from repetitions of one setup until it becomes second nature.</p></article>
+<article class="st"><h3>Mark Minervini</h3><p>Started with a few thousand dollars and struggled for years. He studied his own trades and found two big weaknesses: he let small losses grow, and he had no clear rules for buying. After fixing both, he won the US Investing Championship in 1997 (+155%) and again in 2021 (+334.8%).</p><p class="ls"><b>Lesson:</b> fix your losses first. The profits come after.</p></article>
+<article class="st"><h3>Martin Luk</h3><p>Started in 2020 with about $1,300, tripled it, then suffered a 50% drawdown. He rebuilt everything around risk, and in 2025 he set the US Investing Championship record of +969.8% while losing most of his trades.</p><p class="ls"><b>Lesson:</b> you can be wrong most of the time and still win, if your losses are small.</p></article>
+<article class="st"><h3>Oliver Kell</h3><p>Built his method from William O'Neil's CAN SLIM and the classics of Livermore and Darvas, refined it over a decade of trial and error, then won the 2020 US Investing Championship with +941.1%.</p><p class="ls"><b>Lesson:</b> stand on the shoulders of the classics. The old books still work.</p></article>
+</div>
+</section>
+
+<section class="sec lw" id="end">
+<h2 class="lt">Your first step, today</h2>
+<p>Don't try to learn everything this week. Read chapter 1. Open twenty charts of stocks that doubled last year and look at where they were just before they took off. Write down what you notice.</p>
+<p>Do a little every day. In a year you will look back and be surprised how far you have come.</p>
+<p class="sig">See you in the market.</p>
+<p class="src">Figures on this page come from: SEBI's F&amp;O studies (via <a href="https://www.nism.ac.in/?p=40677" target="_blank" rel="noopener">NISM</a>), the United States Investing Championship results (<a href="https://www.businesswire.com/news/home/20260202090143/en/" target="_blank" rel="noopener">2025</a>, <a href="https://www.businesswire.com/news/home/20220124005241/en/2021-United-States-Investing-Championship-Winners-%E2%80%94-Minervini-Smashes-Record" target="_blank" rel="noopener">2021</a>), TraderLion interviews, and public biographies of <a href="https://en.wikipedia.org/wiki/Jesse_Lauriston_Livermore" target="_blank" rel="noopener">Jesse Livermore</a> and <a href="https://en.wikipedia.org/wiki/Nicolas_Darvas" target="_blank" rel="noopener">Nicolas Darvas</a>.</p>
+</section>
+
+</main>
+<footer class="foot"><p class="disc">For education only. Not investment advice. We are not SEBI-registered. Please do your own research before you trade.</p></footer>
+</div>
+<nav class="bnav" aria-label="Quick links"><a href="./#top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Sectors</span></a><a href="swing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg><span>Swing</span></a><a href="funda.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Funda</span></a><a href="./#daily" class="mid"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span><span>Scans</span></a><a href="./#possize"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h1M12 12h1M16 12h0M8 16h1M12 16h1"/></svg><span>Size</span></a><a href="journal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg><span>Journal</span></a><a href="./#holdings" data-hold="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M9 7V5h6v2"/><path d="M4 12h16"/></svg><span>Holdings</span></a></nav>
+<div class="lg-wrap" id="lg" role="dialog" aria-modal="true" aria-labelledby="lg_t">
+<div class="lg-card">
+<p class="lg-brand">Sector Desk<span>India</span></p>
+<h2 id="lg_t">Log in to continue</h2>
+<p class="lg-sub">Log in once on this phone or laptop and it remembers you.</p>
+<div id="lg_main">
+<button type="button" class="lg-g" id="lg_google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
+<div class="lg-gbox" id="lg_gbox" hidden></div>
+<p class="lg-hint" id="lg_ghint" hidden></p>
+<a class="lg-chrome" id="lg_chrome" hidden>Open in Chrome</a>
+<p class="lg-or" id="lg_or">or use your email</p>
+<div class="lg-tabs" role="group" aria-label="Email login"><button type="button" id="lg_t_in" aria-pressed="true">Log in</button><button type="button" id="lg_t_up" aria-pressed="false">Create account</button></div>
+<form id="lg_f" novalidate>
+<label for="lg_em">Email</label><input id="lg_em" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+<label for="lg_pw">Password</label><input id="lg_pw" type="password" autocomplete="current-password" placeholder="At least 6 characters" required>
+<button class="lg-go" type="submit" id="lg_go">Log in</button>
+<p class="lg-row"><button type="button" class="lg-link" id="lg_forgot">Forgot password?</button></p>
+</form>
+</div>
+<div id="lg_verify" hidden>
+<p class="lg-ver">We sent a link to <b id="lg_vto"></b>. Open the email, tap the link to confirm it is your email, then come back here.</p>
+<button class="lg-go" type="button" id="lg_vdone">I have confirmed my email</button>
+<p class="lg-row"><button type="button" class="lg-link" id="lg_vagain">Send the link again</button><button type="button" class="lg-link" id="lg_vout">Use another email</button></p>
+</div>
+<p class="lg-msg" id="lg_msg" role="status" aria-live="polite"></p>
+<p class="lg-fine">We use your email only to log you in and to count how many people use Sector Desk. We never share it and never send marketing mail.</p>
+</div></div><script>window.SD_AUTH={"apiKey": "AIzaSyBZgdvqXCRIp39yAbweuz-4Ol8_hmkSn-E", "authDomain": "sector-desk-india.firebaseapp.com", "projectId": "sector-desk-india", "appId": "1:355239941671:web:a7e7af773776b78204e002"};window.SD_FBV="10.12.2";window.SD_GID="";window.SD_ADMINS=["sectordeskindia@gmail.com"];</script><script type="module">
+const C = window.SD_AUTH, V = window.SD_FBV, ADM = window.SD_ADMINS || [], GID = window.SD_GID || "";
+const UA = navigator.userAgent || "";
+// iPhone/iPad (every browser there is Safari inside) and Mac Safari block the Google pop-up of firebaseapp.com
+const APPLE = /iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1)
+  || (/Macintosh/.test(UA) && /Safari\//.test(UA) && !/Chrome|Chromium|CriOS|FxiOS|EdgiOS|Edg\/|Firefox/.test(UA));
+const INAPP = /FBAN|FBAV|Instagram|Line\/|; wv\)|Snapchat|LinkedInApp|Telegram|Twitter|Barcelona/i.test(UA);
+const ANDROID = /Android/i.test(UA), MOBILE = APPLE || /Android|Mobile/i.test(UA);
+const $ = (i) => document.getElementById(i);
+const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; };
+const msg = (t, ok) => { const m = $("lg_msg"); m.textContent = t || ""; m.className = "lg-msg" + (ok ? " ok" : ""); };
+const show = () => document.documentElement.classList.add("lg-on");
+const hide = () => { document.documentElement.classList.remove("lg-on"); msg(""); };
+const day = (d) => (d || new Date()).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+let slow = setTimeout(() => { if (document.documentElement.classList.contains("lg-on")) msg("The login is taking long to load. Check your internet and refresh the page."); }, 15000);
+const base = "https://www.gstatic.com/firebasejs/" + V + "/";
+const [A, AU, FS] = await Promise.all([import(base + "firebase-app.js"), import(base + "firebase-auth.js"), import(base + "firebase-firestore.js")]);
+clearTimeout(slow);
+const app = (A.getApps && A.getApps().length) ? A.getApp() : A.initializeApp(C), db = FS.getFirestore(app);
+// with the Web client ID, Google login does not use the firebaseapp.com pop-up at all
+let auth;
+try { auth = GID ? AU.initializeAuth(app, { persistence: [AU.indexedDBLocalPersistence, AU.browserLocalPersistence] }) : AU.getAuth(app); }
+catch (e) { auth = AU.getAuth(app); }   // already started once on this page (protected pages)
+const ERR = {
+  "auth/invalid-credential": "Wrong email or password.", "auth/wrong-password": "Wrong email or password.", "auth/user-not-found": "No account with this email. Tap Create account.",
+  "auth/invalid-email": "Enter a valid email, like you@gmail.com.", "auth/email-already-in-use": "This email already has an account. Tap Log in.",
+  "auth/weak-password": "Use a password of at least 6 characters.", "auth/too-many-requests": "Too many tries. Please wait a few minutes.",
+  "auth/popup-blocked": "Your browser blocked the Google window. Allow pop-ups, or use your email below.",
+  "auth/unauthorized-domain": "This website is not added in Firebase yet (Authentication → Settings → Authorized domains).",
+  "auth/network-request-failed": "No internet connection. Try again.",
+  "auth/operation-not-supported-in-this-environment": "Google login does not work inside this app. Open the site in Chrome or Safari, or use your email below.",
+  "auth/web-storage-unsupported": "Google login does not work inside this app. Open the site in Chrome or Safari, or use your email below."
+};
+const er = (e) => ERR[e && e.code] || ("Something went wrong (" + ((e && (e.code || e.message)) || "error") + "). Try again.");
+let MODE = "in";
+const setMode = (m) => { MODE = m; $("lg_t_in").setAttribute("aria-pressed", String(m === "in")); $("lg_t_up").setAttribute("aria-pressed", String(m === "up"));
+  $("lg_go").textContent = m === "in" ? "Log in" : "Create account"; $("lg_pw").setAttribute("autocomplete", m === "in" ? "current-password" : "new-password"); msg(""); };
+$("lg_t_in").addEventListener("click", () => setMode("in"));
+$("lg_t_up").addEventListener("click", () => setMode("up"));
+const verifyView = (u) => { $("lg_main").hidden = true; $("lg_verify").hidden = false; $("lg_vto").textContent = u.email || ""; };
+const mainView = () => { $("lg_main").hidden = false; $("lg_verify").hidden = true; };
+const fresh = () => { try { sessionStorage.setItem("sd-fresh", "1"); } catch (e) {} };
+$("lg_google").addEventListener("click", async () => {
+  const b = $("lg_google"); b.disabled = true; msg(""); fresh();
+  try { await AU.signInWithPopup(auth, new AU.GoogleAuthProvider(), AU.browserPopupRedirectResolver); }
+  catch (e) { if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") msg(er(e)); }
+  b.disabled = false;
+});
+const hint = (t) => { const h = $("lg_ghint"); h.textContent = t || ""; h.hidden = !t; };
+function noGoogle() {   // the old firebaseapp.com pop-up breaks on phones (iPhone, in-app tabs): email only, said plainly
+  $("lg_google").hidden = true; $("lg_gbox").hidden = true; $("lg_or").hidden = true;
+  hint(APPLE ? "On iPhone and iPad, log in with your email below." : "On phones, log in with your email below.");
+}
+function gisLoad() {   // Google's own sign-in button (accounts.google.com), loaded on this page
+  return new Promise((ok) => {
+    if (window.google && google.accounts && google.accounts.id) return ok(google.accounts.id);
+    const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true;
+    const t = setTimeout(() => ok(null), 12000);
+    s.onload = () => { clearTimeout(t); ok(window.google && google.accounts && google.accounts.id ? google.accounts.id : null); };
+    s.onerror = () => { clearTimeout(t); ok(null); };
+    document.head.appendChild(s);
+  });
+}
+async function onGoogle(r) {
+  msg("Logging you in…", true); fresh();
+  try { await AU.signInWithCredential(auth, AU.GoogleAuthProvider.credential(r && r.credential)); msg(""); }
+  catch (e) { msg(e && e.code === "auth/invalid-credential" ? "Google login is not fully set up yet. Please use your email below." : er(e)); }
+}
+if (GID) {
+  $("lg_google").hidden = true; $("lg_gbox").hidden = false;
+  gisLoad().then((id) => {
+    if (!id) { if (MOBILE) noGoogle(); else { $("lg_gbox").hidden = true; $("lg_google").hidden = false; } return; }
+    id.initialize({ client_id: GID, callback: onGoogle, ux_mode: "popup", auto_select: false, cancel_on_tap_outside: true, context: "signin" });
+    const w = Math.max(220, Math.min(400, Math.min(window.innerWidth - 36, 430) - 52));
+    id.renderButton($("lg_gbox"), { type: "standard", theme: "outline", size: "large", text: "continue_with", shape: "rectangular", logo_alignment: "center", width: w });
+  });
+} else if (MOBILE) noGoogle();
+const toChrome = () => { const c = $("lg_chrome"); c.hidden = false;
+  c.href = "intent://" + location.host + location.pathname + location.search + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="
+    + encodeURIComponent(location.href.split("#")[0]) + ";end"; };
+if (INAPP) {   // link opened inside X, Instagram, Telegram...: Google login is blocked there by Google itself
+  hint("You opened Sector Desk inside another app. " + (ANDROID ? "Tap Open in Chrome, or log in with your email below." : "Open this page in Safari, or log in with your email below."));
+  if (ANDROID) toChrome();
+} else if (ANDROID && GID) {   // links from Gmail, WhatsApp or Claude open in a small in-app tab, where Google login can fail
+  hint("Opened from Gmail or WhatsApp and Google login shows an error? Open this page in Chrome.");
+  toChrome(); $("lg_chrome").classList.add("soft");
+}
+$("lg_f").addEventListener("submit", async (ev) => {
+  ev.preventDefault(); const em = ($("lg_em").value || "").trim().toLowerCase(), pw = $("lg_pw").value || "";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { msg("Enter a valid email, like you@gmail.com."); return; }
+  if (pw.length < 6) { msg("Use a password of at least 6 characters."); return; }
+  const b = $("lg_go"); b.disabled = true; msg(""); fresh();
+  try {
+    if (MODE === "up") { const r = await AU.createUserWithEmailAndPassword(auth, em, pw); await AU.sendEmailVerification(r.user); }
+    else await AU.signInWithEmailAndPassword(auth, em, pw);
+  } catch (e) { msg(er(e)); }
+  b.disabled = false;
+});
+$("lg_forgot").addEventListener("click", async () => {
+  const em = ($("lg_em").value || "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { msg("Type your email above first, then tap Forgot password."); return; }
+  try { await AU.sendPasswordResetEmail(auth, em); msg("We sent a link to reset your password. Check your inbox and spam folder.", true); } catch (e) { msg(er(e)); }
+});
+$("lg_vdone").addEventListener("click", async () => {
+  const u = auth.currentUser; if (!u) { mainView(); return; } fresh();
+  try { await u.reload(); } catch (e) {}
+  if (auth.currentUser && auth.currentUser.emailVerified) { await auth.currentUser.getIdToken(true).catch(() => {}); enter(auth.currentUser); }
+  else msg("Not confirmed yet. Open the link in the email first (check the spam folder too).");
+});
+$("lg_vagain").addEventListener("click", async () => { try { await AU.sendEmailVerification(auth.currentUser); msg("We sent the link again.", true); } catch (e) { msg(er(e)); } });
+$("lg_vout").addEventListener("click", async () => { await AU.signOut(auth); mainView(); });
+
+// one row per person per day (visits) + one row per person (users): this is what the admin sees
+async function record(u) {
+  const d = day(), key = d + "|" + u.uid; if (ls("sd-visit") === key || window.SD_REC === key) return; window.SD_REC = key;
+  const prov = ((u.providerData || [])[0] || {}).providerId || "password";
+  let first = false;
+  try { await FS.setDoc(FS.doc(db, "visits", u.uid + "_" + d), { uid: u.uid, email: u.email || "", day: d, at: FS.serverTimestamp() }); first = true; } catch (e) {}
+  const row = { email: u.email || "", name: u.displayName || "", provider: prov === "google.com" ? "Google" : "Email",
+    first: u.metadata && u.metadata.creationTime ? day(new Date(u.metadata.creationTime)) : d, last: FS.serverTimestamp(), lastDay: d };
+  if (first) row.days = FS.increment(1);
+  try { await FS.setDoc(FS.doc(db, "users", u.uid), row, { merge: true }); ls("sd-visit", key); } catch (e) {}
+}
+function me(u) {
+  if (document.querySelector(".lg-me")) return;
+  const p = document.createElement("p"); p.className = "lg-me"; p.innerHTML = 'Logged in as <b></b> · <button type="button">Log out</button>';
+  p.querySelector("b").textContent = u.email || u.displayName || "you";
+  p.querySelector("button").addEventListener("click", async () => { await AU.signOut(auth); ls("sd-visit", null); p.remove();
+    try { if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect(); } catch (e) {} });
+  (document.querySelector("footer.foot") || document.querySelector(".page") || document.querySelector(".wrap") || document.body).appendChild(p);
+}
+const isAdm = (u) => !!(u && ADM.indexOf((u.email || "").toLowerCase()) >= 0);
+// kept on this phone for 10 minutes, so moving between pages does not read Firebase every time
+const fresh10 = (k) => { try { const c = JSON.parse(ls(k) || "null"); if (c && Date.now() >= c.at && Date.now() - c.at < 600000) return c; } catch (e) {} return null; };
+async function planCfg() {
+  const c = fresh10("sd-cfg"); if (c) return c.d || {};
+  try { const s = await FS.getDoc(FS.doc(db, "site_config", "access")); const d = s.exists() ? (s.data() || {}) : {};
+    ls("sd-cfg", JSON.stringify({ at: Date.now(), d: { mode: d.mode || "", oneDevice: d.oneDevice !== false } })); return d; } catch (e) { return {}; } }
+async function myPlan(u) {
+  const em = (u.email || "").toLowerCase(), c = fresh10("sd-myplan"); if (c && c.em === em) return c.u ? { until: c.u } : null;
+  try { const s = await FS.getDoc(FS.doc(db, "members", em)); const d = s.exists() ? (s.data() || {}) : null, t = d && d.until && d.until.toDate ? d.until.toDate().getTime() : 0;
+    ls("sd-myplan", JSON.stringify({ at: Date.now(), em, u: t })); return d; } catch (e) { return null; } }
+const tsDate = (t) => (t && t.toDate) ? t.toDate() : (t ? new Date(t) : null);
+// members mode: shows "Plan till ..." next to Log out, and keeps the account on one device at a time
+function planTag() {   // "plan till 15 Jan 2027" next to Log out
+  const till = window.SD_PLAN_TILL, m = document.querySelector(".lg-me b");
+  if (!m || !till || m.parentNode.querySelector(".lg-plan")) return;
+  const sp = document.createElement("span"); sp.className = "lg-plan";
+  sp.textContent = " · plan till " + till.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+  m.after(sp);
+}
+async function planWatch(u) {
+  if (isAdm(u) || window.SD_PLANW === u.uid) return; window.SD_PLANW = u.uid;
+  const cfg = await planCfg(); if (cfg.mode !== "members") return;
+  const p = await myPlan(u); window.SD_PLAN_TILL = tsDate(p && p.until); planTag();
+  if (cfg.oneDevice === false) return;
+  let id = ls("sd-dev"); if (!id) { id = Math.random().toString(36).slice(2) + Date.now().toString(36); ls("sd-dev", id); }
+  const ref = FS.doc(db, "users", u.uid);
+  let take = false; try { take = sessionStorage.getItem("sd-fresh") === "1"; sessionStorage.removeItem("sd-fresh"); } catch (e) {}
+  if (!take) { try { const s = await FS.getDoc(ref); take = !(s.exists() && (s.data() || {}).dev); } catch (e) {} }
+  if (take) { try { await FS.setDoc(ref, { dev: id, devAt: FS.serverTimestamp() }, { merge: true }); } catch (e) {} }
+  try {
+    FS.onSnapshot(ref, (s) => {
+      const d = (s && s.data && s.data()) || {};
+      if (!d.dev || d.dev === id || window.SD_KICKED) return;
+      window.SD_KICKED = 1; ls("sd-kick", "1");
+      AU.signOut(auth).catch(() => {});
+    }, () => {});
+  } catch (e) {}
+}
+function enter(u) {
+  const again = !!(window.SD_USER && window.SD_USER.uid === u.uid); window.SD_USER = u;
+  document.documentElement.setAttribute("data-sdadm", isAdm(u) ? "1" : "0");   // admin cards only for the admin email
+  ls("sd-uid", u.uid); ls("sd-isadm", isAdm(u) ? "1" : null);   // the journal keeps one journal per login on this browser
+  ls("sd-auth", "1"); ls("sd-kick", null); hide(); mainView(); record(u); me(u); window.dispatchEvent(new Event("sd-auth-in"));
+  planWatch(u); planTag();
+  try { if (window.SD_PROT) window.SD_PROT.ready({ FS, db, auth, AU }); } catch (e) {}   // protected page: load it from Firebase
+  if (!again) try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "login", title: "Login", event: true }); } catch (e) {}
+}
+window.SD_AUTH_OFF = AU.onAuthStateChanged(auth, (u) => {
+  if (!u && window.SD_PROT && window.SD_PROT.rendered) { window.SD_USER = null; ls("sd-auth", null); window.SD_PROT.clear().then(() => location.reload()); return; }   // logged out: back to the login page, copy deleted
+  if (!u) { window.SD_USER = null; ls("sd-auth", null); ls("sd-isadm", null); document.documentElement.setAttribute("data-sdadm", "0"); const m = document.querySelector(".lg-me"); if (m) m.remove(); mainView(); show();
+    if (ls("sd-kick")) msg("Your Sector Desk account was opened on another phone or laptop. It works on one device at a time. Log in again to use it here.");
+    return; }
+  const pw = ((u.providerData || [])[0] || {}).providerId === "password";
+  if (pw && !u.emailVerified) { ls("sd-auth", null); verifyView(u); show(); return; }
+  enter(u);
+});
+// admin numbers (Views card): only the admin email can read these (Firestore rules)
+window.SD_LOGIN = {
+  async list() {
+    const u = auth.currentUser; if (!u || ADM.indexOf((u.email || "").toLowerCase()) < 0) throw new Error("admin");
+    const snap = await FS.getDocs(FS.collection(db, "users")); const out = [];
+    snap.forEach((s) => { const x = s.data() || {}; out.push({ email: x.email || "", name: x.name || "", provider: x.provider || "", first: x.first || "", lastDay: x.lastDay || "", days: x.days || 0,
+      last: x.last && x.last.toDate ? x.last.toDate() : null }); });
+    return out;
+  },
+  // the card's numbers without reading every person: a count costs about 1 read per 1,000 people, the latest 20 cost 20 reads
+  async stats(d) {
+    const u = auth.currentUser; if (!u || ADM.indexOf((u.email || "").toLowerCase()) < 0) throw new Error("admin");
+    const C = FS.collection(db, "users");
+    const n = async (w) => { const s = await FS.getCountFromServer(w ? FS.query(C, w) : C); return s.data().count || 0; };
+    const r = await Promise.all([n(null), n(FS.where("lastDay", "==", d.t)), n(FS.where("lastDay", ">=", d.d7)), n(FS.where("first", ">=", d.d7)),
+      n(FS.where("lastDay", ">=", d.d30)), FS.getDocs(FS.query(C, FS.orderBy("last", "desc"), FS.limit(20)))]);
+    const rows = []; r[5].forEach((s) => { const x = s.data() || {}; rows.push({ email: x.email || "", name: x.name || "", provider: x.provider || "", lastDay: x.lastDay || "", days: x.days || 0,
+      last: x.last && x.last.toDate ? x.last.toDate().getTime() : 0 }); });
+    return { all: r[0], today: r[1], week: r[2], fresh: r[3], month: r[4], rows };
+  }
+};
+window.SD_FREQ = {   // Fundamentals page: ask for a stock's report (the daily update makes it)
+  async ask(sym) { const u = auth.currentUser; if (!u) throw new Error("log in first");
+    const s = String(sym || "").toUpperCase().replace(/[^A-Z0-9&-]/g, "").slice(0, 20); if (!s) throw new Error("no symbol");
+    await FS.setDoc(FS.doc(db, "funda_req", s), { sym: s, at: FS.serverTimestamp() }); }
+};
+window.SD_MEMBERS = {
+  ok() { return isAdm(auth.currentUser); },
+  async cfg() { const s = await FS.getDoc(FS.doc(db, "site_config", "access")); return s.exists() ? (s.data() || {}) : {}; },
+  async setCfg(c) { await FS.setDoc(FS.doc(db, "site_config", "access"), { mode: c.mode === "members" ? "members" : "free", p1: +c.p1 || 0, p3: +c.p3 || 0,
+    link1: String(c.link1 || ""), link3: String(c.link3 || ""), oneDevice: c.oneDevice !== false, updated: FS.serverTimestamp() }, { merge: true }); },
+  async setMode(on, clearPriv) { const d = { mode: on ? "members" : "free", since: FS.serverTimestamp(), updated: FS.serverTimestamp() }; if (clearPriv) d.priv = false;
+    await FS.setDoc(FS.doc(db, "site_config", "access"), d, { merge: true }); },
+  async setPriv(on) { await FS.setDoc(FS.doc(db, "site_config", "access"), { mode: on ? "members" : "free", priv: !!on, since: FS.serverTimestamp(), updated: FS.serverTimestamp() }, { merge: true }); },
+  async list() {
+    const snap = await FS.getDocs(FS.collection(db, "members")); const out = [];
+    snap.forEach((s) => { const x = s.data() || {}; out.push({ email: s.id, plan: x.plan || "", note: x.note || "", until: tsDate(x.until), added: tsDate(x.added) }); });
+    return out;
+  },
+  async put(m) { await FS.setDoc(FS.doc(db, "members", String(m.email).toLowerCase()), { email: String(m.email).toLowerCase(), plan: m.plan || "",
+    until: FS.Timestamp.fromDate(m.until), added: FS.serverTimestamp(), note: String(m.note || "").slice(0, 200) }); },
+  async del(em) { await FS.deleteDoc(FS.doc(db, "members", String(em).toLowerCase())); },
+  async payStatus() { const s = await FS.getDoc(FS.doc(db, "pay_status", "razorpay")); if (!s.exists()) return null;
+    const x = s.data() || {}; return { at: tsDate(x.at), lastAdd: tsDate(x.lastAdd), error: x.error || "", skipped: x.skipped || "" }; }
+};
+window.dispatchEvent(new Event("sd-login-ready"));
+// admin Notes: kept in Firestore (admin_notes), readable and writable only by the admin email (Firestore rules)
+window.SD_NOTES = {
+  ok() { const u = auth.currentUser; return !!(u && ADM.indexOf((u.email || "").toLowerCase()) >= 0); },
+  async all() {
+    const snap = await FS.getDocs(FS.collection(db, "admin_notes")); const out = [];
+    snap.forEach((s) => { const x = s.data() || {}; out.push({ id: s.id, title: x.title || "", body: x.body || "", pinned: !!x.pinned, updated: x.updated || 0, photos: Array.isArray(x.photos) ? x.photos : [] }); });
+    return out;
+  },
+  async put(n) { await FS.setDoc(FS.doc(db, "admin_notes", n.id), { title: n.title || "", body: n.body || "", pinned: !!n.pinned, updated: n.updated || Date.now(), photos: n.photos || [] }); },
+  async del(id) { await FS.deleteDoc(FS.doc(db, "admin_notes", id)); },
+  async putPhoto(id, x) { await FS.setDoc(FS.doc(db, "admin_note_photos", id), { note: x.note, data: x.data, w: x.w || 0, h: x.h || 0, at: x.at || Date.now() }); },
+  async getPhoto(id) { const s = await FS.getDoc(FS.doc(db, "admin_note_photos", id)); return s.exists() ? s.data() : null; },
+  async delPhoto(id) { await FS.deleteDoc(FS.doc(db, "admin_note_photos", id)); }
+};
+</script>
+<style id="sd-promo-css">
+.sp-box{position:fixed;z-index:900;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));width:min(400px,calc(100% - 24px));
+ transform:translate(-50%,14px);opacity:0;transition:transform .26s ease,opacity .26s ease;
+ padding:16px 16px 14px;background:var(--card,var(--surface,#fffdf8));color:var(--ink,#18181b);
+ border:var(--bw,1px) solid var(--rule2,var(--border,#18181b));border-radius:16px;box-shadow:var(--sh,3px 3px 0 #18181b);font-family:var(--sans,system-ui)}
+.sp-box.on{transform:translate(-50%,0);opacity:1}
+.sp-box[hidden]{display:none}
+@media (min-width:761px){.sp-box{left:auto;right:24px;bottom:24px;width:340px;transform:translateY(14px)}.sp-box.on{transform:none}}
+@media (prefers-reduced-motion:reduce){.sp-box{transition:none}}
+.sp-x{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:10px;
+ background:none;color:var(--ink,#18181b);cursor:pointer}
+.sp-x:hover{background:var(--line,#e3ddd0)}
+.sp-x svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;fill:none}
+.sp-t{display:flex;align-items:center;gap:8px;margin:0 36px 8px 0;font:800 17px/1.3 var(--sans,system-ui)}
+.sp-t i{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:var(--y,#fff0b5);color:#18181b;
+ border:1px solid var(--rule2,var(--border,#18181b))}
+.sp-t i svg{width:17px;height:17px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sp-p{margin:0 0 10px;font-size:14.5px;line-height:1.5;color:var(--ink2,#55555c)}
+.sp-p b{color:var(--ink,#18181b)}
+.sp-k{margin:0 0 8px;font:700 13.5px var(--sans,system-ui)}
+.sp-plans{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.sp-plan{padding:9px 10px;border:1px solid var(--line,#e3ddd0);border-radius:12px;background:var(--paper2,var(--page,#f4f0e8))}
+.sp-n{display:block;font:600 12.5px var(--sans,system-ui);color:var(--ink2,#55555c)}
+.sp-pr{display:block;margin:2px 0 1px;font:800 19px/1.2 var(--sans,system-ui)}
+.sp-pr s{margin-right:4px;font-weight:600;font-size:13px;color:var(--ink2,#55555c)}
+.sp-note{display:block;font-size:12px;color:var(--ink2,#55555c)}
+.sp-go{width:100%;height:42px;border:1px solid var(--rule2,var(--border,#18181b));border-radius:11px;background:var(--y,#fff0b5);color:#18181b;
+ font:800 15px var(--sans,system-ui);cursor:pointer;box-shadow:var(--sh2,1px 1px 0 #18181b)}
+.sp-x:focus-visible,.sp-go:focus-visible{outline:2px solid var(--ink,#18181b);outline-offset:2px}
+</style><div class="sp-box" id="sd-promo" role="dialog" aria-labelledby="sp-t" hidden><button type="button" class="sp-x" data-x aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="sp-t" id="sp-t"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></i>Something special for you</p><p class="sp-p">Thank you for using Sector Desk. It is <b>free for everyone till 31 December</b>.</p><p class="sp-k">From 1 January, pick a plan:</p><div class="sp-plans"><div class="sp-plan"><span class="sp-n">1 month</span><span class="sp-pr"><s>₹199</s>₹99</span><span class="sp-note">First-time users</span></div><div class="sp-plan"><span class="sp-n">3 months</span><span class="sp-pr">₹279</span><span class="sp-note">₹93 a month</span></div></div><button type="button" class="sp-go" data-x>Got it</button></div><script>
+(function(){
+  var END = Date.parse("2026-12-31T23:59:59+05:30"), box = document.getElementById("sd-promo");
+  if (!box || !(Date.now() <= END)) return;
+  var force = location.hash === "#promo";
+  try { if (!force && sessionStorage.getItem("sd-promo")) return; } catch (e) {}
+  function esc(e){ if (e.key === "Escape") close(); }
+  function close(){
+    box.classList.remove("on"); document.removeEventListener("keydown", esc);
+    setTimeout(function(){ box.hidden = true; }, 260);
+  }
+  function open(){
+    box.hidden = false; void box.offsetWidth; box.classList.add("on");
+    document.addEventListener("keydown", esc);
+    try { sessionStorage.setItem("sd-promo", "1"); } catch (e) {}
+  }
+  var b = box.querySelectorAll("[data-x]");
+  for (var i = 0; i < b.length; i++) b[i].addEventListener("click", close);
+  var freeAt = 0;
+  (function wait(){   // waits for the login box to be gone, then a short pause
+    if (document.documentElement.classList.contains("lg-on")) { freeAt = 0; return setTimeout(wait, 400); }
+    if (!freeAt) freeAt = Date.now();
+    if (Date.now() - freeAt >= 1200) return open();
+    setTimeout(wait, 300);
+  })();
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var K="sd-lib-read", R={};
+  try{R=JSON.parse(localStorage.getItem(K)||"{}")||{};}catch(e){R={};}
+  function save(){try{localStorage.setItem(K,JSON.stringify(R));}catch(e){}}
+  var NX={ch10:["#people","Next: traders to follow"]};
+  document.querySelectorAll(".done").forEach(function(b){
+    var c=b.getAttribute("data-ch"), n=+c.slice(2), w=document.createElement("div"), a=document.createElement("a");
+    w.className="chx"; b.parentNode.insertBefore(w,b); w.appendChild(b);
+    var nx=NX[c]||["#ch"+(n+1),"Next: chapter "+(n+1)]; a.className="nxt"; a.href=nx[0]; a.textContent=nx[1]; w.appendChild(a);
+  });
+  function paint(){
+    var n=0;
+    document.querySelectorAll(".done").forEach(function(b){
+      var c=b.getAttribute("data-ch"), on=!!R[c], a=document.querySelector('.toc a[href="#'+c+'"]');
+      if(on)n++; b.classList.toggle("on",on); b.setAttribute("aria-pressed",String(on));
+      b.textContent=on?"✓ Read (tap to undo)":"Mark chapter "+c.slice(2)+" as read";
+      if(a)a.parentNode.classList.toggle("lr-on",on);
+    });
+    var p=document.getElementById("lprog"); if(p)p.textContent=n+" of 10 read";
+  }
+  document.addEventListener("click",function(e){
+    var b=e.target.closest(".done"); if(!b)return;
+    var c=b.getAttribute("data-ch"); if(R[c])delete R[c]; else R[c]=1; save(); paint();
+  });
+  paint();
+  var tb=document.getElementById("theme"), root=document.documentElement;
+  function setT(t){root.dataset.theme=t; if(tb)tb.textContent=t==="dark"?"☀ Light":"☾ Dark";}
+  setT(root.dataset.theme||"light");
+  if(tb)tb.addEventListener("click",function(){var t=root.dataset.theme==="dark"?"light":"dark";setT(t);try{localStorage.setItem("sd-theme",t);}catch(e){}});
+})();
+</script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+</body>
+</html>
