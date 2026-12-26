@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><script id="sd-apphead">(function(){try{var A=window.SDApp;if(!A)return;if(A.desktop&&A.desktop()==="1"){var m=document.querySelector('meta[name="viewport"]');if(m)m.setAttribute("content","width=1280");}if(A.save)document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[download]"):null;if(!a||!/^(blob|data):/.test(a.href))return;e.preventDefault();var n=a.getAttribute("download")||"sector-desk-file";fetch(a.href).then(function(r){return r.blob();}).then(function(b){var f=new FileReader();f.onload=function(){var s=String(f.result);A.save(n,b.type||"application/octet-stream",s.slice(s.indexOf(",")+1));};f.readAsDataURL(b);}).catch(function(){alert("Could not save the file.");});},true);var mine=101;try{if(A.build)mine=+A.build()||101;}catch(e){}var go=function(){if(document.getElementById("sd-appupd"))return;fetch("app/version.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(!j||!(+j.v>mine)||document.getElementById("sd-appupd"))return;try{if(localStorage.getItem("sd-appupd-x")===String(j.v))return;}catch(e){}var d=document.createElement("div");d.id="sd-appupd";d.setAttribute("role","status");d.style.cssText="position:fixed;left:10px;right:10px;top:10px;z-index:2147483000;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;background:#fffdf7;color:#18181b;border:2px solid #18181b;border-radius:14px;box-shadow:3px 3px 0 #18181b;font:600 14px/1.3 system-ui,sans-serif";d.innerHTML='<span style="flex:1"><b style="display:block;font-size:14.5px">New app version ready</b><small style="font-weight:500;color:#5b5b60">Get the latest features.</small></span>'+'<a href="app/SectorDesk.apk" style="padding:8px 14px;border:2px solid #18181b;border-radius:10px;background:#fff0b5;color:#18181b;font-weight:800;text-decoration:none">Update</a>'+'<button type="button" aria-label="Not now" style="border:0;background:none;font-size:20px;line-height:1;padding:4px 6px;color:#18181b">×</button>';d.querySelector("button").onclick=function(){try{localStorage.setItem("sd-appupd-x",String(j.v));}catch(e){}d.remove();};document.body.appendChild(d);}).catch(function(){});};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else setTimeout(go,0);}catch(e){}})();</script>
+<title>News · Sector Desk India</title>
+<meta name="theme-color" content="#f4f0e8">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800;900&family=Source+Sans+3:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" crossorigin>
+<script>try{var t=localStorage.getItem("sd-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script><script>try{if(!localStorage.getItem("sd-auth"))document.documentElement.classList.add("lg-on");}catch(e){}</script><script>try{if(!localStorage.getItem("sd-auth")){var s=document.createElement("script");s.async=true;s.src="//gc.zgo.at/count.js";s.setAttribute("data-goatcounter","https://sectordesk.goatcounter.com/count");document.head.appendChild(s);}}catch(e){}</script>
+<style>:root{--page:#f4f0e8;--surface:#fffdf8;--ink:#18181b;--ink2:#55555c;--line:#e3ddd0;--border:#18181b;--wash:rgba(255,240,181,.6);
+--brand:#18181b;--on:#fffdf8;--on-warn:#18181b;--card:var(--surface);--rule2:var(--border);--bw:1px;--y:#fff0b5;--g:#d3f0de;
+--sh:2px 2px 0 #18181b;--sh2:1px 1px 0 #18181b;--warning:#f6d27e;--good:#9bdcb7;--critical:#f5aea5;
+--disp:"Archivo","Arial Narrow","Segoe UI",system-ui,sans-serif;--sans:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+.lg-wrap{display:none}
+html.lg-on{overflow:hidden}
+html.lg-on .lg-wrap{display:flex}
+.lg-wrap{position:fixed;inset:0;z-index:2147483600;align-items:flex-start;justify-content:center;padding:6vh 18px 30px;overflow-y:auto;
+ background:var(--paper,var(--page,#f4f0e8))}
+.lg-card{width:100%;max-width:430px;margin:auto 0;padding:28px 26px 22px;background:var(--card,var(--surface,#fffdf8));color:var(--ink,#18181b);
+ border:var(--bw,1px) solid var(--rule2,var(--border,#18181b));border-radius:18px;box-shadow:var(--sh,3px 3px 0 #18181b);font-family:var(--sans,system-ui)}
+.lg-brand{margin:0 0 18px;font:900 30px/1 var(--disp,system-ui);font-stretch:75%;letter-spacing:-.03em;text-transform:uppercase;word-spacing:.12em}
+.lg-brand span{display:inline-block;margin-left:6px;padding:0 5px;background:var(--y,#fff0b5);color:#18181b;border:1px solid var(--rule2,var(--border,#18181b));box-shadow:var(--sh2,1px 1px 0 #18181b)}
+.lg-card h2{margin:0 0 6px;font:800 22px/1.25 var(--sans,system-ui)}
+.lg-sub{margin:0 0 18px;color:var(--ink2,#55555c);font-size:15.5px;line-height:1.5}
+.lg-g{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:50px;border:1px solid var(--rule2,var(--border,#18181b));border-radius:12px;
+ background:#fff;color:#18181b;font:700 16.5px var(--sans,system-ui);cursor:pointer;box-shadow:var(--sh2,1px 1px 0 #18181b)}
+.lg-g svg{width:20px;height:20px}
+.lg-or{display:flex;align-items:center;gap:10px;margin:18px 0 14px;color:var(--ink2,#55555c);font:600 13px var(--sans,system-ui)}
+.lg-or::before,.lg-or::after{content:"";flex:1;height:1px;background:var(--line,#d9d3c7)}
+.lg-card label{display:block;margin:0 0 6px;font:600 14px var(--sans,system-ui)}
+.lg-card input{width:100%;height:48px;margin:0 0 12px;padding:0 14px;border:1px solid var(--rule2,var(--border,#18181b));border-radius:12px;
+ background:var(--paper2,var(--page,#f4f0e8));color:var(--ink,#18181b);font:500 17px var(--sans,system-ui)}
+.lg-card input:focus,.lg-card button:focus-visible{outline:2px solid var(--ink,#18181b);outline-offset:1px}
+.lg-go{width:100%;height:50px;border:1px solid var(--rule2,var(--border,#18181b));border-radius:12px;background:var(--y,#fff0b5);color:#18181b;
+ font:800 17px var(--sans,system-ui);cursor:pointer;box-shadow:var(--sh2,1px 1px 0 #18181b)}
+.lg-go:disabled,.lg-g:disabled{opacity:.6;cursor:wait}
+.lg-row{display:flex;justify-content:space-between;gap:10px;margin:12px 0 0;flex-wrap:wrap}
+.lg-link{background:none;border:0;padding:6px 0;color:var(--ink,#18181b);font:600 14.5px var(--sans,system-ui);text-decoration:underline;cursor:pointer}
+.lg-tabs{display:flex;gap:6px;margin:0 0 14px;padding:4px;border:1px solid var(--rule2,var(--border,#18181b));border-radius:12px}
+.lg-tabs button{flex:1;height:38px;border:0;border-radius:9px;background:none;color:var(--ink,#18181b);font:700 14.5px var(--sans,system-ui);cursor:pointer}
+.lg-tabs button[aria-pressed=true]{background:var(--y,#fff0b5);color:#18181b}
+.lg-ver{margin:0 0 14px;font-size:15.5px;line-height:1.5}
+.lg-msg{min-height:22px;margin:12px 0 0;font:600 14.5px/1.45 var(--sans,system-ui);color:#b42318}
+.lg-msg.ok{color:#1d7a4d}
+.lg-fine{margin:14px 0 0;color:var(--ink2,#55555c);font-size:13px;line-height:1.5}
+.lg-card [hidden]{display:none!important}
+.lg-card,.lg-card *{box-sizing:border-box}
+.lg-gbox{display:flex;justify-content:center;min-height:44px}
+.lg-chrome{display:flex;align-items:center;justify-content:center;height:44px;margin:0 0 14px;border:var(--bw,1px) solid var(--rule2,#18181b);border-radius:12px;background:var(--y,#fff0b5);color:#18181b;font:700 15px var(--sans,system-ui);text-decoration:none}
+.lg-chrome.soft{height:38px;background:transparent;font-size:14px;font-weight:600}
+.lg-hint{margin:10px 0 14px;color:var(--ink2,#55555c);font:500 13.5px/1.45 var(--sans,system-ui)}
+.lg-plan{font-weight:600}
+.lg-me{margin:18px 0 0;text-align:center;color:var(--ink2,#55555c);font:500 13.5px var(--sans,system-ui)}
+.lg-me button{background:none;border:0;padding:4px;color:var(--ink,#18181b);font:600 13.5px var(--sans,system-ui);text-decoration:underline;cursor:pointer}
+.lg-akey{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;max-width:360px;margin:10px auto 0}
+.lg-akey input{flex:1 1 200px;min-width:0;padding:9px 11px;border:var(--bw,1px) solid var(--rule2,var(--border,#d4d4d8));border-radius:10px;background:var(--card,#fff);color:var(--ink,#18181b);font:500 14px var(--sans,system-ui)}
+.lg-akey button{padding:9px 14px;border:var(--bw,1px) solid var(--ink,#18181b);border-radius:10px;background:var(--y,#fff0b5);color:#18181b;font:600 14px var(--sans,system-ui);cursor:pointer}
+.lg-akey span{flex-basis:100%;text-align:center;color:#b42318;font:500 13px var(--sans,system-ui)}
+.lg-akey span:empty{display:none}
+
+html,body{margin:0;min-height:100%;background:var(--paper,#f4f0e8);color:var(--ink,#18181b)}
+.sd-sh{display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:14vh 18px 30px;box-sizing:border-box}
+html.lg-on .sd-sh{visibility:hidden}
+.sd-sh-t{margin:0 0 16px;font:600 16.5px/1.5 var(--sans,system-ui);color:var(--ink,#18181b)}
+.sd-sh-bar{position:relative;height:6px;overflow:hidden;border:1px solid var(--rule2,#18181b);border-radius:6px;background:var(--paper2,#ece6da)}
+.sd-sh-bar i{position:absolute;inset:0 auto 0 0;width:38%;border-radius:5px;background:var(--y,#fff0b5);border-right:1px solid var(--rule2,#18181b);animation:sdsh 1.2s ease-in-out infinite}
+@keyframes sdsh{from{transform:translateX(-100%)}to{transform:translateX(270%)}}
+@media (prefers-reduced-motion:reduce){.sd-sh-bar i{animation:none;width:100%;opacity:.7}}
+.sd-sh [hidden],.sd-sh[hidden]{display:none!important}
+.sd-sh .lg-go{margin-top:4px}
+.sd-sh noscript p{margin:0;font:500 15px/1.5 var(--sans,system-ui)}
+.sd-buy{max-width:460px}
+.sd-bt{margin:4px 0 8px;font:800 24px/1.2 var(--sans,system-ui);color:var(--ink,#18181b)}
+.sd-bp{margin:0 0 14px;font:500 15.5px/1.55 var(--sans,system-ui);color:var(--ink2,#3f3f46)}
+.sd-plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sd-pl{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid var(--rule2,#18181b);border-radius:14px;background:var(--paper,#f4f0e8);box-shadow:var(--sh2,1px 1px 0 #18181b)}
+.sd-pl b{font:700 15px var(--sans,system-ui)}
+.sd-pr{font:900 28px/1 var(--disp,var(--sans,system-ui));color:var(--ink,#18181b)}
+.sd-pay{margin-top:6px;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+.sd-pay[aria-disabled=true]{opacity:.45;pointer-events:none}
+.sd-bn{margin:14px 0 10px;font:500 14px/1.55 var(--sans,system-ui);color:var(--ink2,#3f3f46)}
+.sd-sh-out{display:block;margin:12px auto 0;padding:6px;background:none;border:0;color:var(--ink,#18181b);font:600 14px var(--sans,system-ui);text-decoration:underline;cursor:pointer}.sd-sh-out[hidden]{display:none}
+.sd-again{width:100%;height:44px;border:1px solid var(--rule2,#18181b);border-radius:10px;background:var(--card,#fffdf8);color:var(--ink,#18181b);font:700 15px var(--sans,system-ui);cursor:pointer}
+.sd-bf{margin:12px 0 0;font:500 14px/1.5 var(--sans,system-ui);color:var(--ink2,#3f3f46)}
+.sd-bf button{border:0;background:none;padding:0;font:inherit;text-decoration:underline;color:inherit;cursor:pointer}
+.sd-bf a{color:inherit}
+@media (max-width:380px){.sd-plans{grid-template-columns:1fr}}
+.sd-upi{margin-top:4px}
+.sd-ut{margin:0 0 10px;font:800 19px/1.3 var(--sans,system-ui);color:var(--ink,#18181b)}
+.sd-qrw{display:flex;justify-content:center;padding:14px;border:1px solid var(--rule2,#18181b);border-radius:14px;background:#fff;box-shadow:var(--sh2,1px 1px 0 #18181b)}
+.sd-qrw{padding:10px}
+.sd-qr{display:block;max-width:100%;max-height:440px;width:auto;height:auto;border-radius:8px}
+.sd-usv{margin-top:10px;display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}
+.sd-utip{margin:8px 0 0;font:500 13.5px/1.5 var(--sans,system-ui);color:var(--ink2,#3f3f46)}
+.sd-ust{margin:14px 0 10px;padding-left:20px;font:500 14.5px/1.55 var(--sans,system-ui);color:var(--ink2,#3f3f46)}
+.sd-ust li{margin:3px 0}
+.sd-ux{display:grid;gap:8px}
+.sd-ux a{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.sd-umc{margin-top:8px}
+.sd-un{margin:12px 0 6px}
+.sd-bk{display:block;margin:4px 0 0;padding:6px 0;background:none;border:0;color:var(--ink,#18181b);font:600 14px var(--sans,system-ui);text-decoration:underline;cursor:pointer}
+html[data-theme=dark] .sd-qrw{border-color:#d4d4d8}
+</style>
+</head>
+<body>
+<!--sd-shell-->
+<div class="sd-sh" id="sd_sh"><div class="lg-card">
+<p class="lg-brand"><i class="sdlogo" style="display:block;width:54px;height:54px;margin:0 0 12px;line-height:0;font-style:normal"><svg viewBox="0 0 100 100" width="100%" height="100%" style="width:100%;height:100%;display:block" aria-hidden="true" focusable="false"><path d="M44,58 L74.43,48.11 A32,32 0 1 1 44,26 Z" fill="currentColor" stroke="none"/><path d="M51.64,47.48 L51.64,15.48 A32,32 0 0 1 82.08,37.59 Z" transform="translate(3.5 3.5)" fill="currentColor" stroke="none"/><path d="M51.64,47.48 L51.64,15.48 A32,32 0 0 1 82.08,37.59 Z" fill="#ffd23f" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/></svg></i>Sector Desk<span>India</span></p>
+<p class="sd-sh-t" id="sd_sh_t" role="status" aria-live="polite">Loading today's data…</p>
+<div class="sd-sh-bar" id="sd_sh_bar" aria-hidden="true"><i></i></div>
+<button type="button" class="lg-go" id="sd_sh_retry" hidden>Try again</button>
+<button type="button" class="sd-sh-out" id="sd_sh_out" hidden>Log out</button>
+<noscript><p>Turn on JavaScript in your browser to use Sector Desk.</p></noscript>
+</div></div>
+<div class="sd-sh" id="sd_buy" hidden><div class="lg-card sd-buy">
+<p class="lg-brand"><i class="sdlogo" style="display:block;width:54px;height:54px;margin:0 0 12px;line-height:0;font-style:normal"><svg viewBox="0 0 100 100" width="100%" height="100%" style="width:100%;height:100%;display:block" aria-hidden="true" focusable="false"><path d="M44,58 L74.43,48.11 A32,32 0 1 1 44,26 Z" fill="currentColor" stroke="none"/><path d="M51.64,47.48 L51.64,15.48 A32,32 0 0 1 82.08,37.59 Z" transform="translate(3.5 3.5)" fill="currentColor" stroke="none"/><path d="M51.64,47.48 L51.64,15.48 A32,32 0 0 1 82.08,37.59 Z" fill="#ffd23f" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/></svg></i>Sector Desk<span>India</span></p>
+<h1 class="sd-bt" id="sd_bt">Choose your plan</h1>
+<p class="sd-bp" id="sd_bp"></p>
+<div class="sd-plans">
+<div class="sd-pl"><b>1 month</b><span class="sd-pr" id="sd_p1"></span><a class="lg-go sd-pay" id="sd_l1" target="_blank" rel="noopener">Pay</a></div>
+<div class="sd-pl"><b>3 months</b><span class="sd-pr" id="sd_p3"></span><a class="lg-go sd-pay" id="sd_l3" target="_blank" rel="noopener">Pay</a></div>
+</div>
+<div class="sd-upi" id="sd_upi" hidden>
+<p class="sd-ut" id="sd_ut"></p>
+<div class="sd-qrw"><img class="sd-qr" id="sd_qr" alt="QR code to pay by UPI"></div>
+<a class="sd-again sd-usv" id="sd_usv" download="sector-desk-pay-qr.png" hidden>Save QR to this phone</a>
+<p class="sd-utip" id="sd_utip" hidden>Paying on this phone? Tap Save QR, then in GPay or PhonePe tap Scan and pick the QR from your photos.</p>
+<ol class="sd-ust">
+<li id="sd_ust1">Scan this QR in any UPI app (GPay, PhonePe, Paytm) and pay <b id="sd_uam"></b>.</li>
+<li>Take a screenshot of the payment.</li>
+<li>Send the screenshot and your login email to us in a DM on X.</li>
+</ol>
+<div class="sd-ux" id="sd_ux"></div>
+<button type="button" class="sd-again sd-umc" id="sd_umc">Copy my message for the DM</button>
+<p class="sd-bn sd-un" id="sd_un">We add your plan after we check the payment. Keep this page open: it opens by itself.</p>
+<button type="button" class="sd-bk" id="sd_uback">&larr; Back to plans</button>
+</div>
+<p class="sd-bn" id="sd_bn"></p>
+<button type="button" class="sd-again" id="sd_again">I have paid: check again</button>
+<p class="sd-bf">Logged in as <b id="sd_bme"></b> · <button type="button" id="sd_bout">Log out</button></p>
+<p class="sd-bf sd-lib"><a href="library.html">Read the free Trading Library</a></p>
+</div></div>
+<div class="lg-wrap" id="lg" role="dialog" aria-modal="true" aria-labelledby="lg_t">
+<div class="lg-card">
+<p class="lg-brand"><i class="sdlogo" style="display:block;width:54px;height:54px;margin:0 0 12px;line-height:0;font-style:normal"><svg viewBox="0 0 100 100" width="100%" height="100%" style="width:100%;height:100%;display:block" aria-hidden="true" focusable="false"><path d="M44,58 L74.43,48.11 A32,32 0 1 1 44,26 Z" fill="currentColor" stroke="none"/><path d="M51.64,47.48 L51.64,15.48 A32,32 0 0 1 82.08,37.59 Z" transform="translate(3.5 3.5)" fill="currentColor" stroke="none"/><path d="M51.64,47.48 L51.64,15.48 A32,32 0 0 1 82.08,37.59 Z" fill="#ffd23f" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/></svg></i>Sector Desk<span>India</span></p>
+<h2 id="lg_t">Log in to continue</h2>
+<p class="lg-sub">Log in once on this phone or laptop and it remembers you.</p>
+<div id="lg_main">
+<button type="button" class="lg-g" id="lg_google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
+<div class="lg-gbox" id="lg_gbox" hidden></div>
+<p class="lg-hint" id="lg_ghint" hidden></p>
+<a class="lg-chrome" id="lg_chrome" hidden>Open in Chrome</a>
+<p class="lg-or" id="lg_or">or use your email</p>
+<div class="lg-tabs" role="group" aria-label="Email login"><button type="button" id="lg_t_in" aria-pressed="true">Log in</button><button type="button" id="lg_t_up" aria-pressed="false">Create account</button></div>
+<form id="lg_f" novalidate>
+<label for="lg_em">Email</label><input id="lg_em" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+<label for="lg_pw">Password</label><input id="lg_pw" type="password" autocomplete="current-password" placeholder="At least 6 characters" required>
+<button class="lg-go" type="submit" id="lg_go">Log in</button>
+<p class="lg-row"><button type="button" class="lg-link" id="lg_forgot">Forgot password?</button></p>
+</form>
+</div>
+<div id="lg_verify" hidden>
+<p class="lg-ver">We sent a link to <b id="lg_vto"></b>. Open the email, tap the link to confirm it is your email, then come back here.</p>
+<button class="lg-go" type="button" id="lg_vdone">I have confirmed my email</button>
+<p class="lg-row"><button type="button" class="lg-link" id="lg_vagain">Send the link again</button><button type="button" class="lg-link" id="lg_vout">Use another email</button></p>
+</div>
+<p class="lg-msg" id="lg_msg" role="status" aria-live="polite"></p>
+<p class="lg-fine">We use your email only to log you in and to count how many people use Sector Desk. We never share it and never send marketing mail.</p>
+</div></div><script>window.SD_AUTH={"apiKey": "AIzaSyBZgdvqXCRIp39yAbweuz-4Ol8_hmkSn-E", "authDomain": "sector-desk-india.firebaseapp.com", "projectId": "sector-desk-india", "appId": "1:355239941671:web:a7e7af773776b78204e002"};window.SD_FBV="10.12.2";window.SD_GID="";window.SD_GID_APP="355239941671-vcjl3m6l6una64jus2jt1uhkaqssnd56.apps.googleusercontent.com";window.SD_ADMINS=["sectordeskindia@gmail.com"];window.SD_RGV=["30c2b4551e762f994ef365cebad494c1b5b7112c98799a80c3d2273ca1218f64"];window.SD_SHDEF=["regime", "ipoh", "rgmm", "rgbo", "rgms", "rgq", "kitecli", "radha", "ipfx"];window.SD_AXK=["aschoff"];window.SD_SHNEW={"ipoh": 1797964200000, "radha": 1798140300000, "kitecli": 1798191300000, "ipfx": 1798116000000, "rgmm": 1798116000000, "rgbo": 1798116000000, "rgq": 1798117200000, "rgms": 1798126200000};</script>
+<script type="module">
+const PAGE = "newsp", LJ = "\nconst C = window.SD_AUTH, V = window.SD_FBV, ADM = window.SD_ADMINS || [], GID = window.SD_GID || \"\";\nconst GIDAPP = window.SD_GID_APP || GID;   // our Android app: the phone's own Google login needs only this ID\nconst UA = navigator.userAgent || \"\";\n// iPhone/iPad (every browser there is Safari inside) and Mac Safari block the Google pop-up of firebaseapp.com\nconst APPLE = /iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1)\n  || (/Macintosh/.test(UA) && /Safari\\//.test(UA) && !/Chrome|Chromium|CriOS|FxiOS|EdgiOS|Edg\\/|Firefox/.test(UA));\nconst SDAPP = !!window.SDApp || /SectorDeskApp\\//.test(UA);   // our own Android app\nconst INAPP = !SDAPP && /FBAN|FBAV|Instagram|Line\\/|; wv\\)|Snapchat|LinkedInApp|Telegram|Twitter|Barcelona/i.test(UA);\nconst ANDROID = /Android/i.test(UA), MOBILE = APPLE || /Android|Mobile/i.test(UA);\nconst $ = (i) => document.getElementById(i);\nconst ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; };\nconst msg = (t, ok) => { const m = $(\"lg_msg\"); m.textContent = t || \"\"; m.className = \"lg-msg\" + (ok ? \" ok\" : \"\"); };\nconst show = () => document.documentElement.classList.add(\"lg-on\");\nconst hide = () => { document.documentElement.classList.remove(\"lg-on\"); msg(\"\"); };\nconst day = (d) => (d || new Date()).toLocaleDateString(\"en-CA\", { timeZone: \"Asia/Kolkata\" });\nlet slow = setTimeout(() => { if (document.documentElement.classList.contains(\"lg-on\")) msg(\"The login is taking long to load. Check your internet and refresh the page.\"); }, 15000);\nconst base = \"https://www.gstatic.com/firebasejs/\" + V + \"/\";\nconst [A, AU, FS] = await Promise.all([import(base + \"firebase-app.js\"), import(base + \"firebase-auth.js\"), import(base + \"firebase-firestore.js\")]);\nclearTimeout(slow);\nconst app = (A.getApps && A.getApps().length) ? A.getApp() : A.initializeApp(C), db = FS.getFirestore(app);\n// with the Web client ID, Google login does not use the firebaseapp.com pop-up at all\nlet auth;\ntry { auth = GID ? AU.initializeAuth(app, { persistence: [AU.indexedDBLocalPersistence, AU.browserLocalPersistence] }) : AU.getAuth(app); }\ncatch (e) { auth = AU.getAuth(app); }   // already started once on this page (protected pages)\nconst ERR = {\n  \"auth/invalid-credential\": \"Wrong email or password.\", \"auth/wrong-password\": \"Wrong email or password.\", \"auth/user-not-found\": \"No account with this email. Tap Create account.\",\n  \"auth/invalid-email\": \"Enter a valid email, like you@gmail.com.\", \"auth/email-already-in-use\": \"This email already has an account. Tap Log in.\",\n  \"auth/weak-password\": \"Use a password of at least 6 characters.\", \"auth/too-many-requests\": \"Too many tries. Please wait a few minutes.\",\n  \"auth/popup-blocked\": \"Your browser blocked the Google window. Allow pop-ups, or use your email below.\",\n  \"auth/unauthorized-domain\": \"This website is not added in Firebase yet (Authentication \u2192 Settings \u2192 Authorized domains).\",\n  \"auth/network-request-failed\": \"No internet connection. Try again.\",\n  \"auth/operation-not-supported-in-this-environment\": \"Google login does not work inside this app. Open the site in Chrome or Safari, or use your email below.\",\n  \"auth/web-storage-unsupported\": \"Google login does not work inside this app. Open the site in Chrome or Safari, or use your email below.\"\n};\nconst er = (e) => ERR[e && e.code] || (\"Something went wrong (\" + ((e && (e.code || e.message)) || \"error\") + \"). Try again.\");\nlet MODE = \"in\";\nconst setMode = (m) => { MODE = m; $(\"lg_t_in\").setAttribute(\"aria-pressed\", String(m === \"in\")); $(\"lg_t_up\").setAttribute(\"aria-pressed\", String(m === \"up\"));\n  $(\"lg_go\").textContent = m === \"in\" ? \"Log in\" : \"Create account\"; $(\"lg_pw\").setAttribute(\"autocomplete\", m === \"in\" ? \"current-password\" : \"new-password\"); msg(\"\"); };\n$(\"lg_t_in\").addEventListener(\"click\", () => setMode(\"in\"));\n$(\"lg_t_up\").addEventListener(\"click\", () => setMode(\"up\"));\nconst verifyView = (u) => { $(\"lg_main\").hidden = true; $(\"lg_verify\").hidden = false; $(\"lg_vto\").textContent = u.email || \"\"; };\nconst mainView = () => { $(\"lg_main\").hidden = false; $(\"lg_verify\").hidden = true; };\nconst fresh = () => { try { sessionStorage.setItem(\"sd-fresh\", \"1\"); } catch (e) {} };\nfunction appGoogle() {   // inside our Android app: the phone's own Google login (Google blocks its web login inside apps)\n  msg(\"Opening Google\\u2026\", true); fresh();\n  window.SD_APP_GOOGLE = (tok, err) => {\n    if (tok) { onGoogle({ credential: tok }); return; }\n    msg(err === \"cancel\" ? \"\" : \"Google login did not work in the app. Please use your email below.\");\n  };\n  try { window.SDApp.google(GIDAPP); } catch (e) { msg(\"Google login did not work in the app. Please use your email below.\"); }\n}\n$(\"lg_google\").addEventListener(\"click\", async () => {\n  if (SDAPP && window.SDApp && GIDAPP) { appGoogle(); return; }\n  const b = $(\"lg_google\"); b.disabled = true; msg(\"\"); fresh();\n  try { await AU.signInWithPopup(auth, new AU.GoogleAuthProvider(), AU.browserPopupRedirectResolver); }\n  catch (e) { if (e.code !== \"auth/popup-closed-by-user\" && e.code !== \"auth/cancelled-popup-request\") msg(er(e)); }\n  b.disabled = false;\n});\nconst hint = (t) => { const h = $(\"lg_ghint\"); h.textContent = t || \"\"; h.hidden = !t; };\nfunction noGoogle() {   // the old firebaseapp.com pop-up breaks on phones (iPhone, in-app tabs): email only, said plainly\n  $(\"lg_google\").hidden = true; $(\"lg_gbox\").hidden = true; $(\"lg_or\").hidden = true;\n  hint(APPLE ? \"On iPhone and iPad, log in with your email below.\" : \"On phones, log in with your email below.\");\n}\nfunction gisLoad() {   // Google's own sign-in button (accounts.google.com), loaded on this page\n  return new Promise((ok) => {\n    if (window.google && google.accounts && google.accounts.id) return ok(google.accounts.id);\n    const s = document.createElement(\"script\"); s.src = \"https://accounts.google.com/gsi/client\"; s.async = true;\n    const t = setTimeout(() => ok(null), 12000);\n    s.onload = () => { clearTimeout(t); ok(window.google && google.accounts && google.accounts.id ? google.accounts.id : null); };\n    s.onerror = () => { clearTimeout(t); ok(null); };\n    document.head.appendChild(s);\n  });\n}\nasync function onGoogle(r) {\n  msg(\"Logging you in\u2026\", true); fresh();\n  try { await AU.signInWithCredential(auth, AU.GoogleAuthProvider.credential(r && r.credential)); msg(\"\"); }\n  catch (e) { msg(e && e.code === \"auth/invalid-credential\" ? \"Google login is not fully set up yet. Please use your email below.\" : er(e)); }\n}\nif (SDAPP && window.SDApp && GIDAPP) { $(\"lg_google\").hidden = false; $(\"lg_gbox\").hidden = true; $(\"lg_or\").hidden = false; }\nelse if (GID) {\n  $(\"lg_google\").hidden = true; $(\"lg_gbox\").hidden = false;\n  gisLoad().then((id) => {\n    if (!id) { if (MOBILE) noGoogle(); else { $(\"lg_gbox\").hidden = true; $(\"lg_google\").hidden = false; } return; }\n    id.initialize({ client_id: GID, callback: onGoogle, ux_mode: \"popup\", auto_select: false, cancel_on_tap_outside: true, context: \"signin\" });\n    const w = Math.max(220, Math.min(400, Math.min(window.innerWidth - 36, 430) - 52));\n    id.renderButton($(\"lg_gbox\"), { type: \"standard\", theme: \"outline\", size: \"large\", text: \"continue_with\", shape: \"rectangular\", logo_alignment: \"center\", width: w });\n  });\n} else if (MOBILE && !(ANDROID && !INAPP && !SDAPP)) noGoogle();   // Android Chrome: the Google pop-up works there (iPhone: email)\nconst toChrome = () => { const c = $(\"lg_chrome\"); c.hidden = false;\n  c.href = \"intent://\" + location.host + location.pathname + location.search + \"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=\"\n    + encodeURIComponent(location.href.split(\"#\")[0]) + \";end\"; };\nif (INAPP) {   // link opened inside X, Instagram, Telegram...: Google login is blocked there by Google itself\n  hint(\"You opened Sector Desk inside another app. \" + (ANDROID ? \"Tap Open in Chrome, or log in with your email below.\" : \"Open this page in Safari, or log in with your email below.\"));\n  if (ANDROID) toChrome();\n} else if (ANDROID && !SDAPP) {   // links from Gmail, WhatsApp or Claude open in a small in-app tab, where Google login can fail\n  hint(\"Opened from Gmail or WhatsApp and Google login shows an error? Open this page in Chrome.\");\n  toChrome(); $(\"lg_chrome\").classList.add(\"soft\");\n}\n$(\"lg_f\").addEventListener(\"submit\", async (ev) => {\n  ev.preventDefault(); const em = ($(\"lg_em\").value || \"\").trim().toLowerCase(), pw = $(\"lg_pw\").value || \"\";\n  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(em)) { msg(\"Enter a valid email, like you@gmail.com.\"); return; }\n  if (pw.length < 6) { msg(\"Use a password of at least 6 characters.\"); return; }\n  const b = $(\"lg_go\"); b.disabled = true; msg(\"\"); fresh();\n  try {\n    if (MODE === \"up\") await AU.createUserWithEmailAndPassword(auth, em, pw);   // straight in, no confirm email\n    else await AU.signInWithEmailAndPassword(auth, em, pw);\n  } catch (e) { msg(er(e)); }\n  b.disabled = false;\n});\n$(\"lg_forgot\").addEventListener(\"click\", async () => {\n  const em = ($(\"lg_em\").value || \"\").trim().toLowerCase();\n  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(em)) { msg(\"Type your email above first, then tap Forgot password.\"); return; }\n  try { await AU.sendPasswordResetEmail(auth, em); msg(\"We sent a link to reset your password. Check your inbox and spam folder.\", true); } catch (e) { msg(er(e)); }\n});\n$(\"lg_vdone\").addEventListener(\"click\", async () => {\n  const u = auth.currentUser; if (!u) { mainView(); return; } fresh();\n  try { await u.reload(); } catch (e) {}\n  if (auth.currentUser && auth.currentUser.emailVerified) { await auth.currentUser.getIdToken(true).catch(() => {}); enter(auth.currentUser); }\n  else msg(\"Not confirmed yet. Open the link in the email first (check the spam folder too).\");\n});\n$(\"lg_vagain\").addEventListener(\"click\", async () => { try { await AU.sendEmailVerification(auth.currentUser); msg(\"We sent the link again.\", true); } catch (e) { msg(er(e)); } });\n$(\"lg_vout\").addEventListener(\"click\", async () => { await AU.signOut(auth); mainView(); });\n\n// one row per person per day (visits) + one row per person (users): this is what the admin sees\nasync function record(u) {\n  const d = day(), key = d + \"|\" + u.uid; if (ls(\"sd-visit\") === key || window.SD_REC === key) return; window.SD_REC = key;\n  const prov = ((u.providerData || [])[0] || {}).providerId || \"password\";\n  let first = false;\n  try { await FS.setDoc(FS.doc(db, \"visits\", u.uid + \"_\" + d), { uid: u.uid, email: u.email || \"\", day: d, at: FS.serverTimestamp() }); first = true; } catch (e) {}\n  const row = { email: u.email || \"\", name: u.displayName || \"\", provider: prov === \"google.com\" ? \"Google\" : \"Email\",\n    first: u.metadata && u.metadata.creationTime ? day(new Date(u.metadata.creationTime)) : d, last: FS.serverTimestamp(), lastDay: d };\n  if (first) row.days = FS.increment(1);\n  try { await FS.setDoc(FS.doc(db, \"users\", u.uid), row, { merge: true }); ls(\"sd-visit\", key); } catch (e) {}\n}\nfunction me(u) {\n  if (document.querySelector(\".lg-me\")) return;\n  const p = document.createElement(\"p\"); p.className = \"lg-me\"; p.innerHTML = 'Logged in as <b><\/b> \u00b7 <button type=\"button\">Log out<\/button>';\n  p.querySelector(\"b\").textContent = u.email || u.displayName || \"you\";\n  p.querySelector(\"button\").addEventListener(\"click\", async () => { await AU.signOut(auth); ls(\"sd-visit\", null); p.remove();\n    try { if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect(); } catch (e) {} });\n  try { const A = window.SDApp; if (A && A.setDesktop && A.desktop) {   // the app: Desktop site on / off (Mobile site = as before)\n    const dk = A.desktop() === \"1\", b = document.createElement(\"button\"); b.type = \"button\"; b.className = \"lg-desk\"; b.textContent = dk ? \"Mobile site\" : \"Desktop site\";\n    b.addEventListener(\"click\", () => { try { A.setDesktop(dk ? \"0\" : \"1\"); } catch (e) {} });\n    p.append(\" \u00b7 \", b); } } catch (e) {}\n  try { const A = window.SDApp; if (A && A.setLock && A.lock) {   // the app: fingerprint lock on / off (the phone asks for it first)\n    const on = A.lock() === \"1\", k = document.createElement(\"button\"); k.type = \"button\"; k.className = \"lg-lock\"; k.textContent = \"Fingerprint lock: \" + (on ? \"On\" : \"Off\");\n    k.addEventListener(\"click\", () => { try { A.setLock(on ? \"0\" : \"1\"); } catch (e) {} });\n    p.append(\" \u00b7 \", k); } } catch (e) {}\n  adminKey(u, p);\n  (document.querySelector(\"footer.foot\") || document.querySelector(\".page\") || document.querySelector(\".wrap\") || document.body).appendChild(p);\n}\nconst isAdm = (u) => !!(u && ADM.indexOf((u.email || \"\").toLowerCase()) >= 0);\n// Friend access: friends from sd_regime.txt (only fingerprints of their emails are in the page) see what the admin\n// turns on in the Friend access card (Firebase site_share/flags). data-sdfr = a friend, data-sdsh = what is shared.\nconst shOK = (k) => { const r = document.documentElement; return r.getAttribute(\"data-sdfr\") === \"1\" && (\" \" + (r.getAttribute(\"data-sdsh\") || \"\") + \" \").indexOf(\" \" + k + \" \") >= 0; };\nconst shDef = () => (Array.isArray(window.SD_SHDEF) ? window.SD_SHDEF : [\"regime\"]);\n// switches that start On but came after the card was last saved\nconst shMerge = (d) => { const on = Array.isArray(d.on) ? d.on.slice() : shDef().slice(), N = window.SD_SHNEW || {};\n  let t = 0; try { t = d.updated && d.updated.toMillis ? d.updated.toMillis() : 0; } catch (e) {}\n  Object.keys(N).forEach((k) => { if (on.indexOf(k) < 0 && t < N[k]) on.push(k); }); return on; };\nfunction shApply(on) {\n  const r = document.documentElement, a = (Array.isArray(on) ? on : []).filter((x) => typeof x === \"string\" && /^[a-z0-9-]{1,20}$/.test(x));\n  r.setAttribute(\"data-sdsh\", a.join(\" \")); r.setAttribute(\"data-sdrg\", a.indexOf(\"regime\") >= 0 ? \"1\" : \"0\");\n  window.dispatchEvent(new Event(\"sd-share\"));\n}\nfunction admMark(u) {   // the admin's own switches in the Friend access card (e.g. Stock Scanning chart off)\n  const r = document.documentElement;\n  if (!isAdm(u)) { r.setAttribute(\"data-sdax\", \"\"); return; }\n  r.setAttribute(\"data-sdax\", ls(\"sd-ax\") || \"\");\n  FS.getDoc(FS.doc(db, \"site_share\", \"flags\")).then((s) => {\n    const on = s.exists() && Array.isArray((s.data() || {}).on) ? s.data().on : [];\n    const ax = (window.SD_AXK || []).filter((k) => on.indexOf(k) >= 0).join(\" \");\n    ls(\"sd-ax\", ax || null); r.setAttribute(\"data-sdax\", ax);\n  }).catch(() => {});\n}\nfunction pubMark(u) {   // Friend access card switch \"Stock Scanning: chart (everyone)\" (Off = \"pchoff\" in the list)\n  const r = document.documentElement;\n  if (!u || isAdm(u)) { r.removeAttribute(\"data-sdpo\"); return; }\n  r.setAttribute(\"data-sdpo\", ls(\"sd-po\") || \"0\");\n  if (Date.now() - (+ls(\"sd-po-t\") || 0) < 600000) return;\n  FS.getDoc(FS.doc(db, \"site_share\", \"flags\")).then((s) => {\n    const on = s.exists() && Array.isArray((s.data() || {}).on) ? s.data().on : [];\n    const v = on.indexOf(\"pchoff\") >= 0 ? \"1\" : \"0\";\n    ls(\"sd-po\", v); ls(\"sd-po-t\", String(Date.now())); r.setAttribute(\"data-sdpo\", v);\n  }).catch(() => {});\n}\nfunction shareMark(u) {\n  const root = document.documentElement, L = window.SD_RGV || [], em = ((u && u.email) || \"\").toLowerCase();\n  root.setAttribute(\"data-sdrg\", \"0\"); root.setAttribute(\"data-sdfr\", \"0\"); root.setAttribute(\"data-sdsh\", \"\");\n  if (!em || isAdm(u) || !L.length || !window.crypto || !crypto.subtle || !window.TextEncoder) return;\n  const same = () => !!(window.SD_USER && (window.SD_USER.email || \"\").toLowerCase() === em);\n  crypto.subtle.digest(\"SHA-256\", new TextEncoder().encode(em)).then((b) => {\n    const h = Array.prototype.map.call(new Uint8Array(b), (v) => (\"0\" + v.toString(16)).slice(-2)).join(\"\");\n    if (L.indexOf(h) < 0 || !same()) return;\n    root.setAttribute(\"data-sdfr\", \"1\");\n    let c = null; try { c = JSON.parse(ls(\"sd-share\") || \"null\"); } catch (e) {}\n    shApply(c && c.em === em ? c.on : shDef());\n    FS.getDoc(FS.doc(db, \"site_share\", \"flags\")).then((s) => {\n      if (!same()) return;\n      const d = s.exists() ? (s.data() || {}) : null, on = d && Array.isArray(d.on) ? shMerge(d) : shDef();\n      ls(\"sd-share\", JSON.stringify({ em, on })); shApply(on);\n    }).catch(() => {});\n  }).catch(() => {});\n}\n// Views, Members and Notes also need the admin key on the device (the admin link, opened once). The app keeps its own storage,\n// so the admin pastes the key once in the app; Chrome (where the key already is) can copy it. Only the admin email sees these.\nfunction adminKey(u, p) {\n  try {\n    const kb = document.querySelector(\"[data-kh]\");\n    if (!isAdm(u) || !kb || !window.crypto || !crypto.subtle || !window.TextEncoder || document.querySelector(\".lg-akey,.lg-kcopy\")) return;\n    const kh = kb.getAttribute(\"data-kh\"), k0 = ls(\"sd-adm\") || \"\", app = !!window.SDApp;\n    const hex = (b) => Array.prototype.map.call(new Uint8Array(b), (v) => (\"0\" + v.toString(16)).slice(-2)).join(\"\");\n    crypto.subtle.digest(\"SHA-256\", new TextEncoder().encode(k0)).then((b) => {\n      const good = !!k0 && hex(b) === kh;\n      if (good) ls(\"sd-akey-try\", null);\n      if (good && !app && navigator.clipboard) {   // Chrome: copy the key for the app\n        const c = document.createElement(\"button\"); c.type = \"button\"; c.className = \"lg-kcopy\"; c.textContent = \"Copy admin key for the app\";\n        c.addEventListener(\"click\", () => { navigator.clipboard.writeText(k0).then(() => { c.textContent = \"Copied. Paste it in the app\"; }).catch(() => {}); });\n        p.append(\" \u00b7 \", c); return;\n      }\n      if (good || !app) return;\n      const f = document.createElement(\"form\"); f.className = \"lg-akey\";   // the app: paste the key (or the whole admin link) once\n      f.innerHTML = '<input type=\"password\" autocomplete=\"off\" aria-label=\"Admin key\"><button type=\"submit\">Save<\/button><span><\/span>';\n      f.querySelector(\"input\").placeholder = \"Paste admin key (once in this app)\";\n      if (ls(\"sd-akey-try\")) { f.querySelector(\"span\").textContent = \"That key did not work. Copy it again from Chrome.\"; ls(\"sd-akey-try\", null); }\n      f.addEventListener(\"submit\", (e) => { e.preventDefault(); let v = f.querySelector(\"input\").value.trim(); const i = v.indexOf(\"#admin=\");\n        if (i >= 0) v = v.slice(i + 7); try { v = decodeURIComponent(v); } catch (x) {} if (!v) return;\n        ls(\"sd-adm\", v); ls(\"sd-akey-try\", \"1\"); location.reload(); });\n      p.after(f);\n    }).catch(() => {});\n  } catch (e) {}\n}\n// kept on this phone for 10 minutes, so moving between pages does not read Firebase every time\nconst fresh10 = (k) => { try { const c = JSON.parse(ls(k) || \"null\"); if (c && Date.now() >= c.at && Date.now() - c.at < 600000) return c; } catch (e) {} return null; };\nasync function planCfg() {\n  const c = fresh10(\"sd-cfg\"); if (c) return c.d || {};\n  try { const s = await FS.getDoc(FS.doc(db, \"site_config\", \"access\")); const d = s.exists() ? (s.data() || {}) : {};\n    ls(\"sd-cfg\", JSON.stringify({ at: Date.now(), d: { mode: d.mode || \"\", oneDevice: d.oneDevice !== false } })); return d; } catch (e) { return {}; } }\nasync function myPlan(u) {\n  const em = (u.email || \"\").toLowerCase(), c = fresh10(\"sd-myplan\"); if (c && c.em === em) return c.u ? { until: c.u } : null;\n  try { const s = await FS.getDoc(FS.doc(db, \"members\", em)); const d = s.exists() ? (s.data() || {}) : null, t = d && d.until && d.until.toDate ? d.until.toDate().getTime() : 0;\n    ls(\"sd-myplan\", JSON.stringify({ at: Date.now(), em, u: t })); return d; } catch (e) { return null; } }\nconst tsDate = (t) => (t && t.toDate) ? t.toDate() : (t ? new Date(t) : null);\n// members mode: shows \"Plan till ...\" next to Log out, and keeps the account on one device at a time\nfunction planTag() {   // \"plan till 15 Jan 2027\" next to Log out\n  const till = window.SD_PLAN_TILL, m = document.querySelector(\".lg-me b\");\n  if (!m || !till || m.parentNode.querySelector(\".lg-plan\")) return;\n  const sp = document.createElement(\"span\"); sp.className = \"lg-plan\";\n  sp.textContent = \" \u00b7 plan till \" + till.toLocaleDateString(\"en-IN\", { day: \"numeric\", month: \"short\", year: \"numeric\", timeZone: \"Asia/Kolkata\" });\n  m.after(sp);\n}\nfunction devKind() {   // \"Android \u00b7 Chrome\", \"Windows \u00b7 Edge\", \"App \u00b7 Android\" (no name, no number: just the kind of device)\n  const a = navigator.userAgent || \"\";\n  const os = /Android/i.test(a) ? \"Android\" : /iPhone/i.test(a) ? \"iPhone\" : /iPad/i.test(a) ? \"iPad\" : /Windows/i.test(a) ? \"Windows\" : /Mac OS X|Macintosh/i.test(a) ? \"Mac\" : /Linux/i.test(a) ? \"Linux\" : \"Other\";\n  if (window.SDApp) return \"App \u00b7 \" + os;\n  const br = /Edg\\//.test(a) ? \"Edge\" : /OPR\\/|Opera/.test(a) ? \"Opera\" : /SamsungBrowser/.test(a) ? \"Samsung\" : /Firefox|FxiOS/.test(a) ? \"Firefox\" : /Chrome|CriOS/.test(a) ? \"Chrome\" : /Safari/.test(a) ? \"Safari\" : \"Browser\";\n  return os + \" \u00b7 \" + br;\n}\nasync function planWatch(u) {\n  if (isAdm(u) || window.SD_PLANW === u.uid) return; window.SD_PLANW = u.uid;\n  const cfg = await planCfg(); if (cfg.mode !== \"members\") return;\n  const p = await myPlan(u); window.SD_PLAN_TILL = tsDate(p && p.until); planTag();\n  if (cfg.oneDevice === false) return;\n  let id = ls(\"sd-dev\"); if (!id) { id = Math.random().toString(36).slice(2) + Date.now().toString(36); ls(\"sd-dev\", id); }\n  const ref = FS.doc(db, \"users\", u.uid);\n  let take = false, prev = null; try { take = sessionStorage.getItem(\"sd-fresh\") === \"1\"; sessionStorage.removeItem(\"sd-fresh\"); } catch (e) {}\n  try { const s = await FS.getDoc(ref); prev = s.exists() ? (s.data() || {}) : null; } catch (e) {}\n  if (!take) take = !(prev && prev.dev);\n  if (take) {   // this phone or laptop takes the account; the admin's Members list counts devices and switches (to spot a shared account)\n    const up = { dev: id, devAt: FS.serverTimestamp(), devKind: devKind() };\n    if (prev && prev.dev && prev.dev !== id) { up.devN = FS.increment(1); up.devPrev = String(prev.devKind || \"\").slice(0, 40); }\n    const ids = (prev && Array.isArray(prev.devIds)) ? prev.devIds : [];\n    if (ids.indexOf(id) < 0 && ids.length < 20) up.devIds = FS.arrayUnion(id);\n    try { await FS.setDoc(ref, up, { merge: true }); } catch (e) {}\n  }\n  try {\n    FS.onSnapshot(ref, (s) => {\n      const d = (s && s.data && s.data()) || {};\n      if (!d.dev || d.dev === id || window.SD_KICKED) return;\n      window.SD_KICKED = 1; ls(\"sd-kick\", \"1\");\n      AU.signOut(auth).catch(() => {});\n    }, () => {});\n  } catch (e) {}\n}\nfunction enter(u) {\n  const again = !!(window.SD_USER && window.SD_USER.uid === u.uid); window.SD_USER = u;\n  document.documentElement.setAttribute(\"data-sdadm\", isAdm(u) ? \"1\" : \"0\");   // admin cards only for the admin email\n  shareMark(u); admMark(u); pubMark(u);\n  ls(\"sd-uid\", u.uid); ls(\"sd-isadm\", isAdm(u) ? \"1\" : null);   // the journal keeps one journal per login on this browser\n  ls(\"sd-auth\", \"1\"); ls(\"sd-kick\", null); hide(); mainView(); record(u); me(u); window.dispatchEvent(new Event(\"sd-auth-in\"));\n  try { if (window.SDApp && window.SDApp.setAdmin) window.SDApp.setAdmin(isAdm(u) ? \"1\" : \"0\"); } catch (e) {}   // app: screenshots allowed only for the admin\n  planWatch(u); planTag();\n  try { if (window.SD_PROT) window.SD_PROT.ready({ FS, db, auth, AU }); } catch (e) {}   // protected page: load it from Firebase\n  if (!again) try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: \"login\", title: \"Login\", event: true }); } catch (e) {}\n}\nwindow.SD_AUTH_OFF = AU.onAuthStateChanged(auth, (u) => {\n  if (!u && window.SD_PROT && window.SD_PROT.rendered) { window.SD_USER = null; ls(\"sd-auth\", null); window.SD_PROT.clear().then(() => location.reload()); return; }   // logged out: back to the login page, copy deleted\n  if (!u) { try { if (window.SDApp && window.SDApp.setAdmin) window.SDApp.setAdmin(\"0\"); } catch (e) {}\n    window.SD_USER = null; ls(\"sd-auth\", null); ls(\"sd-isadm\", null); document.documentElement.setAttribute(\"data-sdadm\", \"0\"); document.documentElement.setAttribute(\"data-sdrg\", \"0\"); document.documentElement.setAttribute(\"data-sdfr\", \"0\"); document.documentElement.setAttribute(\"data-sdsh\", \"\"); ls(\"sd-share\", null); const m = document.querySelector(\".lg-me\"); if (m) m.remove(); mainView(); show();\n    if (ls(\"sd-kick\")) msg(\"Your Sector Desk account was opened on another phone or laptop. It works on one device at a time. Log in again to use it here.\");\n    return; }\n  enter(u);   // email or Google: straight in (paid plans ask email users to confirm once, on the plan screen)\n});\n// admin numbers (Views card): only the admin email can read these (Firestore rules)\nwindow.SD_LOGIN = {\n  async list() {\n    const u = auth.currentUser; if (!u || !(isAdm(u) || shOK(\"views\"))) throw new Error(\"admin\");\n    const snap = await FS.getDocs(FS.collection(db, \"users\")); const out = [];\n    snap.forEach((s) => { const x = s.data() || {}; out.push({ email: x.email || \"\", name: x.name || \"\", provider: x.provider || \"\", first: x.first || \"\", lastDay: x.lastDay || \"\", days: x.days || 0,\n      last: x.last && x.last.toDate ? x.last.toDate() : null }); });\n    return out;\n  },\n  // the card's numbers without reading every person: a count costs about 1 read per 1,000 people, the latest 20 cost 20 reads\n  async stats(d) {\n    const u = auth.currentUser; if (!u || !(isAdm(u) || shOK(\"views\"))) throw new Error(\"admin\");\n    const C = FS.collection(db, \"users\");\n    const n = async (w) => { const s = await FS.getCountFromServer(w ? FS.query(C, w) : C); return s.data().count || 0; };\n    const r = await Promise.all([n(null), n(FS.where(\"lastDay\", \"==\", d.t)), n(FS.where(\"lastDay\", \">=\", d.d7)), n(FS.where(\"first\", \">=\", d.d7)),\n      n(FS.where(\"lastDay\", \">=\", d.d30)), FS.getDocs(FS.query(C, FS.orderBy(\"last\", \"desc\"), FS.limit(20)))]);\n    const rows = []; r[5].forEach((s) => { const x = s.data() || {}; rows.push({ email: x.email || \"\", name: x.name || \"\", provider: x.provider || \"\", lastDay: x.lastDay || \"\", days: x.days || 0,\n      last: x.last && x.last.toDate ? x.last.toDate().getTime() : 0 }); });\n    return { all: r[0], today: r[1], week: r[2], fresh: r[3], month: r[4], rows };\n  }\n};\nwindow.SD_FREQ = {   // Fundamentals page: ask for a stock's report (the daily update makes it)\n  async ask(sym) { const u = auth.currentUser; if (!u) throw new Error(\"log in first\");\n    const s = String(sym || \"\").toUpperCase().replace(/[^A-Z0-9&-]/g, \"\").slice(0, 20); if (!s) throw new Error(\"no symbol\");\n    await FS.setDoc(FS.doc(db, \"funda_req\", s), { sym: s, at: FS.serverTimestamp() }); }\n};\nwindow.SD_PAY = {   // \"Buy a plan\" box: prices, X handles and the payment QR (the admin sets them in the Members card)\n  me() { return (auth.currentUser && auth.currentUser.email) || \"\"; },\n  async info() {\n    const [a, q] = await Promise.all([FS.getDoc(FS.doc(db, \"site_config\", \"access\")), FS.getDoc(FS.doc(db, \"pay_qr\", \"main\")).catch(() => null)]);\n    const c = a.exists() ? (a.data() || {}) : {}, x = q && q.exists() ? (q.data() || {}) : {}, img = String(x.img || \"\"), link = String(x.link || \"\");\n    return { p1: +c.p1 || 99, p3: +c.p3 || 279, xh: String(c.xh || \"\"), img: /^data:image\\/(png|jpeg);base64,/.test(img) ? img : \"\", link: /^upi:\\/\\/pay\\?/i.test(link) ? link : \"\" };\n  }\n};\nwindow.SD_MEMBERS = {\n  ok() { return isAdm(auth.currentUser) || shOK(\"members\"); },\n  async cfg() { const s = await FS.getDoc(FS.doc(db, \"site_config\", \"access\")); return s.exists() ? (s.data() || {}) : {}; },\n  async setCfg(c) { await FS.setDoc(FS.doc(db, \"site_config\", \"access\"), { mode: c.mode === \"members\" ? \"members\" : \"free\", p1: +c.p1 || 0, p3: +c.p3 || 0,\n    link1: String(c.link1 || \"\"), link3: String(c.link3 || \"\"), xh: String(c.xh || \"\").slice(0, 40),\n    oneDevice: c.oneDevice !== false, updated: FS.serverTimestamp() }, { merge: true }); },\n  async qrGet() { const s = await FS.getDoc(FS.doc(db, \"pay_qr\", \"main\")); const x = s.exists() ? (s.data() || {}) : {}; const v = String(x.img || \"\"), l = String(x.link || \"\");\n    return { img: /^data:image\\/(png|jpeg);base64,/.test(v) ? v : \"\", link: /^upi:\\/\\/pay\\?/i.test(l) ? l : \"\" }; },\n  async qrSet(img, link) { await FS.setDoc(FS.doc(db, \"pay_qr\", \"main\"), { img: String(img), link: String(link || \"\").slice(0, 290), updated: FS.serverTimestamp() }); },\n  async qrLink(link) { await FS.setDoc(FS.doc(db, \"pay_qr\", \"main\"), { link: String(link || \"\").slice(0, 290), updated: FS.serverTimestamp() }, { merge: true }); },\n  async qrDel() { await FS.deleteDoc(FS.doc(db, \"pay_qr\", \"main\")); },\n  async setMode(on, clearPriv) { const d = { mode: on ? \"members\" : \"free\", since: FS.serverTimestamp(), updated: FS.serverTimestamp() }; if (clearPriv) d.priv = false;\n    await FS.setDoc(FS.doc(db, \"site_config\", \"access\"), d, { merge: true }); },\n  async setPriv(on) { await FS.setDoc(FS.doc(db, \"site_config\", \"access\"), { mode: on ? \"members\" : \"free\", priv: !!on, since: FS.serverTimestamp(), updated: FS.serverTimestamp() }, { merge: true }); },\n  async list() {\n    const snap = await FS.getDocs(FS.collection(db, \"members\")); const out = [];\n    snap.forEach((s) => { const x = s.data() || {}; out.push({ email: s.id, plan: x.plan || \"\", note: x.note || \"\", until: tsDate(x.until), added: tsDate(x.added) }); });\n    return out;\n  },\n  async put(m) { await FS.setDoc(FS.doc(db, \"members\", String(m.email).toLowerCase()), { email: String(m.email).toLowerCase(), plan: m.plan || \"\",\n    until: FS.Timestamp.fromDate(m.until), added: FS.serverTimestamp(), note: String(m.note || \"\").slice(0, 200) }); },\n  async del(em) { await FS.deleteDoc(FS.doc(db, \"members\", String(em).toLowerCase())); },\n  async devs(emails) {   // devices used and device switches, per member email (from the login records)\n    const out = {}, list = (emails || []).filter(Boolean);\n    for (let i = 0; i < list.length; i += 30) {\n      const snap = await FS.getDocs(FS.query(FS.collection(db, \"users\"), FS.where(\"email\", \"in\", list.slice(i, i + 30))));\n      snap.forEach((s) => { const x = s.data() || {}, em = String(x.email || \"\").toLowerCase(); if (!em) return;\n        const o = out[em] || { n: 0, sw: 0, kind: \"\", prev: \"\", at: null };\n        o.n += Array.isArray(x.devIds) ? x.devIds.length : (x.dev ? 1 : 0); o.sw += +x.devN || 0;\n        const at = tsDate(x.devAt); if (at && (!o.at || at > o.at)) { o.at = at; o.kind = String(x.devKind || \"\"); o.prev = String(x.devPrev || \"\"); }\n        out[em] = o; });\n    }\n    return out;\n  },\n  async payStatus() { const s = await FS.getDoc(FS.doc(db, \"pay_status\", \"razorpay\")); if (!s.exists()) return null;\n    const x = s.data() || {}; return { at: tsDate(x.at), lastAdd: tsDate(x.lastAdd), error: x.error || \"\", skipped: x.skipped || \"\" }; }\n};\n// Friend access card (admin): what friends may see\nwindow.SD_SHARE = {\n  ok() { return isAdm(auth.currentUser); },\n  async get() { const s = await FS.getDoc(FS.doc(db, \"site_share\", \"flags\")); if (!s.exists()) return null; const d = s.data() || {}; return Array.isArray(d.on) ? Object.assign({}, d, { on: shMerge(d) }) : d; },\n  async set(on) { await FS.setDoc(FS.doc(db, \"site_share\", \"flags\"), { on: on.slice(0, 30), updated: FS.serverTimestamp() }); }\n};\nwindow.dispatchEvent(new Event(\"sd-login-ready\"));\n// admin Notes: kept in Firestore (admin_notes), readable and writable only by the admin email (Firestore rules)\nwindow.SD_NOTES = {\n  ok() { const u = auth.currentUser; return !!(u && (ADM.indexOf((u.email || \"\").toLowerCase()) >= 0 || shOK(\"notes\"))); },\n  async all() {\n    const snap = await FS.getDocs(FS.collection(db, \"admin_notes\")); const out = [];\n    snap.forEach((s) => { const x = s.data() || {}; out.push({ id: s.id, title: x.title || \"\", body: x.body || \"\", pinned: !!x.pinned, updated: x.updated || 0, photos: Array.isArray(x.photos) ? x.photos : [] }); });\n    return out;\n  },\n  async put(n) { await FS.setDoc(FS.doc(db, \"admin_notes\", n.id), { title: n.title || \"\", body: n.body || \"\", pinned: !!n.pinned, updated: n.updated || Date.now(), photos: n.photos || [] }); },\n  async del(id) { await FS.deleteDoc(FS.doc(db, \"admin_notes\", id)); },\n  async putPhoto(id, x) { await FS.setDoc(FS.doc(db, \"admin_note_photos\", id), { note: x.note, data: x.data, w: x.w || 0, h: x.h || 0, at: x.at || Date.now() }); },\n  async getPhoto(id) { const s = await FS.getDoc(FS.doc(db, \"admin_note_photos\", id)); return s.exists() ? s.data() : null; },\n  async delPhoto(id) { await FS.deleteDoc(FS.doc(db, \"admin_note_photos\", id)); }\n};\n", CN = "sd-data-v1";
+const FILES = { "look.json": "look", "stocks.json": "stocks", "news.json": "news", "fd.json": "fd" };
+const $ = (i) => document.getElementById(i);
+const lsg = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const P = window.SD_PROT = { page: PAGE, rendered: false, v: "", busy: false };
+let fbOk; const FB = new Promise((r) => { fbOk = r; });
+let metaP = null;
+const oops = (m, c) => Object.assign(new Error(m), { code: c });
+const MK = "sd-meta", MT = 600000;   // the list of newest versions is kept on this phone for 10 minutes (fewer Firebase reads)
+function meta(fresh) {   // which version of each page is the newest (one small read)
+  if (fresh) metaP = null;
+  if (!metaP && !fresh) {
+    try { const c = JSON.parse(lsg(MK) || "null"); if (c && c.j && Date.now() - c.at < MT && Date.now() >= c.at) metaP = Promise.resolve(c.j); } catch (e) {}
+  }
+  if (!metaP) {
+    metaP = FB.then(async (fb) => { const s = await fb.FS.getDoc(fb.FS.doc(fb.db, "site_pages", "_meta"));
+      if (!s.exists()) throw oops("not ready", "no-meta"); const j = JSON.parse(s.data().j || "{}");
+      try { localStorage.setItem(MK, JSON.stringify({ at: Date.now(), j })); } catch (e) {} return j; });
+    metaP.catch(() => { metaP = null; });
+  }
+  return metaP;
+}
+// this phone keeps a copy of each page (deleted at logout), so the next visit does not download it again
+async function cget(n) { try { const c = await caches.open(CN), r = await c.match(new Request("./sd-data/" + n)); return r ? { v: r.headers.get("x-v") || "", t: await r.text() } : null; } catch (e) { return null; } }
+async function cput(n, v, t) { try { const c = await caches.open(CN); await c.put(new Request("./sd-data/" + n), new Response(t, { headers: { "x-v": v, "content-type": "text/plain;charset=utf-8" } })); } catch (e) {} }
+P.fresh = async () => {   // admin only: look for a newer copy now, without the 10-minute wait
+  const x = await item(PAGE, true);
+  return x && x.v !== P.v ? "new" : "same";
+};
+P.clear = async () => { try { localStorage.removeItem("sd-meta"); } catch (e) {} try { await caches.delete(CN); } catch (e) {} };
+async function pull(n, it) {
+  const fb = await FB, FS = fb.FS;
+  const get = async (k, c) => {
+    const ps = await Promise.all(Array.from({ length: c }, (_, i) => FS.getDoc(FS.doc(fb.db, "site_pages", n + "-" + (it.s || "") + k + i))));
+    return ps.map((s) => { if (!s.exists()) throw oops("missing part", "no-part"); const x = s.data() || {};
+      if (x.v && it.v && x.v !== it.v) throw oops("newer part", "stale"); return x.d || ""; }).join("");
+  };
+  if (it.g && typeof DecompressionStream === "function") {
+    try {
+      const b = atob(await get("g", it.g)), u = new Uint8Array(b.length);
+      for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+      return await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+    } catch (e) { if (!it.t || e.code === "stale") throw e; }
+  }
+  return await get("t", it.t);
+}
+async function item(n, again) {
+  const m = await meta(again), it = (m.items || {})[n];
+  if (!it) { if (!again) return item(n, true); throw oops("not found", "no-item"); }
+  const c = await cget(n); if (c && c.v === it.v) return { v: it.v, t: c.t };
+  let t;
+  try { t = await pull(n, it); }
+  catch (e) { if (!again && (e.code === "stale" || e.code === "no-part")) return item(n, true); throw e; }   // a new upload came in: read the list again
+  cput(n, it.v, t); return { v: it.v, t };
+}
+P.item = item;
+let cmetaP = null;
+function cmeta(fresh) {   // which version of each chart item is the newest (read once per page)
+  if (fresh) cmetaP = null;
+  if (!cmetaP) {
+    cmetaP = FB.then(async (fb) => { const s = await fb.FS.getDoc(fb.FS.doc(fb.db, "site_pages", "_cmeta"));
+      if (!s.exists()) throw oops("not ready", "no-meta"); return JSON.parse(s.data().j || "{}"); });
+    cmetaP.catch(() => { cmetaP = null; });
+  }
+  return cmetaP;
+}
+async function citem(n, again) {   // a chart item (admin chart in Stock Scanning)
+  const m = await cmeta(again), it = (m.items || {})[n];
+  if (!it) { if (!again) return citem(n, true); throw oops("not found", "no-item"); }
+  const c = await cget(n); if (c && c.v === it.v) return { v: it.v, t: c.t };
+  let t;
+  try { t = await pull(n, it); }
+  catch (e) { if (!again && (e.code === "stale" || e.code === "no-part")) return citem(n, true); throw e; }
+  cput(n, it.v, t); return { v: it.v, t };
+}
+P.citem = citem;
+// the page asks for look.json, stocks.json, news.json as before: they now come from Firebase
+const NF = window.fetch;
+window.fetch = function (input, init) {
+  let f = "";
+  try { const u = new URL(typeof input === "string" ? input : (input && input.url) || String(input), location.href); if (u.origin === location.origin) f = u.pathname.split("/").pop(); } catch (e) {}
+  if (!FILES[f]) return NF.call(window, input, init);
+  return Promise.race([item(FILES[f]), new Promise((_, no) => setTimeout(() => no(new Error("timeout")), 30000))])
+    .then((x) => new Response(x.t, { status: 200, headers: { "content-type": "application/json" } }))
+    .catch(() => cget(FILES[f]).then((c) => (c && c.t) ? new Response(c.t, { status: 200, headers: { "content-type": "application/json" } }) : NF.call(window, input, init)));
+};
+function say(t, bad) { const e = $("sd_sh_t"); if (e) e.textContent = t; const b = $("sd_sh_bar"); if (b) b.hidden = !!bad; const r = $("sd_sh_retry"); if (r) r.hidden = !bad; const o = $("sd_sh_out"); if (o) o.hidden = !bad; }
+function render(t) {
+  P.rendered = true;
+  try { if (typeof window.SD_AUTH_OFF === "function") window.SD_AUTH_OFF(); } catch (e) {}
+  window.SD_AUTH_OFF = null;
+  const h = location.hash;
+  document.open(); document.write(t); document.close();
+  if (h.length > 1) {
+    const go = () => { try { const el = document.getElementById(decodeURIComponent(h.slice(1))); if (el) el.scrollIntoView(); } catch (e) {} };
+    if (document.readyState === "complete") setTimeout(go, 80); else window.addEventListener("load", () => setTimeout(go, 80), { once: true });
+  }
+}
+const tsd = (t) => (t && t.toDate) ? t.toDate() : (t ? new Date(t) : null);
+const rupee = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
+const unconfirmed = (u) => !!u && !u.emailVerified && ((u.providerData || [])[0] || {}).providerId === "password";
+// email login never confirmed: one tap in the email, then Check again (no prices here, so nobody pays twice)
+function confirmView(fb, u, paid) {
+  $("sd_sh").hidden = true; $("sd_buy").hidden = false;
+  $("sd_bt").textContent = "Confirm your email once";
+  $("sd_bp").textContent = (paid ? "Members open Sector Desk after a one-time email check. " : "") + "We sent a link to " + (u.email || "") + ". Open it (look in Spam too), then tap Check again below.";
+  document.querySelectorAll("#sd_buy .sd-plans").forEach((x) => { x.style.display = "none"; });
+  $("sd_bn").textContent = (paid ? "Already paid? Just confirm, you don't pay again. New here? Confirm first, then you'll see the plans. " : "")
+    + "Or log out and use Continue with Google, if your phone shows it: no confirmation needed.";
+  $("sd_again").textContent = "I have confirmed: check again";
+  $("sd_bme").textContent = u.email || "";
+  let last = 0; try { last = +(localStorage.getItem("sd-vsent-" + u.uid) || 0); } catch (e) {}
+  if (Date.now() - last > 600000) {   // the link goes at most once every 10 minutes
+    try { localStorage.setItem("sd-vsent-" + u.uid, String(Date.now())); } catch (e) {}
+    try { fb.AU.sendEmailVerification(u).catch(() => {}); } catch (e) {}
+  }
+  return true;
+}
+async function gate() {   // members mode and no active plan: the plan screen instead of the page
+  const fb = await FB, FS = fb.FS, u = fb.auth && fb.auth.currentUser; if (!u) return false;
+  let cfg = {}, mem = null;
+  try { const s = await FS.getDoc(FS.doc(fb.db, "site_config", "access")); cfg = s.exists() ? (s.data() || {}) : {}; } catch (e) { return false; }
+  if (cfg.mode !== "members") return false;
+  try { const s = await FS.getDoc(FS.doc(fb.db, "members", (u.email || "").toLowerCase())); mem = s.exists() ? (s.data() || {}) : null; } catch (e) {}
+  const till = tsd(mem && mem.until);
+  if (till && till > new Date()) return false;   // has a plan: the problem is something else
+  if (unconfirmed(u)) return confirmView(fb, u, true);   // paid plans open only with a confirmed email (members are matched by email)
+  if (cfg.priv === true) {   // private site: no plans, no payment links
+    $("sd_sh").hidden = true; $("sd_buy").hidden = false;
+    $("sd_bt").textContent = "This site is private";
+    $("sd_bp").textContent = "Sector Desk is open only to invited members right now.";
+    document.querySelectorAll("#sd_buy .sd-plans, #sd_again, #sd_buy .sd-lib").forEach((x) => { x.style.display = "none"; });
+    $("sd_bn").textContent = "If you were invited, log in with the email address you were invited with.";
+    $("sd_bme").textContent = u.email || "";
+    return true;
+  }
+  const d = (x) => x.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
+  $("sd_sh").hidden = true; $("sd_buy").hidden = false;
+  $("sd_bt").textContent = till ? "Your plan has ended" : "Choose your plan";
+  $("sd_bp").textContent = till ? "Your Sector Desk plan ended on " + d(till) + ". Nothing was charged automatically. Pay again to see today's sectors, scans and your journal."
+    : "Sector Desk's sectors, scans and journal are for members. Pick a plan to start.";
+  $("sd_p1").textContent = rupee(cfg.p1 || 99); $("sd_p3").textContent = rupee(cfg.p3 || 279);
+  const xs = String(cfg.xh || "").split(",").map((h) => h.trim().replace(/^@/, "")).filter((h) => /^[A-Za-z0-9_]{1,15}$/.test(h));
+  if (xs.length) { let qr = "", ql = ""; try { const q = await FS.getDoc(FS.doc(fb.db, "pay_qr", "main")); const x = q.exists() ? (q.data() || {}) : {}; qr = String(x.img || ""); ql = String(x.link || ""); } catch (e) {}
+    if (/^data:image\/(png|jpeg);base64,/.test(qr)) return qrPlans(fb, u, cfg, qr, xs, /^upi:\/\/pay\?/i.test(ql) ? ql : ""); }   // pay with the admin's UPI QR, then a DM on X
+  [["sd_l1", cfg.link1], ["sd_l3", cfg.link3]].forEach(([id, href]) => { const a = $(id);
+    if (href && /^https:\/\//.test(href)) { a.href = href; a.removeAttribute("aria-disabled"); } else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.textContent = "Soon"; } });
+  $("sd_bn").textContent = (cfg.link1 || cfg.link3)
+    ? "Pay with the same email you log in with (" + (u.email || "") + "). Your plan starts within 5 minutes of payment and we email you. Keep this page open: it opens by itself. One-time payment: nothing is charged automatically, you pay again only if you want more time."
+    : "Payments open soon. Questions: sectordeskindia@gmail.com";
+  $("sd_bme").textContent = u.email || "";
+  if ((cfg.link1 || cfg.link3) && !P.wait) {   // after paying: look for the new plan every 20 seconds (for 20 minutes)
+    let n = 0; const em = (u.email || "").toLowerCase();
+    P.wait = setInterval(async () => {
+      if (++n > 60 || document.hidden && n % 3) { if (n > 60) clearInterval(P.wait); return; }
+      try { const s = await FS.getDoc(FS.doc(fb.db, "members", em)); const t = s.exists() ? tsd((s.data() || {}).until) : null;
+        if (t && t > new Date()) { clearInterval(P.wait); location.reload(); } } catch (e) {}
+    }, 20000);
+  }
+  return true;
+}
+// Pay by UPI: the admin's own QR photo (uploaded in the Members card), then the buyer sends the payment screenshot and
+// login email in a DM on X. The admin checks that the money came, and adds the plan in the Members card.
+function waitPlan(fb, u, every, max) {   // the plan screen opens by itself once the plan is added
+  if (P.wait) return; let n = 0; const FS = fb.FS, em = (u.email || "").toLowerCase();
+  P.wait = setInterval(async () => {
+    if (++n > max) { clearInterval(P.wait); return; } if (document.hidden) return;
+    try { const s = await FS.getDoc(FS.doc(fb.db, "members", em)); const t = s.exists() ? tsd((s.data() || {}).until) : null;
+      if (t && t > new Date()) { clearInterval(P.wait); location.reload(); } } catch (e) {}
+  }, every);
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+  try { const a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+    document.body.appendChild(a); a.select(); const ok = document.execCommand("copy"); a.remove(); return ok; } catch (e) { return false; }
+}
+function qrPlans(fb, u, cfg, qr, xs, ql) {
+  const em = u.email || "", plans = { 1: { p: +cfg.p1 || 99, n: "1 month" }, 3: { p: +cfg.p3 || 279, n: "3 months" } };
+  // a phone or tablet, also when Chrome's "Desktop site" is on (then the browser name does not say "Mobile")
+  const touch = (navigator.maxTouchPoints || 0) > 0 || (window.matchMedia && matchMedia("(pointer:coarse)").matches);
+  const phone = touch || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent || "") || !!(navigator.userAgentData && navigator.userAgentData.mobile);
+  const box = $("sd_upi"), grid = document.querySelector("#sd_buy .sd-plans");
+  $("sd_bn").textContent = "Pay by UPI QR, then send the screenshot and your login email (" + em + ") to us in a DM on X. One-time payment: nothing is charged automatically.";
+  $("sd_bme").textContent = em;
+  $("sd_qr").src = qr;
+  const sv = $("sd_usv"); sv.href = qr; sv.download = "sector-desk-pay-qr." + (qr.indexOf("image/jpeg") > 0 ? "jpg" : "png");
+  sv.hidden = false; sv.textContent = "Save QR"; $("sd_utip").hidden = !phone;   // buyers scan or save the QR (no jump to a UPI app)
+  $("sd_ux").innerHTML = ""; xs.forEach((h) => { const a = document.createElement("a"); a.className = "lg-go"; a.href = "https://x.com/" + h; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = "DM @" + h + " on X"; $("sd_ux").appendChild(a); });
+  const open = (k) => {
+    const pl = plans[k];
+    $("sd_ut").textContent = "Pay " + rupee(pl.p) + " · " + pl.n; $("sd_uam").textContent = rupee(pl.p);
+    P.msg = "Hi, I paid " + rupee(pl.p) + " by UPI for Sector Desk India (" + pl.n + ").\nMy login email: " + em + "\nThe payment screenshot is attached.";
+    grid.hidden = true; $("sd_bn").hidden = true; box.hidden = false;
+    box.scrollIntoView({ block: "start", behavior: "smooth" });
+  };
+  [["sd_l1", 1], ["sd_l3", 3]].forEach(([id, k]) => { const a = $(id); a.removeAttribute("href"); a.removeAttribute("target"); a.removeAttribute("aria-disabled");
+    a.setAttribute("role", "button"); a.tabIndex = 0; a.textContent = "Pay " + rupee(plans[k].p);
+    a.onclick = (e) => { e.preventDefault(); open(k); }; a.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(k); } }; });
+  $("sd_uback").onclick = () => { box.hidden = true; grid.hidden = false; $("sd_bn").hidden = false; };
+  $("sd_umc").onclick = async () => { const b = $("sd_umc"), ok = await copyText(P.msg || ""); b.textContent = ok ? "Copied. Paste it in the DM with the screenshot" : "Could not copy. Write your login email in the DM";
+    setTimeout(() => { b.textContent = "Copy my message for the DM"; }, 4000); };
+  waitPlan(fb, u, 30000, 480);   // look for the new plan every 30 seconds, for up to 4 hours
+  return true;
+}
+$("sd_again").addEventListener("click", async () => {   // after confirming the email, the login must learn it before the reload
+  try { const fb = await FB, u = fb.auth && fb.auth.currentUser; if (u && !u.emailVerified) { await u.reload(); await u.getIdToken(true); } } catch (e) {}
+  location.reload();
+});
+$("sd_sh_out").addEventListener("click", async () => { try { const fb = await FB; await P.clear(); await fb.AU.signOut(fb.auth); } catch (e) {} location.reload(); });
+$("sd_bout").addEventListener("click", async () => { try { const fb = await FB; await P.clear(); await fb.AU.signOut(fb.auth); } catch (e) {} location.reload(); });
+const nap = (ms) => new Promise((r) => setTimeout(r, ms));
+const vtime = (v) => { const m = /^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)/.exec(v || ""); if (!m) return "";
+  const d = new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5]) - 19800000);
+  return d.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }); };
+async function load() {
+  if (P.busy || P.rendered) return; P.busy = true;
+  say("Loading today's data…");
+  let e = null;
+  for (let i = 0; i < 4; i++) {   // a slow line or a moment of trouble: try again by itself before showing an error
+    if (i) { say("Loading today's data… (trying again)"); await nap([0, 2000, 5000, 10000][i]); }
+    try { const x = await item(PAGE, i > 0); P.v = x.v; render(x.t); return; }
+    catch (x) { e = x; if (((x && x.code) || "") === "permission-denied") break; }
+  }
+  P.busy = false; const c = (e && e.code) || "";
+  if (c === "permission-denied" && await gate()) return;
+  if (c === "permission-denied") { try { const fb = await FB, u = fb.auth && fb.auth.currentUser; if (unconfirmed(u)) { confirmView(fb, u, false); return; } } catch (x) {} }
+  if (c !== "permission-denied") {   // today's data could not load: open this phone's last copy, and swap in today's when it comes
+    const old = await cget(PAGE);
+    if (old && old.t) {
+      P.v = old.v; P.stale = true; render(old.t);
+      const on = () => { strip(true, "Showing your last saved data (" + (vtime(old.v) || "earlier") + "). Today's data could not load yet.");
+        setTimeout(() => strip(false), 15000); };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", on, { once: true }); else on();
+      return;
+    }
+  }
+  say(c === "permission-denied" ? "Your login could not open today's data. Log out and log in again, or try again in a minute."
+    : c === "resource-exhausted" ? "Sector Desk's free daily data limit is used up. It opens again after 1:30 PM India time."
+    : (c === "no-meta" || c === "no-item" || c === "no-part" || c === "stale") ? "Today's data is being updated. Try again in a few minutes."
+    : "Could not load today's data. Check your internet and try again." + (c ? " (" + c + ")" : ""), true);
+}
+function toast() {
+  if ($("sd_new")) return;
+  const s = document.createElement("style");
+  s.textContent = "#sd_new{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;padding:9px 9px 9px 16px;background:var(--card,#fffdf8);color:var(--ink,#18181b);border:var(--bw,1px) solid var(--rule2,#18181b);border-radius:12px;box-shadow:var(--sh,2px 2px 0 #18181b);font:600 15px/1.3 var(--sans,system-ui)}"
+    + "#sd_new button{height:36px;padding:0 14px;border:1px solid var(--rule2,#18181b);border-radius:9px;background:var(--y,#fff0b5);color:#18181b;font:700 14.5px var(--sans,system-ui);cursor:pointer}"
+    + "@media (min-width:900px){#sd_new{bottom:24px}}";
+  document.head.appendChild(s);
+  const d = document.createElement("div"); d.id = "sd_new"; d.setAttribute("role", "status");
+  d.innerHTML = "<span>New data is ready.</span><button type=\"button\">Refresh</button>";
+  d.querySelector("button").addEventListener("click", () => location.reload());
+  document.body.appendChild(d);
+}
+function strip(on, txt) {   // small bar while an older copy is on screen and today's data loads
+  let b = $("sd_upd");
+  if (!on) { if (b) b.remove(); return; }
+  if (!b) {
+    b = document.createElement("div"); b.id = "sd_upd"; b.setAttribute("role", "status");
+    b.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:2147483000;padding:6px 12px;text-align:center;font:700 13.5px/1.3 var(--sans,system-ui);background:var(--y,#fff0b5);color:#18181b;border-bottom:1px solid var(--rule2,#18181b)";
+    document.body.appendChild(b);
+  }
+  b.textContent = txt || "Updating to the latest data\u2026";
+}
+async function check() {   // the page came from this phone's copy: is there a newer one? (and is the plan still on?)
+  try {
+    const x = await item(PAGE, !!P.stale);
+    if (!x || x.v === P.v) { strip(false); return; }
+    if (P.stale && !P.typed) { location.reload(); return; }   // today's copy is now saved on this phone: opens at once
+    strip(false); toast();
+  }
+  catch (e) { if (e && e.code === "permission-denied") { await P.clear(); location.reload(); } else strip(false); }
+}
+// the login script calls this once it knows who is logged in
+P.ready = (fb) => { fbOk(fb); if (P.rendered) check(); else load(); };
+$("sd_sh_retry").addEventListener("click", load);
+const age = (v) => { const m = /^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)/.exec(v || ""); return m ? (Date.now() - (Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5]) - 19800000)) / 3600000 : 99; };
+(async () => {
+  if (lsg("sd-auth") === "1") {   // logged in before, and this phone has a fresh copy: show it at once
+    const c = await cget(PAGE);
+    let known = "";   // newest version this phone already knows (no Firebase read)
+    try { const m = JSON.parse(lsg("sd-meta") || "null"); known = ((m && m.j && m.j.items) || {})[PAGE]?.v || ""; } catch (e) {}
+    if (c && c.t && age(c.v) < 96) {   // show this phone's copy at once (up to 4 days old)
+      P.v = c.v; P.stale = age(c.v) >= 20 || !!(known && known > c.v);
+      render(c.t);
+      if (P.stale) {   // maybe older than today's data: say so, and swap in the new copy when it is ready
+        const on = () => { strip(true);
+          document.addEventListener("input", () => { P.typed = true; }, true);
+          setTimeout(() => { if ($("sd_upd")) { strip(true, "Could not check for new data. Refresh the page to try again."); setTimeout(() => strip(false), 6000); } }, 30000); };
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", on, { once: true }); else on();
+      }
+      return;
+    }
+  }
+  const s = document.createElement("script"); s.type = "module"; s.textContent = LJ; document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>
